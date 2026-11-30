@@ -127,6 +127,7 @@
   * [API rate limit](core/shopify/api-rate-limit.md)
   * [API versions](core/shopify/api-versions.md)
 * [Forms](app/forms.md)
+  * [POS forms](app/pos-forms.md)
 * [Functions](core/functions.md)
 
 ## Platform
