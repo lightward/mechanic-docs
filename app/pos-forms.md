@@ -58,7 +58,7 @@ The event includes:
 
 Tasks fetch additional customer fields through GraphQL. Answers describe the submission; queried customer details reflect the time the task runs. The event source is `pos`, for either the standard or custom topic. Existing Shopify-admin `mechanic/user/customer` events retain their own format.
 
-Tasks run asynchronously. They cannot return processing results or custom task validation errors to the open POS form. Retrying an interrupted request reuses the same event while that event is retained. Once the event is deleted or expires, retry protection ends. A deliberate new submission or rerunning the event can also run tasks again.
+Tasks run in the background. They cannot return processing results or custom validation errors to the open POS form.
 
 ## Prefill, publishing, and troubleshooting
 
