@@ -12,7 +12,7 @@ Mechanic Forms gives staff three ways to collect details in Shopify POS:
 | Save with an item | Cart item details → **Mechanic actions** | Answers save as properties on that line and follow it onto the order. Tasks can use them after the sale. |
 | Request a customer follow-up | Customer details → **Mechanic actions** | A submission creates a Mechanic event with the viewed customer’s IDs and optional answers. Subscribed tasks run in the background; no sale is required. |
 
-In Mechanic, choose **Forms → Create form → Point of sale** to get started. Contact [Mechanic support](../support.md) if you do not see that option.
+In Mechanic, choose **Forms → Create form → Point of sale** to get started.
 
 Keep forms short for staff at the counter. Start with **Add engraving** (one question for the selected item), **Add a gift note** (one question), or **Request a customer follow-up** (one optional question). These create editable drafts. They do not install tasks or activate Shopify POS placements.
 
