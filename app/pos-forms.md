@@ -4,32 +4,50 @@ description: Save short answers with a POS sale or send a customer request to yo
 
 # POS forms
 
-Mechanic Forms gives staff two ways to collect details in Shopify POS:
+Mechanic Forms gives staff three ways to collect details in Shopify POS:
 
 | Workflow | Where staff start | What happens |
 | --- | --- | --- |
 | Save with a sale | **Mechanic Forms** home-screen tile | Answers save to the cart and become order attributes at checkout. Tasks can use them after the sale. |
+| Save with an item | Cart item details → **Mechanic actions** | Answers save as properties on that line and follow it onto the order. Tasks can use them after the sale. |
 | Request a customer follow-up | Customer details → **Mechanic actions** | A submission creates a Mechanic event with the viewed customer’s IDs and optional answers. Subscribed tasks run in the background; no sale is required. |
 
 POS access is being rolled out to selected shops. When it is enabled for your shop, **Forms → Create form** offers **Point of sale**. Contact [Mechanic support](../support.md) if you would like to use it and do not see that option.
 
-Keep forms short for staff at the counter. Start with **Add engraving** (two questions), **Add a gift note** (one question), or **Request a customer follow-up** (one optional question). These create editable drafts. They do not install tasks or activate Shopify POS placements.
+Keep forms short for staff at the counter. Start with **Add engraving** (one question for the selected item), **Add a gift note** (one question), or **Request a customer follow-up** (one optional question). These create editable drafts. They do not install tasks or activate Shopify POS placements.
 
 ## Save answers with a sale
 
-1. In Mechanic, choose **Forms → Create form → Point of sale** and select **Add engraving** or **Add a gift note**.
+1. In Mechanic, choose **Forms → Create form → Point of sale** and select **Add a gift note**, or start from scratch.
 2. Edit the questions. Under **Submission settings**, choose **Save with this sale**, then save and publish the form.
 3. Add the **Mechanic Forms** tile to the POS smart grid. In Shopify admin, open **Point of Sale → Edit Point of Sale**, select the grid template used by your location, and add a tile from **Embedded Apps → Mechanic**. Save the grid. If you have staging or development apps installed, choose the same app where you published the form.
 4. On your POS device, add an item to the cart, open **Mechanic Forms**, choose the form, and enter the details. Tap **Save to cart**. Reopen the form to review or edit the saved answers; **Remove saved details** removes that form’s answers.
 5. Complete a test sale and inspect the order’s **Additional details** in Shopify admin.
 
-Answers belong to the whole sale, not an individual line item. For engraving, use the item question to identify what should be engraved. There is one answer set per form per sale. Changing the cart customer does not automatically remove saved answers; staff must review them. Saving does not change the customer profile or create a Mechanic event.
+Answers belong to the whole sale, not an individual line item. There is one answer set per form per sale. Changing the cart customer does not automatically remove saved answers; staff must review them. Saving does not change the customer profile or create a Mechanic event.
 
 The answers are JSON stored in the cart property `_mechanic_pos_<form ID>` and carried to the order as an attribute. These are **order attributes, not metafields**, billing addresses, or line-item properties. Tasks should validate saved values before using them. A new sale should not inherit the previous sale’s answers.
+
+## Save answers with an item
+
+Use **Add engraving** for a short example: staff open an item, enter the wording, and save it with that item.
+
+1. Create a POS form using **Add engraving**, or choose **Save with this item** in another POS form’s **Submission settings**. Save and publish it.
+2. In Shopify admin, open **Point of Sale → Edit Point of Sale → Apps**. Activate the Mechanic extension for cart line-item details and save. Choose the same Mechanic app where you published the form.
+3. In POS, open an item in the cart, choose **Mechanic actions**, and open the form. Review the item and quantity, enter the answers, and tap **Save to item**.
+4. Reopen the same item’s form to edit or remove its saved answers. Complete a test sale and inspect that line’s properties on the order.
+
+Every unit on a cart line shares the answers. Different instructions need separate lines. Removing the line removes its answers. If the selected item disappears while the form is open, close the form and start from an item still in the cart.
+
+Item forms save **line-item properties**, not order attributes or customer metafields. Saving does not run a task immediately. Check how your receipt and fulfillment templates display line-item properties before collecting sensitive information.
+
+Existing sale-level forms keep their current behavior. Creating a new engraving form uses item storage; it does not convert previously created forms.
 
 ### Email your team after payment
 
 Add [Email POS form answers after a paid sale](https://tasks.mechanic.dev/email-pos-form-answers-after-a-paid-sale). Copy the form’s ID from **Submission settings** into the task’s **POS form ID** option, choose your team inbox, and enable the task. Install a separate task copy for each form you want to email.
+
+Use the latest library version of the task for item forms; earlier versions only read sale-level answers. Item answers include the item title, SKU, and quantity in the team email.
 
 The task subscribes to `shopify/orders/paid` and uses answers from the configured form on paid POS orders. A partial payment does not trigger the email until the order is fully paid. The gift note goes to your team, not the gift recipient. Saving the form or trying its preview does not send email.
 
@@ -67,9 +85,9 @@ A field’s **Prefill from** setting can load supported customer details or a co
 Save preserves a draft; publish makes that version available in POS. The browser preview uses sample controls and does not load a real customer, save a cart, or send an event. Test on your actual POS device and staff account.
 
 - **No Mechanic actions button:** check the customer-details activation in the POS editor, the installed app, and reopen POS. The button is on the customer details panel; no sale is needed.
-- **Button opens but the form is missing:** confirm the form is published and has an enabled task subscribed to its published topic.
+- **Button opens but the form is missing:** confirm the form is published and its submission setting matches where you opened it. Customer actions also need an enabled task subscribed to their published topic.
 - **Wrong or unresponsive home tile:** confirm it belongs to the correct Mechanic app, especially when production, staging, and development apps coexist.
 - **Event arrives but no email:** inspect the task and email action. Check enabled subscriptions, recipient options, Shopify permissions, and email approval.
 - **Cart save succeeds but no event appears:** saving only changes Shopify cart data. Install and enable an order-event task if you want processing after checkout.
 
-Unpublishing stops new form loads; it does not clear saved cart/order answers or undo events and emails. Disable tasks separately when you want processing to stop. Already-open forms may still be usable. POS item-specific forms and a whole-cart send-event action are not included in this release.
+Unpublishing stops new form loads; it does not clear saved cart/order answers or undo events and emails. Disable tasks separately when you want processing to stop. Already-open forms may still be usable. A whole-cart send-event action is not included.
