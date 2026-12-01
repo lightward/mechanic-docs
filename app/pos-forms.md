@@ -20,7 +20,7 @@ Keep forms short for staff at the counter. Start with **Add engraving** (one que
 
 1. In Mechanic, choose **Forms → Create form → Point of sale** and select **Add a gift note**, or start from scratch.
 2. Edit the questions. Under **Submission settings**, choose **Save with this sale**, then save and publish the form.
-3. Add the **Mechanic Forms** tile to the POS smart grid. In Shopify admin, open **Point of Sale → Edit Point of Sale**, select the grid template used by your location, and add a tile from **Embedded Apps → Mechanic**. Save the grid. If you have staging or development apps installed, choose the same app where you published the form.
+3. Add the **Mechanic Forms** tile to the POS smart grid. In Shopify admin, open **Point of Sale → Edit Point of Sale**, select the grid template used by your location, and choose **Mechanic actions** under **Embedded Apps → Mechanic**. The added tile is named **Mechanic Forms**. Save the grid. If you have staging or development apps installed, choose the same app where you published the form.
 4. On your POS device, add an item to the cart, open **Mechanic Forms**, choose the form, and enter the details. Tap **Save to cart**. Reopen the form to review or edit the saved answers; **Remove saved details** removes that form’s answers.
 5. Complete a test sale and inspect the order’s **Additional details** in Shopify admin.
 
@@ -33,7 +33,7 @@ The answers are JSON stored in the cart property `_mechanic_pos_<form ID>` and c
 Use **Add engraving** for a short example: staff open an item, enter the wording, and save it with that item.
 
 1. Create a POS form using **Add engraving**, or choose **Save with this item** in another POS form’s **Submission settings**. Save and publish it.
-2. In Shopify admin, open **Point of Sale → Edit Point of Sale → Apps**. Activate the Mechanic extension for cart line-item details and save. Choose the same Mechanic app where you published the form.
+2. In Shopify admin, open **Point of Sale → Edit Point of Sale → Apps**. Select **Mechanic actions** under the same Mechanic app where you published the form, activate it for cart line-item details, and save.
 3. In POS, open an item in the cart, choose **Mechanic actions**, and open the form. Review the item and quantity, enter the answers, and tap **Save to item**.
 4. Reopen the same item’s form to edit or remove its saved answers. Complete a test sale and inspect that line’s properties on the order.
 
@@ -58,7 +58,7 @@ Approve [email access](../platform/email/README.md) before testing. Complete a p
 1. Add [Email your team a POS customer follow-up request](https://tasks.mechanic.dev/email-your-team-a-pos-customer-follow-up-request). Choose your team inbox and enable it. Approve requested Shopify customer access and email access.
 2. In **Forms → Create form → Point of sale**, choose **Request a customer follow-up**. Keep the optional note, remove it for a button-only action, or use up to three short questions.
 3. Under **Submission settings**, choose **Run tasks now**. Match the form’s event topic and the task’s **POS event topic**. Both starters default to `user/pos/customer_follow_up`. Save and publish.
-4. **Activate the customer action in Shopify:** in Shopify admin, open **Point of Sale → Edit Point of Sale → Apps**. Select Mechanic’s POS extension, turn on **Activate on: Customer details**, and save. This is a one-time activation for the shop’s locations, separate from adding the home tile. [Shopify activation instructions](https://help.shopify.com/en/manual/sell-in-person/getting-started/shopify-pos-from-admin/pos-ui-extensions).
+4. **Activate the customer action in Shopify:** in Shopify admin, open **Point of Sale → Edit Point of Sale → Apps**. Select **Mechanic actions** under your Mechanic app, turn on **Activate on: Customer details**, and save. This is a one-time activation for the shop’s locations, separate from adding the home tile. [Shopify activation instructions](https://help.shopify.com/en/manual/sell-in-person/getting-started/shopify-pos-from-admin/pos-ui-extensions).
 5. In POS, open a customer’s details. Choose **Mechanic actions**, then **Request a customer follow-up**. Enter an optional note and submit. The action uses the customer you are viewing, even if a different customer is attached to the cart.
 6. Check the event and task run in Mechanic, then the team inbox. **Request received** confirms acceptance, not completed task execution or email delivery.
 
@@ -84,7 +84,7 @@ A field’s **Prefill from** setting can load supported customer details or a co
 
 Save preserves a draft; publish makes that version available in POS. The browser preview uses sample controls and does not load a real customer, save a cart, or send an event. Test on your actual POS device and staff account.
 
-- **No Mechanic actions button:** check the customer-details activation in the POS editor, the installed app, and reopen POS. The button is on the customer details panel; no sale is needed.
+- **No Mechanic actions button:** check activation for the placement you want (customer details or cart line-item details) in the POS editor, confirm the installed app, and reopen POS. Customer actions do not require a sale; item forms require an item in the cart.
 - **Button opens but the form is missing:** confirm the form is published and its submission setting matches where you opened it. Customer actions also need an enabled task subscribed to their published topic.
 - **Wrong or unresponsive home tile:** confirm it belongs to the correct Mechanic app, especially when production, staging, and development apps coexist.
 - **Event arrives but no email:** inspect the task and email action. Check enabled subscriptions, recipient options, Shopify permissions, and email approval.
