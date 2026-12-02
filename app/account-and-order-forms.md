@@ -24,14 +24,26 @@ These forms use Shopify's new customer accounts. They do not add fields to check
 ## Build and connect a form
 
 1. Open **Forms → Create form** and choose **Customer accounts** or **Order status**.
-2. Start with **Ask a question** or **Ask about an order**, or create your own form. Edit its questions and confirmation message.
+2. Choose **Ask a question**, **Request a business account**, **Ask about an order**, or **Report an order problem**, or start from scratch. Edit its questions and confirmation message.
 3. In **Submission settings**, choose an event topic such as `user/customer_account/request` or `user/order/request`. Use the same topic in your task's subscriptions. All enabled matching tasks may run; use separate topics for separate workflows.
-4. Configure and enable the task. Approve any requested Shopify access and, if it sends email, [email access](../platform/email/README.md).
+4. Use the matching email task linked in Submission settings, or your own task. Set its Event topic to match the form, choose your team’s email addresses, and enable it. Approve any requested Shopify access and, if it sends email, [email access](../platform/email/README.md).
 5. Save and publish the form. A customer can use it only while it is published and has an enabled task subscribed to its topic.
 
-The starters create editable form drafts. They do not install tasks or decide how to handle the answers. Publishing makes the form available for placement; it does not automatically add it to your account pages.
+The starters create editable form drafts. They link to matching tasks but do not install them automatically. The email starters send the customer and answers to your team for review; order requests also include the order. They do not approve accounts, change orders, or issue refunds. Publishing makes the form available for placement; it does not automatically add it to your account pages.
 
-Account and order forms support a single page with up to 50 fields: short and long text, email, phone, number, date, dropdown, checkbox, and heading. Conditional questions are supported. File uploads, customer prefill, cart saving, and storefront visibility rules are not included.
+Account and order forms support a single page with up to 50 fields: short and long text, email, phone, number, date, dropdown, checkbox, and heading. Conditional questions are supported. File uploads, customer prefill, and cart saving are not included.
+
+## Choose when it appears
+
+Use the **Visibility** tab to show a form only when **all** or **any** of your conditions match:
+
+- **Customer tag:** has or does not have a tag, on either surface. Tags match without regard to capitalization.
+- **Order fulfillment status:** is or is not a selected status, on order forms. Partially fulfilled and fulfilled are separate statuses.
+- **Order age in days:** less than or at least a number of days since the order was created. A day means 24 hours.
+
+For example, show an order-help form only for fulfilled orders created less than 30 days ago. With no conditions, forms are available to all signed-in customers with access to that page. You can also turn off **Show form to customers** to hide all placements. Save and publish to apply changes.
+
+Mechanic checks the conditions when the form loads and again when it is submitted. Nonmatching blocks and order menu actions are hidden; an already-open action or dedicated page explains that the form is unavailable. Tasks should still check current eligibility before taking action.
 
 ## Add it to customer accounts
 
@@ -70,6 +82,6 @@ Submissions follow Mechanic's [event retention policy](../platform/policies/data
 - Open an order-status link while signed out and check the sign-in flow.
 - Unpublish the form or disable its only subscribed task and confirm customers cannot send new submissions.
 
-If a form is unavailable, check its Form ID, published version, enabled task subscription, and Shopify access. A missing or inaccessible order is not exposed to another customer. Changing the draft does not update the customer-facing version until you publish again.
+If a form is unavailable, check its Form ID, published version, enabled task subscription, Visibility settings, and Shopify access. A missing or inaccessible order is not exposed to another customer. Changing the draft does not update the customer-facing version until you publish again.
 
 Unpublishing stops new submissions. It does not undo events or task actions already accepted. Disable tasks separately if you want to stop their future processing.
