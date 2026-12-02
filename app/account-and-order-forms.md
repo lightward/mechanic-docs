@@ -37,8 +37,8 @@ Account and order forms support a single page with up to 50 fields: short and lo
 
 Open the form's placement tab and copy its **Form ID**. In Shopify's checkout and accounts editor, add the matching Mechanic extension and paste the ID into its **Form ID** setting:
 
-- **Customer accounts:** add a form block to the profile or order-list page, or add the Mechanic account form page and a navigation link to it.
-- **Order status:** add a form block to the Order status page, or add the Mechanic order action to open the form from an order's action menu.
+- **Customer accounts:** add **Mechanic account form** to the profile or order-list page, or add **Mechanic account form page** and a navigation link to it.
+- **Order status:** add **Mechanic order form** to the Order status page, or to the order actions menu to open the form. Set **Order action label** to the name customers should see.
 
 Save your changes in Shopify. Each placement selects one form. Use the same Mechanic app where you created it, especially if you also have a staging app installed. The dedicated page displays the selected form; it is not a request-history page.
 
