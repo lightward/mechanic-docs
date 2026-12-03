@@ -52,7 +52,9 @@ Open the form's placement tab and copy its **Form ID**. In Shopify's checkout an
 - **Customer accounts:** add **Mechanic account form** to the profile or order-list page, or add **Mechanic account form page** and a navigation link to it.
 - **Order status:** add **Mechanic order form** to the Order status page, or to the order actions menu to open the form. Set **Order action label** to the name customers should see.
 
-Save your changes in Shopify. Each placement selects one form. Use the same Mechanic app where you created it, especially if you also have a staging app installed. The dedicated page displays the selected form; it is not a request-history page.
+For a dedicated account page, use **Add to menu** in the editor and give the navigation link a clear name, such as **Ask a question**. Creating the page alone does not put it in the customer menu.
+
+Save your changes in Shopify. Each placement selects one form. Use the same Mechanic app where you created it, especially if you also have a staging app installed. The dedicated page displays the selected form; it is not a request-history page. Visibility rules can make that form unavailable, but do not remove its navigation link from the customer menu.
 
 Mechanic requests customer access for these forms and order access for order forms. Shopify normally limits order access to the last 60 days. If you need forms on older orders, enable Mechanic's existing **Read all orders** setting and approve its access.
 
@@ -77,7 +79,7 @@ Submissions follow Mechanic's [event retention policy](../platform/policies/data
 
 ## Test the complete workflow
 
-- Sign in as a test customer, open the form in each placement you use, and submit an identifiable note.
+- Sign in as a test customer, find the form through each page or menu you configured, and submit an identifiable note.
 - Check the event in Mechanic: answers, customer ID, and—if applicable—order ID. Inspect the task run and confirm the intended result separately.
 - Open an order-status link while signed out and check the sign-in flow.
 - Unpublish the form or disable its only subscribed task and confirm customers cannot send new submissions.
