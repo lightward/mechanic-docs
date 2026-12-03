@@ -128,6 +128,7 @@
   * [API versions](core/shopify/api-versions.md)
 * [Forms](app/forms.md)
   * [POS forms](app/pos-forms.md)
+  * [Customer account and order information](app/account-information.md)
 * [Functions](core/functions.md)
 
 ## Platform
