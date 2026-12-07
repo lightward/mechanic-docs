@@ -18,6 +18,12 @@ Use the **Filters** button to narrow results by search text, date range, error t
 
 Save filter combinations as **custom views** to quickly return to filtered lists you use often.
 
+### Searching your event history
+
+Mechanic keeps your event history ready to search when you use it regularly. After 7 days without search activity at your shop, Mechanic may need time to prepare your history the next time you search, apply a filter, or click **Load more**.
+
+You'll see a message while Mechanic prepares your history, and your results will appear automatically when they're ready. You can also click **Resume updates** to watch new events come in while you wait. Your tasks keep running as usual.
+
 ### Storefront form submissions
 
 For a [storefront form](forms.md), open **Submission settings → View events for this webhook topic**. The list can include other forms or integrations that share the same topic. Open an event to inspect its answers and the resulting task and action runs. The form's confirmation means the webhook received the submission; check action results to confirm an email or storage task finished successfully.
