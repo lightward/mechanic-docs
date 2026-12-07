@@ -14,14 +14,25 @@ In **Action**, choose **No action**, **Open a link**, or **Open this form**. For
 
 Use **Visibility** to choose who sees it, using customer tags or customer metafields; order blocks also support order metafields, fulfillment status, and order age. See [visibility conditions](account-and-order-forms.md#choose-when-it-appears). A visibility condition can use a different metafield from the displayed message. Publish, then follow **Placement** to add it in Shopify’s checkout and accounts editor. For a dedicated account page, add a customer menu link too. Publishing alone does not place it on your store.
 
+## Update a block from a task or integration
+
+An information block displays the text stored in the customer or order metafield you select. Any Mechanic task that writes that metafield can update the block. For example, an ERP event could publish a production update, an approval task could display the next step, or an incoming email could provide a revised message. Another app or integration can write the same metafield too.
+
+The block reads the saved text when the customer loads the page. There is no separate “send to block” action, and a running task does not return its result directly to an open form. Store only information intended for that customer to see. Visibility and order ownership checks still apply.
+
 ## Starter: Order update and question
 
+This starter connects a customer’s question to your inbox. Reply to the email to replace the message on their order page.
+
 1. Choose the **Order update and question** template.
-2. Add [Publish an order update for a customer](https://tasks.mechanic.dev/publish-an-order-update-for-a-customer). Keep its metafield and event topic matched to the template, enable the task, and approve its requested Shopify access.
+2. Add [Publish an order update for a customer](https://tasks.mechanic.dev/publish-an-order-update-for-a-customer). Set **Team email** to the address that will receive questions and send replies. Keep the metafield and event topic matched to the template, enable the task, and approve its requested Shopify access. Your shop also needs [email approval](../platform/email/README.md).
 3. Publish and place the block on the order page.
-4. Run the task with a test order ID and the message to display. After its Shopify action succeeds, open or refresh that customer’s order page.
-5. Submit a question. Find it in the task’s event log, then run the task again to publish a reply as the new message.
+4. Run the task with a test order ID and an initial message. After its Shopify action succeeds, open or refresh that customer’s order page.
+5. Submit a question. Reply to the email from your configured team address, keeping the subject unchanged. Write only the customer-facing answer above the quoted email and remove your signature.
+6. Mechanic emails you after the update is saved. Reload the order page to see your answer replace the previous message.
 
-This starter stores one current update. Customer questions are recorded in Mechanic and do not replace the public message. It does not send email; another task can subscribe to the same topic to notify your team or connect to another service.
+Each question email accepts one reply within seven days. If the order-page message has changed since the question was sent, the task will not overwrite the newer update. If the email provider cannot extract your reply, the task leaves the page unchanged and emails your team. See the task’s instructions for details and troubleshooting.
 
-Tasks run in the background. Customers see updated information when they reload or reopen the page. A form confirmation means the request was received, not that a task has finished. This is not a live chat or a request-history interface.
+This starter stores one current update, not a conversation history. Questions do not replace the displayed message, and the starter does not send the customer an email. You can still publish an update using **Run task**, or have another task maintain the same metafield.
+
+Tasks run in the background. Customers see updated information when they reload or reopen the page. A form confirmation means the request was received, not that a task has finished.
