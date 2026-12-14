@@ -4,13 +4,17 @@ description: Let signed-in customers send account questions and order requests t
 
 # Customer account and Order status forms
 
-Add a form where customers manage their account or view an order. They can ask a question, request help with an order, or give you information your tasks need. Mechanic attaches verified customer identifiers—and order identifiers for an order form—then runs the tasks subscribed to its event topic.
+Let signed-in customers ask a question from their account or request help with a specific order. Mechanic includes the verified customer ID with each submission and the order ID when the customer is asking about an order. Customers can skip typing those details.
 
 **Customer submits a form → Mechanic creates an event → subscribed tasks run.**
 
-Tasks can email your team, update Shopify, or call your ERP, CRM, or another API. A confirmation means the submission was received. It does not mean the task has finished, a request was approved, or an order was changed. Task results and custom validation errors do not return to the open form.
+For example, a customer opens **Ask about an order** and asks to change the delivery address. The [order request task](https://tasks.mechanic.dev/email-your-team-a-customer-order-request) emails your team the question and a link to the order. Your team can check the order and reply by email. The address stays the same until someone or a task changes it.
 
-To display a message with an optional link or question, see [Customer account and order information](account-information.md).
+## What customers see after submitting
+
+The customer sees your confirmation message. Tasks run in the background. Use wording that confirms receipt, such as “Thanks, we received your request.” The form cannot display a task result or a custom validation error from a task.
+
+Reopening the form starts a new request. Customers won't see their earlier questions or your replies on the page. If you want to keep a record, have a task send the answers to your support system or CRM.
 
 ## Choose where the form belongs
 
@@ -25,15 +29,36 @@ These forms use Shopify's new customer accounts. They do not add fields to check
 
 ## Build and connect a form
 
-1. Open **Forms → Create form** and choose **Customer accounts** or **Order status**.
-2. Choose **Ask a question**, **Request a business account**, **Ask about an order**, or **Report an order problem**, or start from scratch. Edit its questions and confirmation message.
-3. In **Submission settings**, choose an event topic such as `user/customer_account/request` or `user/order/request`. Use the same topic in your task's subscriptions. All enabled matching tasks may run; use separate topics for separate workflows.
-4. Use the matching email task linked in Submission settings, or your own task. Set its Event topic to match the form, choose your team’s email addresses, and enable it. Approve any requested Shopify access and, if it sends email, [email access](../platform/email/README.md).
-5. Save and publish the form. A customer can use it only while it is published and has an enabled task subscribed to its topic.
+Open **Forms → Create form** and choose **Customer accounts** or **Order status**. Choose a starter or start from scratch. Each starter creates an editable draft. You can use one of these two tasks to email your team.
 
-The starters create editable form drafts. They link to matching tasks but do not install them automatically. The email starters send the customer and answers to your team for review; order requests also include the order. They do not approve accounts, change orders, or issue refunds. Publishing makes the form available for placement; it does not automatically add it to your account pages.
+| Starter | Default event topic | Matching task |
+| --- | --- | --- |
+| Ask a question | `user/customer_account/request` | [Account request](https://tasks.mechanic.dev/email-your-team-a-customer-account-request) |
+| Request a business account | `user/customer_account/business_request` | [Account request](https://tasks.mechanic.dev/email-your-team-a-customer-account-request) |
+| Ask about an order | `user/order/request` | [Order request](https://tasks.mechanic.dev/email-your-team-a-customer-order-request) |
+| Report an order problem | `user/order/problem` | [Order request](https://tasks.mechanic.dev/email-your-team-a-customer-order-request) |
 
-Account and order forms support a single page with up to 50 fields: short and long text, email, phone, number, date, dropdown, checkbox, and heading. Conditional questions are supported. File uploads, customer prefill, and cart saving are not included.
+1. In **Build form**, edit the questions and confirmation message.
+2. In **Submission settings**, copy the **Event topic** and open the matching task. You can also use a custom task.
+3. Set the email task’s **Event topic** to the one you copied. Choose your team’s inboxes, enable the task and approve any requested Shopify and [email access](../platform/email/README.md).
+4. Return to **Submission settings** and choose **Refresh tasks**. Check that the task appears and is enabled.
+5. Save and publish the form, then follow [the placement instructions](#add-it-to-customer-accounts). Publishing alone doesn’t add the form to Shopify.
+
+Every enabled task subscribed to the topic can run. If you use both starters for the same location, give each topic its own copy of the email task. You can also share a topic if you want the same tasks to handle both forms.
+
+## Reply to a request
+
+The email tasks send a notification to the inboxes you choose. The customer receives an email when someone on your team replies.
+
+Choose **Reply** in your inbox and check the recipient. The tasks use the address on the customer's Shopify profile, even if the customer entered a different address in the form. If the profile has no email, the notification says so and replies go to your shop's contact address. Remove any quoted internal details before sending.
+
+If you installed an earlier version of either task, review the library update before testing replies. Custom tasks control their own email behavior.
+
+## Supported fields
+
+Use up to 50 fields on a single page. You can add short or long text, email, phone, number, date, dropdown, checkbox and heading fields. You can also show questions based on earlier answers.
+
+For a dropdown, enter the choices yourself. [Shopify collection dropdowns](forms.md#use-a-shopify-collection-in-a-dropdown), live estimates, custom answer validation and confirmation links are available on storefront forms only. Account and order forms don't support file uploads, customer prefill or cart saving.
 
 ## Choose when it appears
 
@@ -51,13 +76,13 @@ For a metafield condition, enter the **namespace** and **key** from Shopify’s 
 
 Use single-line text, multi-line text, or true/false metafields. Text comparisons are exact, including capitalization and spaces. Missing fields and blank text match **Is empty**; they do not match **Text does not equal** or **Is false**. A false boolean is still **not empty**. Numbers, dates, lists, JSON, and reference fields are not supported. A field that cannot be read or has an unsupported type does not match any condition.
 
-Visibility metafields control whether the form appears; their values are not displayed to customers or included in the submission event. They are separate from a metafield selected as an information block's visible message.
+Visibility metafields control whether the form appears; their values are not displayed to customers or included in the submission event.
 
 Mechanic checks the conditions when the form loads and again when it is submitted. Nonmatching blocks and order menu actions are hidden; an already-open action or dedicated page explains that the form is unavailable. Tasks should still check current eligibility before taking action.
 
 ## Add it to customer accounts
 
-Open the form's placement tab and copy its **Form ID**. In Shopify's checkout and accounts editor, add the matching Mechanic extension and paste the ID into its **Form ID** setting:
+Open the form’s **Placement** tab and copy its **Form ID**. In Shopify's checkout and accounts editor, add the matching Mechanic extension and paste the ID into its **Form ID** setting:
 
 - **Customer accounts:** add **Mechanic account form** to the profile or order-list page, or add **Mechanic account form page** and a navigation link to it.
 - **Order status:** add **Mechanic order form** to the Order status page, or to the order actions menu to open the form. Set **Order action label** to the name customers should see.
@@ -91,6 +116,7 @@ Submissions follow Mechanic's [event retention policy](../platform/policies/data
 
 - Sign in as a test customer, find the form through each page or menu you configured, and submit an identifiable note.
 - Check the event in Mechanic: answers, customer ID, and—if applicable—order ID. Inspect the task run and confirm the intended result separately.
+- If you use an email starter, choose **Reply** on the notification and verify the recipient before sending. Reopen the form and check that it is ready for another request.
 - Open an order-status link while signed out and check the sign-in flow.
 - Unpublish the form or disable its only subscribed task and confirm customers cannot send new submissions.
 
