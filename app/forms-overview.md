@@ -18,7 +18,7 @@ Open **Forms → Create form** in Mechanic and choose where the form will be use
 
 Each surface has its own placement options and supported fields. Choose a starter or build from scratch, then follow the guide for that surface to connect and place the form.
 
-To show a message with an optional link or question on an account or order page, see [Customer account and order information](account-information.md).
+In **Forms**, check **On submission** to see where the answers go. Open a form’s **Submission settings** to review its setup.
 
 ## Decide what happens with the answers
 

@@ -130,7 +130,7 @@
   * [Storefront forms](app/forms.md)
   * [POS forms](app/pos-forms.md)
   * [Customer account and Order status forms](app/account-and-order-forms.md)
-  * [Customer account and order information](app/account-information.md)
+  * [Existing information blocks](app/account-information.md)
 * [Functions](core/functions.md)
 
 ## Platform
