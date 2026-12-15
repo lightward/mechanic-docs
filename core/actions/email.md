@@ -6,6 +6,10 @@ description: "Send automated transactional emails from Shopify using Mechanic â€
 
 The **Email** action is for sending email. âœ… It supports the store's [**email templates**](../../platform/email/templates.md), and supports attachments constructed by [**file generators**](file-generators/).
 
+{% hint style="warning" %}
+**Email approval is required.** Until your store is approved for sending email, every Email action fails with "Please contact team@usemechanic.com to get approved for sending emails." To request approval, write to [team@usemechanic.com](mailto:team@usemechanic.com) with your store's myshopify.com address and a line about what you're sending. Once approved, failed Email action runs can be [retried](../runs/retries.md). See [Email](../../platform/email/README.md) for more.
+{% endhint %}
+
 ## Restrictions
 
 Mechanic sends email via [Postmark](https://postmarkapp.com/), our email provider. Currently, Mechanic only supports Postmark's transactional message stream, which means that marketing and other bulk mail may not be sent. To learn more about what is and isn't a transactional message, see Postmark's article: ["What are Transactional emails?"](https://postmarkapp.com/support/article/804-what-are-transactional-emails).
