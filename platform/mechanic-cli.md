@@ -297,6 +297,32 @@ Use `publish --force` only when you intentionally want the local file to replace
 {% endstep %}
 {% endstepper %}
 
+## Review a task on staging
+
+This pilot requires a staging build with `--review` and an approved staging shop. Each client sends the complete task to Mechanic for preview. Your edits stay in that client until you save. Switching between Ask Mechanic, the CLI and MCP requires a fresh preview.
+
+Add [preview events](../core/tasks/previews/events.md#check-what-your-task-would-do) with synthetic inputs for every subscription. Set `expected_actions` on each example. For a POS engraving task, expect one email to the workshop for a qualifying order and `{}` for a cancelled order. Keep those examples intact while fixing the script.
+
+In Ask Mechanic, choose **Review task** on a completed task answer or **Preview and test a task** to paste JSON. Look over the proposed changes, checks and permissions before choosing **Save disabled**. Closing the panel discards your edits.
+
+With MCP, use `preview_task` to test the full task. Ask for `save_task_disabled` with the exact task returned by the passing preview and the same target. Confirm in the client’s form. If the client cannot show a confirmation form, review the task again in Ask Mechanic.
+
+For the CLI, use a private token file readable only by its owner. In a local fish terminal, substitute the approved staging domain, absolute file path and task file.
+
+```fish
+begin
+    set -lx MECHANIC_TASK_AUTHORING staging
+    set -lx MECHANIC_SHOP_DOMAIN example.myshopify.com
+    set -lx MECHANIC_API_TOKEN_FILE /absolute/private/path/staging-token
+    mechanic tasks preview tasks/engraving.json --review --json
+    and mechanic tasks publish tasks/engraving.json --review --dry-run --json
+end
+```
+
+The dry run shows the task as Mechanic would save it. Keep this output private. To save, run `mechanic tasks publish tasks/engraving.json --review` inside the same block, review the new preview, permissions and full task, then enter the confirmation code yourself. Saving creates a **disabled task**. To replace an existing disabled task, add `--task-id` with its UUID to each command. Omitting the ID always requests a new task, even for a linked file. This workflow leaves project links unchanged.
+
+You can use a helper directory instead of a JSON file. The staging commands verify the shop independently of project credentials. For a changed or expired review, check the current task and preview again. Wait for the indicated delay on HTTP 429. If a save was interrupted, check Mechanic before trying again.
+
 ## Before publishing
 
 For a normal task change, this is the confidence loop:
