@@ -39,3 +39,17 @@ This pilot is available on selected staging shops. Use synthetic examples. When 
 - For a **Function**, choose **Open in builder**, inspect the saved test carts and verify the intended checkout rule. Choose **Save draft**. A match on an imported example still needs testing with this shop's configuration.
 
 Opening the builder leaves the draft unsaved. Check the shop and the exact changes before saving. Publishing or enabling is a separate decision. To test the same files from a terminal, see [staging review commands](../platform/mechanic-cli.md#review-a-task-on-staging).
+
+## Review a live change on staging
+
+A staging shop can still have real customers. On an eligible shop, choose **Review a live change** in Ask Mechanic. Select the saved item or enter its UUID. After saving a disabled Task, you can also choose **Review before enabling**. Save Forms and Functions in their builders first.
+
+Choose **Review change** and check the shop, version, saved definition and warnings. Ask shows this review outside the conversation. You can cancel here. To proceed, acknowledge the effects and confirm the specific change yourself within five minutes.
+
+* **Enable a Task** to respond to matching events. Check the triggers, permissions, recipients and potential changes to shop data. Disabling stops future triggers. Queued work may finish and emails cannot be recalled.
+* **Publish a Form** to make it available on its configured surface. Check placement, who can submit it and where answers go. Unpublishing leaves earlier submissions and actions intact.
+* **Activate a Function** to change cart or checkout behaviour. Check products, conditions and the effect on customers. Deactivating leaves completed orders unchanged.
+
+To reverse a change, start another review. Check the live version even if you have newer unsaved or unpublished edits. If a change is pending or interrupted, check its status in Mechanic before doing anything else. For a Function, inspect Shopify publication history. Avoid repeating the request.
+
+[CLI review commands](../platform/mechanic-cli.md#confirm-a-live-change-on-staging) and MCP use the same approval process. The MCP client must support a trusted confirmation form. If yours cannot show one, open Ask Mechanic for a fresh review.

@@ -350,6 +350,20 @@ Remove `--dry-run --json` to review and confirm in a terminal. **Keep `--review`
 
 Use the app builder for connected resources or edits. After a timeout, inspect saved items before starting a new review. A Form cannot create a receiving Task or connect a webhook through this workflow. No publication or activation occurs.
 
+### Confirm a live change on staging
+
+Saving and going live require separate decisions. Use this pilot only on an approved staging shop. You need the saved item's UUID. In the local fish block above, add `set -lx MECHANIC_ACTIVATION staging` alongside the existing staging settings. Choose **one** command and append `--dry-run --json` for a summary without changing anything.
+
+| Item | Go live | Reverse |
+| --- | --- | --- |
+| Task | `mechanic tasks enable ID` | `mechanic tasks disable ID` |
+| Form | `mechanic forms publish ID` | `mechanic forms unpublish ID` |
+| Function | `mechanic functions activate ID` | `mechanic functions deactivate ID` |
+
+Each command starts a fresh review. In a private terminal, omit both flags to see the full saved definition and warnings. Check the shop, ID, version and effects before entering the requested phrase yourself. Press Return to cancel. A review lasts five minutes. Piped and JSON output is limited to dry runs and omits the definition and approval token. Never use a script to answer the prompt.
+
+Enabling can send emails or modify real data. Publishing makes the Form available on configured surfaces. Activation can change checkout. Inspect connections, products, permissions and examples before proceeding. A reversal cannot undo completed actions, submissions or orders. After any timeout or pending result, inspect Mechanic and the Shopify publication history before starting another review. Never fall back to `functions publish`, which is a separate project workflow.
+
 ## Before publishing
 
 For a normal task change, this is the confidence loop:

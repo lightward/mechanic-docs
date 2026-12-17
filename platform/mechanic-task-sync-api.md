@@ -266,6 +266,17 @@ Run the shared builder checks locally. Send the normalized builder object under 
 
 Show the exact returned definition to the person reviewing the change. After confirmation send that definition and token to the matching save route within 15 minutes with the same credentials. Verify the shop, returned UUID, `status: "saved"` and `active: false`. These routes create new drafts only. Each shop can save up to 100 Forms and 100 unarchived Function drafts. A replay conflicts. Check the builder after any ambiguous response.
 
+### Live changes on staging
+
+Live changes require separate shop access. **Every active API token for an eligible shop** can request reviews and submit confirmations. Only grant tokens to clients you trust to show the exact change and require a human decision. A receipt binds the two requests. The server cannot verify who pressed the button.
+
+1. Verify the shop as above. Send `POST /v1/activation/review` with only the saved item's `kind`, UUID `id` and `action`. For `task` use `enable` or `disable`. For `form` use `publish` or `unpublish`. For `function` use `activate` or `deactivate`. Function activation also requires access to API publishing.
+2. Verify the returned `shop`, `kind`, `id` and `action`. Show the name, version, exact definition and all warnings to the reviewer. Keep the response private. Reversals use the live version. Do not send the definition or receipt to a model.
+3. Only after explicit confirmation, verify the same shop again. Within five minutes send `POST /v1/activation/confirm` with the same three fields plus the private `review_token`, using the same credential. A save receipt cannot authorize this step.
+4. Check the returned target and action. For `confirmed`, verify that `active` matches the requested state. For `pending`, `active` is null. Check Shopify publication history in Mechanic. Never retry a confirmation automatically.
+
+The shop shares 30 live reviews and 6 confirmations per minute across clients and resource types. Preview limits still apply. On HTTP 403 check permissions, tests and builder prerequisites. On 409 or an uncertain outcome check the saved and live versions before starting again. Respect `Retry-After` on 429.
+
 ## Rate limits and errors
 
 The task sync API has its own rate limits, separate from Shopify Admin API rate limits. If Mechanic returns `429 Too Many Requests`, respect the `Retry-After` response and retry later.
