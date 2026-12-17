@@ -5,11 +5,17 @@ description: >-
 
 # Previews
 
-A task uses its **preview** to demonstrate what actions the task intends to generate. Among other purposes (see below), this is also how tasks request the Shopify permissions they require.
+Use a [preview event](events.md) to see how a task responds to a particular input. Mechanic renders the Liquid and shows the actions it would propose without performing them. The preview also helps Mechanic identify the Shopify permissions your task needs.
 
-Mechanic generates a task preview by rendering the task code using a **preview event**, which resembles a live event that the task may see. The task is then responsible for rendering **preview actions** in response to the preview event, actions which are visually presented to the user and are analyzed by the platform, but are never actually performed.
+You can [check the expected outcome](events.md#check-what-your-task-would-do) of each event as you edit. For example, verify that a paid order proposes one email and that a cancelled order proposes none. You can also preview a local task file using the [Mechanic CLI](../../../platform/mechanic-cli.md#preview-locally) without saving the task to your shop.
 
-If you are editing tasks locally, the [Mechanic CLI](../../../platform/mechanic-cli.md) can preview a local task file without saving it to Mechanic.
+## When a preview is unavailable
+
+If the shop is sending too many preview requests, the editor clears the old results and waits before trying again. You can keep editing. Mechanic retries only the latest draft, up to three times automatically. It respects the server’s requested wait and increases the delay after repeated rate limits.
+
+If you see **Preview unavailable**, choose **Retry preview**. This retries the preview only. It doesn’t save your changes or run live actions. Wait for fresh results before relying on the proposed actions or permissions.
+
+The editor and the API share the shop’s [preview limits](../../../platform/mechanic-task-sync-api.md#rate-limits-and-errors). If a tool is also previewing on every keystroke, have it wait until you pause typing.
 
 {% hint style="info" %}
 **Task previews cannot access the Mechanic cache or the Shopify Admin API.** This restriction is made to increase the predictability and performance of task previews.
@@ -49,11 +55,9 @@ Some GraphQL mutations have multiple potential scope requirements, like [tagsAdd
 
 ## Sources
 
-Previews are generated using synthetic, temporary, non-persisted events – at least one for each event topic that the task subscribes to. These events are sourced from one of three places, in order of priority:
+The editor generates at least one temporary preview event for every topic the task subscribes to. It uses all the [events you define](events.md) for that topic. If you haven’t defined any, it looks for a recent matching event from your shop, then falls back to Mechanic’s sample data when available.
 
-1. If the task [defines its own preview event](events.md) for a given topic, the preview will use the defined event;
-2. Or, if the Mechanic account has a recent event with a matching topic on file, the preview will use data from that event;
-3. Or, if the event topic is standard and known to Mechanic (i.e. not a part of [the User domain](../../../platform/events/)), the preview will use illustrative example event data defined by the Mechanic platform.
+The [task sync API](../../../platform/mechanic-task-sync-api.md#checking-preview-results) and CLI skip the shop’s recent events. Define your own examples to use the same inputs in the editor and the CLI.
 
 ## Detecting preview events
 

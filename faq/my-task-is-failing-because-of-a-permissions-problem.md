@@ -1,10 +1,12 @@
 # My task is failing because of a permissions problem. Why?
 
-Mechanic works hard to detect necessary permissions, and prompt you for them up front. If you see an error message like this one, it means that Mechanic wasn't able to detect everything necessary ahead of time.
+Find the scope named in Shopify’s error message, then open your task in **Advanced mode → Permissions**. Preview the task first if you've edited it.
 
-This issue can almost always be solved by generating the right preview actions, demonstrating to Mechanic what exactly you intend to do. When you're working on your task code, look at the "Preview" section, and work to make sure that all of the important Shopify actions show up there.
+* If the scope is **Missing** or **Not requested**, [review the task's permissions](../core/tasks/permissions.md#review-task-permissions). A task can still have a **Run task** button while access is missing. Only runs that need that access are affected.
+* If the scope is absent, the preview might have skipped the code that needs it. [Use a preview event to demonstrate the missing scope](how-do-i-add-a-shopify-access-scope-to-my-task.md#debugging-steps).
+* If the scope is **Granted**, compare the failing action and resource with the permission named in the error. If you still need help, send [Mechanic support](../support.md) the run link and error message.
 
-**Start learning about previews here:** [**Core / Tasks / Previews**](../core/tasks/previews/)
+For a discount webhook, the subscription itself requires `read_discounts`. See [Discount webhooks](../core/tasks/permissions.md#discount-webhooks) if you're also seeing a request for price rule access.
 
 {% hint style="info" %}
 As an alternative to previews, you can use the [`{% permissions %}` tag](../platform/liquid/tags/permissions.md) to explicitly declare the scopes your task needs. See [Permissions](../core/tasks/permissions.md) for a full overview of both approaches.

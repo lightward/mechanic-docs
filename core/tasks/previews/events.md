@@ -1,64 +1,174 @@
+---
+description: Test a task with sample events and check which actions it would propose, including cases where it should do nothing.
+---
+
 # Defining preview events
 
-During [**task preview**](./), Mechanic scans the task's [**subscriptions**](../subscriptions.md). For each [**event topic**](../../events/topics.md) found, Mechanic constructs a synthetic **preview event**, resembling one that the task might encounter during live use.
+A **preview event** gives your task a specific input. An **expected outcome** tells Mechanic which actions the task should propose for that input. You can try several examples for the same topic, change your Liquid, and see which outcomes changed. [Previews](./) never perform the proposed actions.
 
-By default, each preview event's data is sampled from previous events that the Mechanic account has seen, for the same topic.
-
-However, developers may define their own preview events, containing whatever data the developer wishes to use for preview. This may be useful for several reasons:
-
-* Most tasks conditionally respond to events based on their data. Controlling the event data present during preview allows the developer to deterministically verify the results of the action.
-* Further, by deterministically/predictably generating actions, the developer can consistently demonstrate the permissions they need to Mechanic. (To learn more about this, see [Previews](./).)
-* Defining preview event data is usually simpler than defining [stub data](stub-data.md).
-  * Stubbing the `event` variable (or any of the [subject variables](../code/environment-variables.md#event-subject-variables)) removes any intelligence from the objects Mechanic generates from event data, a drawback avoided by defining a preview event and its data. Using the [Order object](../../../platform/liquid/objects/shopify/order.md) as an example, a task may typically access its custom attributes via `order.note_attributes.color`, or via `order.note_attributes[0].value`. This dynamic behavior is lost if the `event` variable is stubbed out, which can result in behaviors that are difficult to diagnose.
-* Multiple preview events may be defined per event topic. This allows developers to verify that their task renders the appropriate results under a variety of circumstances.
-  * Defined preview events can be labeled with a description, which is visible in the task preview pane. This makes it easy to identify the scenario that a preview event is meant to represent.
-
-{% hint style="info" %}
-Preview event definitions cannot provide for return values from Shopify query operations (i.e. output from the [shopify filter](../../../platform/liquid/filters/#shopify), or the result of traversing Shopify Liquid objects, as in `customer.orders.first`). For those purposes, use the [**stub data**](stub-data.md) technique.
-{% endhint %}
+For example, a workshop needs an email when a paid order from Shopify POS includes engraving. What happens if the order came from the online store, or if it was cancelled? [Try the example](#check-what-your-task-would-do) to check all three cases.
 
 ## Configuration
 
-Preview events may be defined using the "Edit preview events" button, in the task preview pane.
+1. Open a task in the [task editor](../../../app/task-editor.md) and switch to **Advanced mode**.
+2. In **Code**, check the task’s [subscriptions](../subscriptions.md). Open **Preview events**.
+3. Under **Create a preview event**, choose a topic to start from a sample, or choose **(blank)** to supply your own.
+4. Give each case a description, topic and data. Choose an **Expected outcome** if you want Mechanic to check it.
+5. Review **Expected outcomes** in the preview pane as you edit. Save the task to keep your examples and checks.
 
-The configuration area for preview events contains a quickstart link for each event topic the task subscribes to, allowing developers to get started using sample data if the event topic is known to Mechanic. Or, the developer may start with a blank preview event definition, filling in whatever topic and data are useful.
-
-A developer may define any number of preview events per topic. If no preview events are defined for a given topic, Mechanic will construct its own ad-hoc event during preview.
+Mechanic uses your definitions for each matching topic. For subscribed topics without a definition, Mechanic [generates a sample](./#sources). A sample in the editor can contain real shop data. Replace it with made-up values before saving or sharing your examples.
 
 ### Properties
 
 #### Description
 
-Displayed beneath the event topic in the preview pane, allowing the developer to distinguish one scenario from another.
+Name the scenario so you can recognize it in the results, such as “Cancelled POS order”.
 
 #### Topic
 
-Identifies the event definition to Mechanic, when Mechanic goes to construct preview events by topic.
+Use the [event topic](../../events/topics.md) the task subscribes to, such as `shopify/orders/paid`. Adding a preview event doesn’t subscribe the task to that topic.
 
 #### Data
 
-Used to construct `event.data`, and may be set to whatever values are useful in representing a specific scenario. The data structures used here should resemble what Mechanic will receive for a live event of the same topic.
+In **Data (JSON)**, paste only the payload that becomes `event.data`. For an order event, use the order fields directly. If your code reads only `order.email`, this is enough.
 
-Notably, the data here _can_ be limited to just the properties that are useful. For example, while Mechanic might normally generate a complete payload for shopify/orders/create, the developer might only care about the `"email"` property of the order – and so their defined preview event data might be limited to just that property. (Note that the inverse may not be true: defining preview event data for traversals into other objects, e.g. using preview event data to define a value for `order.line_items[0].product.title`, will _not_ work.)
+```json
+{"email": "shopper@example.com"}
+```
 
-### Example
+Defining an event lets Mechanic build the usual [subject variables](../code/environment-variables.md#event-subject-variables) for you. For example, you can read custom attributes on an [order](../../../platform/liquid/objects/shopify/order.md) using either `order.note_attributes.color` or `order.note_attributes[0].value`.
 
-For a trivial task, subscribing to shopify/customers/create, and having the following task code...
+Keep the input intact when the task runs. If you assign a sample `order` whenever `event.preview` is true, you replace every case with the same order. Use [stub data](stub-data.md) for separate Shopify queries or lookups such as `customer.orders.first`, which can’t fetch live data during preview.
+
+#### Expected outcome
+
+| Choose | What Mechanic checks |
+| --- | --- |
+| **No expectations** | Show the preview without checking its actions. Use this to explore an example. |
+| **No actions** | The task must run successfully and propose zero actions. Logs are fine. |
+| **Specific actions** | List every action type and its exact count. Choose **Add another action type** if needed. An extra or missing action fails the check. |
+
+Counts must be whole numbers greater than zero. Mechanic counts all the actions proposed across the task runs for that event, including runs from delayed subscriptions. The order of the actions doesn’t matter.
+
+For **Email**, you can also enter a **Recipient** or **Subject**. Each field you fill in must match every proposed email exactly. For example, a single address in an array differs from that same address supplied as a string. The check examines the proposed email before delivery.
+
+## Check what your task would do
+
+Start a new task and use **Import** in the task editor to paste the complete **Task JSON** below. Keep the task disabled. You can preview the example without saving it. The **Liquid** tab shows the same script in a more readable form.
+
+{% tabs %}
+{% tab title="Task JSON" %}
+
+```json
+{
+  "name": "Email the workshop for paid POS engraving orders",
+  "subscriptions": ["shopify/orders/paid"],
+  "subscriptions_template": "shopify/orders/paid",
+  "options": {},
+  "script": "{% if order.source_name == \"pos\" and order.cancelled_at == nil %}\n  {% for item in order.line_items %}\n    {% for property in item.properties %}\n      {% if property.name == \"Engraving\" and property.value != blank %}\n        {% action \"email\" %}\n          {\"to\":\"workshop@example.com\",\"subject\":\"Engraving\",\"body\":{{ property.value | json }}}\n        {% endaction %}\n        {% break %}\n      {% endif %}\n    {% endfor %}\n  {% endfor %}\n{% endif %}",
+  "preview_event_definitions": [
+    {
+      "description": "Paid POS order with engraving",
+      "event_attributes": {
+        "topic": "shopify/orders/paid",
+        "data": {
+          "source_name": "pos",
+          "cancelled_at": null,
+          "line_items": [
+            {"properties": [{"name": "Engraving", "value": "Private engraving"}]}
+          ]
+        }
+      },
+      "expected_actions": {
+        "email": {"count": 1, "fields": {"to": "workshop@example.com"}}
+      }
+    },
+    {
+      "description": "Cancelled POS order",
+      "event_attributes": {
+        "topic": "shopify/orders/paid",
+        "data": {
+          "source_name": "pos",
+          "cancelled_at": "2026-01-09T12:00:00Z",
+          "line_items": [
+            {"properties": [{"name": "Engraving", "value": "Private engraving"}]}
+          ]
+        }
+      },
+      "expected_actions": {}
+    },
+    {
+      "description": "Paid online order",
+      "event_attributes": {
+        "topic": "shopify/orders/paid",
+        "data": {
+          "source_name": "web",
+          "cancelled_at": null,
+          "line_items": [
+            {"properties": [{"name": "Engraving", "value": "Private engraving"}]}
+          ]
+        }
+      },
+      "expected_actions": {}
+    }
+  ]
+}
+```
+
+{% endtab %}
+{% tab title="Liquid" %}
+
+The subscription is `shopify/orders/paid`. The script proposes one [email](../../actions/email.md) per engraved line item on an uncancelled POS order.
 
 ```liquid
-{% if customer.email contains "gmail.com" %}
-  {% log message: "got a gmail user!", email: customer.email %}
-{% else %}
-  {% log message: "got someone else!", email: customer.email %}
+{% if order.source_name == "pos" and order.cancelled_at == nil %}
+  {% for item in order.line_items %}
+    {% for property in item.properties %}
+      {% if property.name == "Engraving" and property.value != blank %}
+        {% action "email" %}
+          {"to":"workshop@example.com","subject":"Engraving","body":{{ property.value | json }}}
+        {% endaction %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+  {% endfor %}
 {% endif %}
 ```
 
-... we define two preview events, one which represents a Gmail user, and one which does not. This allows us to easily assert that the task behaves properly in both scenarios.
+{% endtab %}
+{% tab title="Expected outcomes" %}
 
-![](<../../../.gitbook/assets/2022-04-01 17.23.24.gif>)
+| Preview event | Expected | Proposed | Result |
+| --- | --- | --- | --- |
+| Paid POS order with engraving | 1 email to `workshop@example.com` | 1 email | Passed |
+| Cancelled POS order | No actions | No actions | Passed |
+| Paid online order | No actions | No actions | Passed |
+
+{% endtab %}
+{% endtabs %}
+
+Open **Preview events**. All three orders have the same engraving. The first checks one email and its recipient. The other two each change one fact and require **No actions**.
+
+In **Code**, remove `and order.cancelled_at == nil` from the first line. Leave the examples alone. Only **Cancelled POS order** should now show **Mismatch**. The task proposed one email when it should have proposed none. Restore the condition and check that all three pass again.
+
+### Reading the results
+
+| Result | What to do |
+| --- | --- |
+| **Passed** | The proposals matched. Check that your examples cover all the branches you care about. |
+| **Mismatch** | Compare the expected and proposed counts. If the counts match, check the email recipient and subject. |
+| **Not run** | Check the topic and the task’s subscriptions. A skipped event can’t prove the task should do nothing. |
+| **Run failed** | Review the task or action error in the preview pane, fix it and try again. |
+| **Not checked** | Mechanic didn’t return a result for that check. [Retry the preview](./#when-a-preview-is-unavailable) before relying on it. |
+
+You can still save a task with a mismatch. Review unexpected results before enabling the task. A passing preview checks the examples you supplied. It can’t confirm that an email will arrive.
+
+### Example
+
+If you’re following [Practicing writing tasks](../../../resources/tutorials/practicing-writing-tasks.md), try two events with topic `shopify/customers/create`. Use one address ending in `@gmail.com` and a second ending in `@example.com`. Expect the Shopify action your task uses to tag the first customer, and choose **No actions** for the second. Include any other fields your code needs, such as a sample customer ID.
 
 ## Versioning
 
-Preview event definitions are stored along with the task itself, and thus are present in the tasks version history (and, naturally, in task exports).
+Preview events and expectations are part of the task’s version history and [JSON export](../import-and-export.md). Keep descriptions, payloads and expected field values free of private information.
 
-Because definitions are a part of the task itself, they're appropriate for use as a testing tool, allowing the developer to verify that a task behaves as intended at every stage of the task's development.
+In a task file, each entry in `preview_event_definitions` can have an `expected_actions` key alongside `description` and `event_attributes`. Omit the key for **No expectations**, use `{}` for **No actions**, or specify exact counts and optional email fields as in the example. You can run the same checks with the [Mechanic CLI](../../../platform/mechanic-cli.md#preview-locally) or [task sync API](../../../platform/mechanic-task-sync-api.md#preview-and-publish-behavior).
