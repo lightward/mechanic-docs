@@ -18,7 +18,7 @@ Mechanic support covers the platform and [task library](resources/task-library/)
 
 ## Share feedback
 
-[Suggest a feature](mailto:team@usemechanic.com?subject=Mechanic%20feature%20request), [request a library task](resources/task-library/requesting.md) or [suggest an improvement](mailto:team@usemechanic.com?subject=Mechanic%20general%20feedback). Tell us what you’re trying to do and what gets in the way. Please leave out customer details and passwords.
+[Suggest a feature](https://mechanic.dev/feedback/?type=feature-request), [request a library task](resources/task-library/requesting.md) or [suggest an improvement](https://mechanic.dev/feedback/). Tell us what you’re trying to do and what gets in the way. Please leave out customer details and passwords.
 
 ## Ask Mechanic
 

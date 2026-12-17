@@ -241,7 +241,7 @@ Decode base64-encoded file content with Liquid, using Mechanic's \[decode\\\_bas
 
 ### Client-specific endpoints
 
-When configuring an integration with external apps and services, some require specific behavior from webhook hosts – usually for the purposes of validating a webhook before it's enabled. Mechanic includes specific support for some known webhook clients. To request another, [email the Mechanic team](mailto:team@usemechanic.com?subject=Mechanic%20feature%20request) with the service name and a link to its webhook documentation.
+When configuring an integration with external apps and services, some require specific behavior from webhook hosts – usually for the purposes of validating a webhook before it's enabled. Mechanic includes specific support for some known webhook clients. To request another, [share your request](https://mechanic.dev/feedback/?type=feature-request) with the service name and a link to its webhook documentation.
 
 A webhook invocation signals its client selection via a path suffix. Given a webhook URL of `webhooks.mechanic.dev/0000..0000`, a client-specific endpoint for Ship24 (for example) would be available at `webhooks.mechanic.dev/0000..0000/ship24`.
 
