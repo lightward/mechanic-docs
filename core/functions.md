@@ -50,6 +50,53 @@ For an automatic discount, enter a **Label shown to shoppers** under **Discount 
 
 To give one path its own label, open its **Then** step and choose **Customize label for this outcome**. When the discount applies, the test cart shows the matching path’s label beside the savings. A path with no override uses the discount’s default label. Code discounts show the code the buyer entered.
 
+## Set a discount percentage from a metafield
+
+Use a metafield when the percentage varies by item or customer. For example, you can store 10 on one variant and 15 on another. A shopper buying both gets 10% off the first and 15% off the second. You can update those values in Shopify without republishing the Function.
+
+In the **Then** step of a discount, choose **Selected items** under **Discount applies to** and select **Percentage off**. Under **Percentage source**, choose where the rate comes from. Enter the namespace and key, such as `custom.discount_percent`, in **Percentage metafield**.
+
+| Percentage source | Where to store the rate |
+| --- | --- |
+| **Product metafield** | On the product, for all its eligible variants. |
+| **Variant metafield** | On each variant, so sizes or colors can have different rates. |
+| **Customer metafield** | On the customer's profile, for all their eligible items. |
+| **Variant metafield by tier (JSON)** | On each variant, with a separate rate for each tier. See the example below. |
+
+Use a number greater than 0 and at most 100, with up to two decimal places. For 12.5% off, enter `12.5`. A missing or invalid rate, such as `12.5%`, gives that item no discount. Mechanic uses the first matching path even if the rate is missing.
+
+Metafield rates apply to every eligible unit at its selling price. If **Percentage source** is missing, choose **Apply to eligible units** under **Reward quantity** and clear **Limit discounted units** and **Calculate from the compare-at price**.
+
+### Give members different rates on the same variant
+
+Suppose a $20 tote costs $16 for Gold members and $18 for Silver members. The customer's tier determines which path matches. The variant holds the two percentages.
+
+1. In Shopify, set a customer metafield such as `custom.tier` to `gold` or `silver`. On the tote variant, store `{"gold":20,"silver":10}` in a JSON metafield called `custom.rates`.
+2. In Mechanic, choose **Functions → Create function → Give a discount → Create blank rule**. Under **When**, add a **Customer metafield** condition. Enter `custom.tier`, choose **Equals** and enter `gold`.
+3. Under **Then**, choose **Selected items** and **Percentage off**. Select **Variant metafield by tier (JSON)**, enter `custom.rates` and set **Tier key** to `gold`. Check **Discounted items** to make sure the tote is eligible.
+4. Open the first path’s actions menu and choose **Duplicate path**. On the copy, change the **Metafield value** under **Otherwise, if** and the **Tier key** under **Then** to `silver`. The key selects the percentage. The **When** condition determines who qualifies.
+5. In **Test cart → Edit cart**, set the quantity to one **Canvas tote** and zero for the other items. Choose **Known customer** under **Customer identity**. Enter `gold` for the test customer’s `custom.tier`. Under **Sample percentages**, enter `20` for the tote in the gold tier and `10` in the silver tier.
+6. Check that the tote costs $16. Change the test customer’s tier to `silver` and check for $18. Try a guest or a different tier and check for the full $20. The test cart uses your sample values. It doesn't read a real customer's profile.
+
+**Equals** compares the exact stored text. To accept any nonempty customer metafield, choose **Has a value** instead. Neither condition matches a guest or a customer with no value. You can use customer metafield conditions with any Function type.
+
+### Limits when using metafields
+
+* Use one customer metafield key across conditions, customer percentages and customer-specific variant limits in a rule. Product percentages and product filters also share one product metafield key.
+* For variant percentages, every path must use a variant percentage. You can use up to two distinct variant metafield keys. Keep each key in the same format across paths. This type of discount can't also use product metafield filters or cart and line attributes.
+* Tier keys are case-sensitive. Use 1–64 characters from `A–Z`, `a–z`, `0–9`, `_` and `-`. Keep the JSON object flat and small because Shopify supplies it for every cart line.
+* To switch an already published discount to or from variant percentages, create a new Function. You also need a new Function to switch between an automatic discount and a discount code.
+
+## Limit a discount to customer segments
+
+To offer a discount to existing Shopify customer segments, open **Discount settings → Eligible customers** and choose **Selected Shopify segments**. Paste a Shopify segment link or enter its numeric ID. Choose **Add segment** to include another group. Shopify allows [up to 5 segments for an automatic discount and 100 for a discount code](https://help.shopify.com/en/manual/discounts/managing-discounts).
+
+A buyer must belong to at least one selected segment to qualify for any path. The conditions on that path must also match. For example, if you restrict the tote offer to a wholesale segment, a Gold customer outside that segment pays $20.
+
+In **Test cart → Edit cart**, turn **Test buyer belongs to a selected segment** on and off to simulate both cases. Mechanic needs `read_customers` to verify your segment selection when you [publish](#publish-your-rule).
+
+To change eligibility later, edit the selected segments or choose **All customers**, save the draft and publish again. Shopify can take several minutes to apply eligibility changes at checkout, even after confirming the update. Check with an eligible customer and an ineligible customer before announcing the offer.
+
 ## Offer a discount in store
 
 To offer three T-shirts for $30 at the register, open **Discount settings** and set **Eligible checkouts** to **Shopify POS only**. The same three shirts now cost $30 in POS and $50 in a checkout outside POS. This setting covers every path in the rule.

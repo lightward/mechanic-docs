@@ -210,6 +210,25 @@ Use `--verbose` if you want the terminal to show event, task run, and action run
 mechanic tasks preview order-tagger --verbose
 ```
 
+To check a specific case, add [expected outcomes](../core/tasks/previews/events.md#check-what-your-task-would-do) to your task’s preview events. The task JSON in that example is ready to use. Save it as `tasks/pos-engraving.json` in your configured project. From your local fish terminal, run either command to preview the same file.
+
+```fish
+mechanic tasks preview pos-engraving
+mechanic tasks preview pos-engraving --json
+```
+
+With CLI 0.2.2 or later, the terminal compares **Expected** and **Proposed** actions for each checked event. The paid POS order should propose one email. The cancelled and online orders should propose none. Remove the cancellation check in the Liquid and only the cancelled case should show `mismatch`. Restore the condition before continuing.
+
+| Exit code | Task preview result |
+| --- | --- |
+| `0` | The preview passed. An event without an expectation can still appear in a successful preview. |
+| `1` | A run failed, an expectation differed, a checked event didn’t run, or the API didn’t confirm every requested local check. |
+| `2` | The task or its expectations were invalid. Correct the validation errors and preview again. |
+
+Use `--json` to inspect the [per-event results](mechanic-task-sync-api.md#checking-preview-results). The CLI also checks that a successful response confirms every expectation supplied locally or via `--stdin`. Use `--remote` to preview the saved task on the shop. In that case, only the server knows which expectations were saved.
+
+If the request was rate limited, wait for the indicated delay before retrying. A rate limit gives you no result for the draft. Review verbose or JSON output for private data before sharing it.
+
 `tasks preview --stdin` reads task JSON from stdin instead of local files. See [AI and agent workflows](mechanic-cli.md#ai-and-agent-workflows) for editor and automation use.
 
 {% endstep %}
@@ -508,7 +527,7 @@ Editors and other tools can preview in-memory task content without writing it to
 cat build/order-tagger.json | mechanic tasks preview order-tagger --stdin --json
 ```
 
-`--stdin` treats the piped content as the source of truth, so it skips the stale helper directory check. Preview exits `0` when the preview passes, `1` when sample runs fail, and `2` when the task is invalid.
+`--stdin` treats the piped content as the source of truth, so it skips the stale helper directory check. It uses the same [preview checks and exit codes](mechanic-cli.md#preview-locally) as a local task file.
 
 When a `--json` command fails before producing its normal output (auth problems, network failures, rate limits), it prints a JSON error envelope to stdout instead, with exit codes unchanged:
 
@@ -516,7 +535,7 @@ When a `--json` command fails before producing its normal output (auth problems,
 { "error": { "message": "Mechanic API rate limit exceeded.", "status": 429, "retry_after_seconds": 7 } }
 ```
 
-With `--json`, stdout is always a single JSON document: the command's normal output, or this error envelope. Previews are [rate limited](mechanic-task-sync-api.md#rate-limits-and-errors) per token; tools that preview on every edit should debounce, keep one preview in flight, and wait `retry_after_seconds` before retrying.
+With `--json`, stdout is a single JSON document containing either the command output or this error envelope. Editors and automation share the shop’s [preview limits](mechanic-task-sync-api.md#rate-limits-and-errors). Wait for a pause in typing, keep one request in flight and retry only the latest draft after `retry_after_seconds`.
 
 ## Related
 

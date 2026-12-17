@@ -39,6 +39,8 @@ When a subscription uses a `user/...` topic backed by a [custom Shopify webhook]
 
 Create test events to see how your task will behave without affecting real data. You can define multiple preview events per topic to test different scenarios, label them with descriptions, and use [stub data](../core/tasks/previews/stub-data.md) (hardcoded sample data that stands in for real API responses) to mock Shopify API responses. The task [preview](../core/tasks/previews/) updates automatically as you edit, showing generated actions, errors, and any Shopify permission changes.
 
+You can set an **Expected outcome** for each example to check which actions your task proposes. [Try a paid order example](../core/tasks/previews/events.md#check-what-your-task-would-do).
+
 ### JavaScript tab
 
 Add JavaScript that runs in your customers' browser on the online storefront or order status page. Most tasks don't use this — it's for tasks that need client-side interactivity.
@@ -51,7 +53,7 @@ Add JavaScript that runs in your customers' browser on the online storefront or 
 
 ### Permissions tab
 
-A read-only view of the Shopify API [permissions](../core/tasks/permissions.md) your task requires. Mechanic scans your code and preview events to determine these automatically — you don't need to manage them manually.
+Preview your draft to see each required Shopify scope marked **Granted**, **Missing**, or **Not requested**. For a saved, enabled task, choose **Grant access** or **Manage permissions** when prompted. See [Review task permissions](../core/tasks/permissions.md#review-task-permissions).
 
 ### Docs & Tags tab
 

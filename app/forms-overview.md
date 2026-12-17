@@ -16,6 +16,8 @@ Open **Forms → Create form** in Mechanic and choose where the form will be use
 | [POS forms](pos-forms.md) | Shopify POS | Engraving instructions, gift notes, customer follow-up requests |
 | [Customer account and Order status forms](account-and-order-forms.md) | Shopify's new customer account pages and Order status page | Account questions, requests about a specific order |
 
+To let customers pick a product or variant from your Shopify catalog, use a [collection dropdown](forms.md#use-a-shopify-collection-in-a-dropdown) in a storefront form. The [sample request walkthrough](forms.md#collect-a-sample-request) shows how to display a subtotal as the shopper changes the quantity.
+
 Each surface has its own placement options and supported fields. Choose a starter or build from scratch, then follow the guide for that surface to connect and place the form.
 
 To show a message with an optional link or question on an account or order page, see [Customer account and order information](account-information.md).

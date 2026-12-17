@@ -1,6 +1,6 @@
 # permissions
 
-The `permissions` tag explicitly declares which Shopify API access scopes a task requires. This gives Mechanic an exact list of the scopes your task needs, instead of relying on automatic detection. Use this tag when you want to be explicit, or when automatic detection is difficult or ambiguous. Task previews are still important for showing users what the task will do and for verifying task behavior. For a broader overview, see [Permissions](../../../core/tasks/permissions.md).
+The `permissions` tag explicitly declares which Shopify API access scopes a task requires. Mechanic combines these scopes with those it detects from subscriptions, task code and previews. Use this tag if a preview misses a permission your task needs. You can [check each scope in the task editor](../../../core/tasks/permissions.md#review-task-permissions). For a broader overview, see [Permissions](../../../core/tasks/permissions.md).
 
 ## Usage
 

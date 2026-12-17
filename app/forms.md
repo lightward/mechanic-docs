@@ -69,13 +69,15 @@ Existing forms keep their appearance until you choose a different display option
 
 Let customers choose from your catalog without copying product names into the form. Try the [sample request walkthrough](#collect-a-sample-request) below. For an existing form, add a **Dropdown**, set **Options source** to **Shopify collection**, click **Choose collection**, then set **Selection style**.
 
-| Selection style | What the customer sees | Answer saved | Preview a starter |
+| Selection style | What the customer sees | Answer saved | Try a starter |
 | --- | --- | --- | --- |
 | **Product first, then variant** | A product list, then the variants for that product. If only one variant qualifies, the form selects it automatically. | Variant ID | [Sample request](https://tasks.mechanic.dev/forms/sample-request) |
 | **All variants in one list** | One list with product and variant names together. | Variant ID | [Availability inquiry](https://tasks.mechanic.dev/forms/availability-inquiry) |
 | **Products only** | One list of products, regardless of how many variants each has. | Product ID | [Product registration](https://tasks.mechanic.dev/forms/product-registration) |
 
-The form loads the collection from Shopify on each page load, using the visitor’s country and language. After editing a collection in Shopify, reload the page to see the changes. You can update the collection without republishing the form.
+To try a starter before you create a draft, open **Forms → Create form → Online store** and choose **Preview** on its card. The preview uses sample products. For example, **Large** is sold out on the Classic T-shirt. It appears in **Availability inquiry** and stays out of **Sample request**.
+
+The published form loads the collection from Shopify each time a visitor opens the page, using their country and language. After editing a collection in Shopify, reload the page to see the changes. You can update the collection without republishing the form.
 
 Keep **Only show available options** selected to offer items Shopify marks available for sale. Clear it to let customers ask about sold-out sizes or register products they already own. The items still need to be visible on the storefront.
 
@@ -91,6 +93,7 @@ Keep **Only show available options** selected to offer items Shopify marks avail
 
 ### Troubleshoot collection choices
 
+* **The form won’t load on a password-protected shop.** Open the storefront in a new tab and enter the store password if prompted. Return to the page with the form in the same browser and reload it. You can leave password protection on.
 * **No products are available.** Check that the collection and its products are visible on the online store in the visitor’s market. If you want to include sold-out items, clear **Only show available options**.
 * **Too many choices.** Try a smaller collection. Across its collections, a form can load up to 500 products and 5,000 variants within 60 requests and 20 seconds. Many variants per product can exhaust the request limit first. If loading exceeds any limit, the form stops before showing a partial list.
 * **A variant is required on an optional field.** With **Product first, then variant**, customers who choose a product must select a variant or clear their product choice to skip the question.
@@ -128,6 +131,21 @@ Use a form to learn what a potential customer needs, then let your tasks deliver
 | **Service or repair request** | The service needed, product or item, supporting photos, and preferred date. | Email your service team, including attachments when enabled, and save requests for review. |
 
 Use the [email and storage tasks](#put-submissions-to-work) below, or subscribe your own tasks to the same webhook. The starters collect the information; your team or your configured tasks decide how to qualify and follow up on each inquiry. Start with the [quote-request walkthrough](#example-collect-and-follow-up-on-quote-requests).
+
+### Choose which contact details identify the shopper
+
+The **Mechanic form** block can share the shopper’s own email address and phone number with [Shopify’s Visitor API](https://shopify.dev/docs/api/web-pixels-api/emitting-data#visitor-api) when Shopify allows analytics processing. This does not subscribe the shopper to marketing.
+
+In the Shopify theme editor, select the block and look under **Shopify visitor identification**. Review both settings when you switch forms.
+
+| Setting | What a blank setting recognizes |
+| --- | --- |
+| **Shopper email field key** | An Email field with key `email` and label “Email” or “Email address” |
+| **Shopper phone field key** | A Phone field with key `phone` or `tel` and label “Phone” or “Phone number” |
+
+The default labels also accept “Your” at the start and ignore capitalization. For other labels or languages, enter the field key from **Field data**. Enter `off` to skip a contact type. For example, if a gift form asks only for the recipient’s email, set **Shopper email field key** to `off`. Never point it at the recipient’s address.
+
+For a webhook form, identification happens after Mechanic receives the submission. For a cart form, it happens at normal cart checkout after Shopify confirms the save, and only for contact details edited on that page. Typing, restoring a cart and testing in the theme editor don’t trigger identification. If Shopify’s privacy setting is unavailable or disallows analytics processing, the form skips identification and still works.
 
 ## Save answers to the cart
 

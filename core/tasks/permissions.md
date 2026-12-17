@@ -1,13 +1,25 @@
 ---
 description: >-
-  How Mechanic determines Shopify API access scopes from your task code — automatic detection and explicit declarations.
+  See which Shopify permissions a task needs, how Mechanic detects them and where to approve access.
 ---
 
 # Permissions
 
-Mechanic determines Shopify API access scopes (like `read_orders` or `write_products`) from your task code. It can infer scopes from several places, including subscriptions, Shopify data access in task code, and actions rendered during preview. When your shop needs additional access, Mechanic will surface that in the app. The Permissions area in Settings shows granted and required scopes; it does not grant scopes directly.
+A Shopify access scope is permission to do something in your store. For example, `read_orders` lets a task read order data and `write_products` lets it change products. Mechanic can detect the scopes a task needs or you can declare them in Liquid. Shopify handles approval.
 
-There are two approaches, and both are fully supported:
+## Review task permissions
+
+On the dashboard, Mechanic names the features that need access and counts affected **enabled** tasks. Look for **Permissions required** beside a task. **Run task** can still be available because the code that needs a permission might only run for some events.
+
+Open the task in [Advanced mode](../../app/task-editor.md#advanced-mode), preview your changes and choose **Permissions**. Check the status beside each scope.
+
+| Status | What to do |
+| --- | --- |
+| **Granted** | Mechanic already has this access for the task. |
+| **Not requested** | The preview needs a scope that Mechanic hasn't requested yet. If you want to run this task, enable it and save your changes. |
+| **Missing** | Save any edits and make sure the task is enabled. Choose **Grant access** to review the request in Shopify, or **Manage permissions** to review access in Mechanic. |
+
+After approval, return to the task and check that the scope shows **Granted**. Open [Settings → Permissions](../../app/settings.md#permissions) to see which tasks and Functions use the same scope and whether Forms needs it too.
 
 ## Automatic detection
 
@@ -29,6 +41,12 @@ To get the best results:
 
 For full details on how previews work, see [Previews](previews/).
 
+### Discount webhooks
+
+Mechanic requests `read_discounts` for the [Shopify event topics](../../platform/events/topics.md) `shopify/discounts/create`, `shopify/discounts/update`, `shopify/discounts/delete`, `shopify/discounts/redeemcode_added` and `shopify/discounts/redeemcode_removed`.
+
+For example, a task that only logs the data from `shopify/discounts/update` needs `read_discounts`. Subscribing to that event alone doesn't require `read_price_rules`. If you see that scope, check for a separate price rule lookup or an explicit declaration. Changing a discount can also require `write_discounts`.
+
 ## Explicit declaration with `{% permissions %}`
 
 You can declare the exact scopes your task needs directly in your task code using the `{% permissions %}` tag:
@@ -40,7 +58,7 @@ write_products
 {% endpermissions %}
 ```
 
-This tells Mechanic precisely which scopes to request, without relying on automatic detection. It's simpler and more predictable — useful when:
+An explicit declaration adds scopes to the permissions Mechanic detects. It can help in these cases.
 
 * Your task's permissions are hard to infer automatically
 * You want to be explicit about what your task needs
@@ -66,7 +84,7 @@ Saving a [storefront form](../../app/forms.md) adds `read_themes` so Mechanic ca
 
 Forms uses Mechanic’s app access for placement discovery and these resource checks. It does not add these scopes to a custom Shopify API token supplied for your tasks.
 
-Saving a [Function](../functions.md#publish-your-rule) adds the Shopify permission for its type. For example, a discount needs `write_discounts`. The saved rule can also need access to selected products or POS locations. Mechanic lists the Functions that need each scope in **Settings → Permissions**.
+Saving a [Function](../functions.md#publish-your-rule) adds the Shopify permission for its type. For example, a discount needs `write_discounts`. A discount restricted to [Shopify customer segments](../functions.md#limit-a-discount-to-customer-segments) also needs `read_customers` so Mechanic can verify the segments at publication. Rules that select products or POS locations can require `read_products` or `read_locations`. Both the saved draft and the live rule count. Mechanic lists the Functions that need each scope in **Settings → Permissions**.
 
 ## Troubleshooting
 

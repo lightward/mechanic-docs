@@ -212,9 +212,28 @@ Avoid putting raw secret values in shell history. For most workflows, prefer the
 
 ## Preview and publish behavior
 
-Preview requests do not create, update, save, enable, or run a task. They ask Mechanic to evaluate local or remote task content through preview mode and return the result.
+A preview evaluates the task without saving it, enabling it or performing any actions.
 
 Use `POST /v1/tasks/preview` for local task content that is not linked to an existing Mechanic task. Use `POST /v1/tasks/:id/preview` when you want to preview draft local content in the context of an existing task. If no task body is sent to `/v1/tasks/:id/preview`, Mechanic previews the current saved task.
+
+### Checking preview results
+
+Send your task under the `task` key. Each entry in `task.preview_event_definitions` can include `expected_actions`. See the [complete example](../core/tasks/previews/events.md#check-what-your-task-would-do) for the input format. The public API uses your definitions or sample data for the topic. It doesn’t pull recent shop events to fill in missing examples.
+
+Check the response’s top-level `status` even on HTTP 200. It is `passed` only when all runs and requested checks succeed. It is `failed` if a task or action fails, a checked event doesn’t run, or any expectation differs. A mismatch can fail a preview with zero failed runs. Invalid expectations return HTTP 400 with `status` set to `invalid` and details in `errors.preview_event_definitions`.
+
+When you supply checks, `expectations` contains one result per checked definition, in definition order. Use the zero-based `definition_index` to match a result to its input and `event_index` to find the event in `events` when present. The two indexes can differ. The array is omitted for a preview without checks.
+
+| Result `status` | Meaning |
+| --- | --- |
+| `passed` | Counts and all requested email fields matched. |
+| `mismatch` | Compare `expected` with `actual` and inspect `mismatched_fields` for names like `email.to`. |
+| `not_run` | No task ran for this definition. Check the subscriptions. |
+| `runtime_error` | A task or action failed. Inspect the corresponding run error. |
+
+The last two results omit `actual`. Before accepting a preview in an integration, verify that every requested check has a corresponding passing result.
+
+### Publishing a task
 
 Publishing writes task content to Mechanic. It does not enable or disable an existing task. New tasks created through task sync are created disabled. Review and enable them in the app when they are ready.
 
@@ -230,10 +249,12 @@ Current task sync limits:
 * authenticated API token requests: 300/min per token
 * task writes: 120/min per token
 * shop status requests: 60/min per token
-* task previews: 30/min per token
-* preview concurrency: at most 2 running previews per token, and at most 4 running previews per shop through the task sync API
+* task previews allow 30 requests per minute per token, within a shop limit of 120 per minute shared by editor sessions and API tokens
+* at most two previews per token and four per shop can run at once. The shop limit includes the editor
 
-Avoid tight preview loops in CI or agents.
+A request with multiple preview events counts once, even if the task fails validation. Capacity refills continuously. Function checks also use the token’s preview allowance and the shared concurrency slots.
+
+If a preview returns HTTP 429, there is no result for that draft. Wait at least as long as `Retry-After` specifies, then retry the latest draft only. Keep saves and publishes out of this retry loop. The [task editor](../core/tasks/previews/#when-a-preview-is-unavailable) retries rate-limited previews automatically.
 
 Common responses:
 

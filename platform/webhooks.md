@@ -118,10 +118,12 @@ Mechanic's webhook request header representation has an important limitation: th
 This means that a request which defines both `X-Foo: Bar` and `X-Foo: Baz` headers will be represented thusly:
 
 ```json
-"headers": {
-  "x-foo": [
-    "Bar,Baz"
-  ]
+{
+  "headers": {
+    "x-foo": [
+      "Bar,Baz"
+    ]
+  }
 }
 ```
 
@@ -132,11 +134,13 @@ As of this writing (2023-03-08), an upstream provider of Mechanic's does not hav
 When this issue is resolved, the header example above will be represented as follows:
 
 ```json
-"headers": {
-  "x-foo": [
-    "Bar",
-    "Baz"
-  ]
+{
+  "headers": {
+    "x-foo": [
+      "Bar",
+      "Baz"
+    ]
+  }
 }
 ```
 

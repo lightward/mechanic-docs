@@ -22,11 +22,13 @@ The Settings page is organized into sections, accessed from the sidebar on the l
 
 ## Permissions
 
-Most of the time, Mechanic figures out the Shopify API scopes your tasks need from subscriptions, Shopify data access, and previewed Shopify actions. This section shows which scopes are already granted and which ones still need approval; it does not grant scopes directly. When scopes need approval, Mechanic prompts you to update Shopify access. When a task's needs are hard to prove during preview — for example, when a mutation's scope depends on a realistic resource ID, or logic only runs in a live branch — you can declare scopes directly with the [`permissions` tag](../platform/liquid/tags/permissions.md). Active [custom Shopify webhooks](../platform/shopify/custom-webhooks.md) can also contribute required scopes.
+Open **Settings → Permissions** to see the access your store uses. Under **Required access scopes**, find a scope and follow the links to the tasks, Functions or [custom Shopify webhooks](../platform/shopify/custom-webhooks.md) that need it. **Available access scopes** shows the access already available. You can also [check each scope in the task editor](../core/tasks/permissions.md#review-task-permissions).
+
+If Mechanic needs more access, choose **Grant access** when prompted and review the request in Shopify. If you use a custom Shopify API token for tasks and see **Manage permissions**, check the missing scopes here, update the custom app's access in Shopify, then choose **Re-check Mechanic’s access**. If you see **Update access** for unused scopes, you can review and remove access that Mechanic no longer needs.
 
 Saved [storefront forms](forms.md) also require permission to read themes, so Mechanic can show where each form is placed. [Dropdowns connected to a collection](forms.md#use-a-shopify-collection-in-a-dropdown) and visibility conditions that select products, variants, or collections also require product read access. These requirements use the same access approval flow. Theme read access does not allow Forms to change theme files. See [Permissions](../core/tasks/permissions.md) for the full model.
 
-This page also lists the saved [Functions](../core/functions.md#publish-your-rule) that need each permission.
+A [Function that limits a discount to customer segments](../core/functions.md#limit-a-discount-to-customer-segments) needs `write_discounts` to publish the discount and `read_customers` to verify your selected segments.
 
 <figure><img src="../.gitbook/assets/mechanic-permissions.png" alt="The Permissions section in Mechanic settings, showing required and available Shopify API scopes"><figcaption></figcaption></figure>
 
