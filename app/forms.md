@@ -35,7 +35,9 @@ You can also [save answers to the cart](#save-answers-to-the-cart), for gift mes
 
 You can add up to 50 fields. Under a selected field’s **Field data**, its **Field key** identifies the answer for your tasks. Keep this key stable once a task uses it; you can still change the question’s label.
 
-There are nine starters: **Warranty request**, **Service or repair request**, **Request a quote**, **Request a quote from your cart**, **Add a gift message**, **Wholesale application**, **Customization request**, **Customer feedback**, and **Basic form**. Longer starters have two or three steps; some include conditional questions and optional uploads. Every field and message is editable. **Request a quote from your cart** starts with a button that opens the form, includes the current cart with the submission, and stays hidden while the cart is empty. Place it on your cart page and connect the draft-order task described below. Change its conditions in **Visibility** to suit your workflow. Choose your own webhook in Submission settings before publishing a form that sends to tasks. **Add a gift message** saves to the cart instead and does not need a webhook.
+To let visitors choose a product from your store, start with **Sample request**, **Availability inquiry**, or **Product registration**. Each uses a [Shopify collection](#use-a-shopify-collection-in-a-dropdown). You can also start with **Warranty request**, **Service or repair request**, **Request a quote**, **Wholesale application**, **Customization request**, **Customer feedback**, or **Basic form**. Every field and message is editable.
+
+**Request a quote from your cart** starts with a button that opens the form, includes the current cart with the submission, and stays hidden while the cart is empty. Place it on your cart page and connect the [draft-order task](#example-request-a-quote-from-the-cart). Change its conditions in **Visibility** to suit your workflow. Choose your own webhook in Submission settings before publishing a form that sends to tasks. **Add a gift message** saves to the cart instead and does not need a webhook.
 
 Templates provide questions, not an approval or booking workflow. Your subscribed tasks handle each request. Changes to the starter library do not overwrite forms you have already created.
 
@@ -62,6 +64,51 @@ The form opens in the same place on the page, and its opening button or link cha
 For cart-saving forms, the **Introduction**, under **Heading and text**, appears beneath the button or link while the form is closed. Once opened, it appears beneath the form heading instead. Leave it empty if you only want the button or link.
 
 Existing forms keep their appearance until you choose a different display option. Changing where answers go does not change the selected style. Visibility conditions apply to both the opener and the form, and your theme still supplies the fonts and colors. Save and publish to change the storefront.
+
+## Use a Shopify collection in a dropdown
+
+Let customers choose from your catalog without copying product names into the form. For example, a sample request can ask for a T-shirt first and then list just the sizes for that shirt.
+
+1. Start with one of the templates below, or add a **Dropdown** and set **Options source** to **Shopify collection**.
+2. Select the field and click **Choose collection**. Pick a collection available on your online store. You can save a draft without a collection. Choose one before publishing.
+3. Choose a **Selection style** based on what your team needs to know.
+
+| Selection style | What the customer sees | Answer saved | Starter |
+| --- | --- | --- | --- |
+| **Product first, then variant** | A product list, then the variants for that product. If only one variant qualifies, the form selects it automatically. | Variant ID | **Sample request** |
+| **All variants in one list** | One list with product and variant names together. | Variant ID | **Availability inquiry** |
+| **Products only** | One list of products, regardless of how many variants each has. | Product ID | **Product registration** |
+
+Keep **Only show available options** selected to offer items Shopify marks available for sale. Clear it to let customers ask about sold-out sizes or register products they already own. The items still need to be visible on the storefront.
+
+Turn on **Show price** to display the storefront price. With **Products only**, customers see a starting price when the eligible variants have different prices. Choose one of the variant styles if you need an exact price for a calculation.
+
+**Try form** uses example products and USD prices. [Test on your storefront](#test-without-surprises) to see your collection with the visitor’s country and language settings. The form loads its options from Shopify when the page loads. After editing the collection, reload the page to see the changes. You can update the collection without republishing the form.
+
+A form can load up to 500 products and 5,000 variants across its collections, within 60 requests and 20 seconds. Many variants per product can exhaust the request limit first. If loading exceeds any limit, the form stops before showing a partial list. Try a smaller collection.
+
+Connecting a collection requires [product read access](../core/tasks/permissions.md#permissions-for-other-mechanic-features). Both saved drafts and published forms count. A selection saves one [Shopify ID](../platform/webhooks.md#product-and-variant-answers). Choosing a product does not add it to the cart or place an order.
+
+## Show a selection or estimate in a heading
+
+Try **Sample request**. Select a variant and choose **2 samples** to see the estimated subtotal. Change the variant to see the amount update. The starter uses a separate heading for each quantity, with **Show this field** controlling which one appears.
+
+To build an estimate with a quantity customers can type, start with a variant dropdown and a **Number** field. Under **Field data**, give them the field keys `item` and `quantity`. Add a **Heading** after both fields and select **Use answers in this heading**.
+
+* In **Heading**, enter `Estimated subtotal {{ item.price * quantity }}`.
+* In **Help text**, enter `{{ item.label }} before shipping and taxes`. You can also use **Insert into** and **Insert an answer** to pick earlier fields.
+
+If the chosen variant costs USD 12 and the customer enters 3, the estimate is USD 36. The heading and its help text each wait for the visible, valid answers they use. If there’s a range of prices, a calculation divides by zero, or currencies differ, the affected text stays hidden.
+
+You can insert an earlier answer with a single value. For calculations, combine numbers, ratings, prices, and decimal constants with `+`, `-`, `*`, or `/`. Multiplication and division run first. You can scale a price by a number and add prices in the same currency. Each text box accepts up to 10 expressions with up to 12 values each. These expressions display plain text and do not run Liquid. Only the answers go to your task or cart. Your task should check quantities and get current prices from Shopify.
+
+## Check the format of an answer
+
+Select a **Short answer**, **Long answer**, **Phone**, **Email**, or **Website** field and open **Answer validation**. Set **Minimum characters** or **Maximum characters** between 1 and 5,000, or use **Pattern (regex)** to check a format.
+
+For example, on **Product registration**, enter `[A-Z]{2}[0-9]{3}` for the serial number pattern. Change **Custom error message** to “Use two capital letters and three digits, like AB123.” Try `AB12` and then `AB123` in **Try form**. The message covers any invalid answer to that field, including a missing required answer.
+
+The pattern checks the entire answer after trimming leading and trailing whitespace. Optional answers can stay blank. Patterns support literals, character classes, ranges, and repetition. Groups, alternatives, backreferences, and lookarounds are unsupported. Keep patterns within 120 characters and messages within 200.
 
 ## Collect leads and inquiries
 
@@ -128,6 +175,8 @@ Choose **Create or manage webhooks** to open webhook settings in a separate tab.
 Choose **View events for this webhook topic** to see its events. Open an event to inspect the answers and task results. Other forms or integrations using the same topic can appear in this list too.
 
 Write a **Confirmation message** such as “Thanks! We received your request.” Tasks run in the background, so the message should confirm receipt without promising that a task has already finished.
+
+Under **After submitting**, choose **Add confirmation link** to give customers a next step after the message. Add up to three links, each with a label and a full HTTPS address or an email link such as `mailto:team@example.com`. For example, link to your sample policy or a contact page. Confirmation links are available for forms that send to tasks.
 
 Writing your own task? See [Storefront form submissions](../platform/webhooks.md#storefront-form-submissions) for answer fields, file uploads, and submission metadata.
 
@@ -279,7 +328,7 @@ Use a test webhook and test destinations when checking delivery. For cart-saving
 
 Use **Manage steps** to name and arrange up to 10 steps, then use each field’s **Step** setting to place it. Visitors keep their answers and selected files when moving between steps. For webhook forms, only the final submit button sends the form; partial answers are not sent after each step. Cart-saving forms save when all required details across the steps are complete.
 
-Use **Show this field** to ask a question based on an earlier answer. Hidden questions are not required, and their old answers or files are left out of the submission. Empty conditional steps are skipped. If reordering a question leaves a condition needing attention, correct it before saving.
+Use **Show this field** to ask a question based on an earlier answer. For a collection dropdown, use **Has an answer** to show a follow-up once the visitor completes the selection. Hidden questions are not required, and their old answers or files are left out of the submission. Empty conditional steps are skipped. If reordering a question leaves a condition needing attention, correct it before saving.
 
 **File upload** is available for webhook forms and accepts one file per field. Choose allowed extensions and a per-file limit from 1 to 3 MB. All files together must fit within **3 MB per submission**. Tasks receive uploads in the normal webhook file format. Choose an [email or storage task](#save-or-receive-uploaded-files) if you want to keep the files outside the event.
 
@@ -295,7 +344,7 @@ Choose **Export JSON** to download the current form, including any valid unsaved
 
 In the destination shop, open **Forms → Import form** and upload or paste the JSON. Review it, select that shop’s webhook or **Choose later**, then choose **Import as draft**. The new form starts unpublished and gets a new form ID. Webhook forms need a webhook before publishing. Cart-saving forms keep that destination and do not ask for a webhook.
 
-Imported visibility rules keep their conditions and readable resource names, but clear product, variant, and collection selections. Reselect those resources from the destination shop before publishing. This also applies when importing back into the same shop; use **Duplicate form** for a same-shop copy that keeps its selections.
+Imported visibility rules and dropdowns keep their settings and readable resource names. Choose each product, variant, or collection again before publishing, even when importing back into the same shop. Use **Duplicate form** for a same-shop copy that keeps its selections. When moving between shops, review confirmation links in case they still point to the original store.
 
 Set up the destination shop’s tasks separately. For cart-saving forms, select the newly published form in the order task; existing saved cart answers do not move with the form. For webhook forms, choose the destination shop’s webhook and subscribe the tasks to its topic. Publish the form and select it in that shop’s theme. Importing does not reconnect the form to the original shop.
 

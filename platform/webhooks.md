@@ -43,6 +43,24 @@ Treat all submitted data as visitor input and validate what your task needs. [Fo
 
 The form's confirmation acknowledges receipt, not completed task actions. See [Responses](#responses) for how queued processing works, and the [Forms guide](../app/forms.md#put-submissions-to-work) for email, Google Sheets/Drive, and Shopify metaobject tasks.
 
+### Product and variant answers
+
+A [collection dropdown](../app/forms.md#use-a-shopify-collection-in-a-dropdown) sends one Shopify global ID as a string under the field’s key. **Product first, then variant** and **All variants in one list** send the selected variant ID, even when the form chooses the only variant automatically. **Products only** sends a product ID such as `gid://shopify/Product/123`. The form omits the intermediate product choice, display labels, prices, and calculated headings.
+
+For example, a customer chooses **2 samples** on the **Sample request** starter. Here is the resulting `event.data.fields` in Auto mode, or `event.data.body.fields` in Full request mode.
+
+```json
+{
+  "variant_id": "gid://shopify/ProductVariant/456",
+  "quantity": "two",
+  "email": "customer@example.com"
+}
+```
+
+The starter uses a multiple-choice field with the values `one` and `two`. Map only those values to quantities 1 and 2. If you replace that question with a Number field, check for a positive whole number within the limits you allow. **Availability inquiry** also uses `variant_id` and can include a sold-out variant. **Product registration** uses `product_id`.
+
+Anyone can bypass form validation by posting directly to the webhook. Before creating a draft order from a selection, have your task check the ID type, collection membership, availability, quantity, and any other restrictions. Let Shopify price the variant for the intended buyer. The [cart quote task](../app/forms.md#example-request-a-quote-from-the-cart) builds its lines from the cart. To build lines from dropdown answers, use a custom task.
+
 ### Cart contents and customer context
 
 With **Include the cart with each submission** enabled, the multipart body also contains `cart` as a JSON string and `customer_context` as a signed string. In Auto mode, read `event.data.cart`; in Full request mode, read `event.data.body.cart`. Parse the cart with `parse_json`. It contains up to 100 lines and 64 KB, including product/variant IDs, quantities, properties, and subscription/bundle indicators. Prices, discounts, and the private cart token are omitted.
