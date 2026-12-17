@@ -26,7 +26,7 @@ You can also [save answers to the cart](#save-answers-to-the-cart), for gift mes
 
 ## Build your form
 
-1. Open **Forms** in Mechanic’s app menu, below **Activity**, and choose **Create form**.
+1. Open **Forms** in Mechanic’s app menu, below **Activity**, and choose **Create form**. If asked where people will use it, select **Choose Online store**.
 2. Choose a starter with **Use template**, **Start from scratch**, or **Import JSON**. A template creates an unpublished draft, ready to edit. **Preview** lets you try its questions and steps without saving or sending your answers.
 3. Add fields, then select each field to edit its label and settings. Reorder them with the drag handles or move controls.
 4. Under **Heading and text**, set the heading, introduction, and **Submit button text**. Choose a **Form name** you can recognize in Mechanic and Shopify’s form picker. Publishing makes this name publicly readable, so keep private information out of it. The heading visitors see can be different.
@@ -67,31 +67,37 @@ Existing forms keep their appearance until you choose a different display option
 
 ## Use a Shopify collection in a dropdown
 
-Let customers choose from your catalog without copying product names into the form. For example, a sample request can ask for a T-shirt first and then list just the sizes for that shirt.
+Let customers choose from your catalog without copying product names into the form. Try the [sample request walkthrough](#collect-a-sample-request) below. For an existing form, add a **Dropdown**, set **Options source** to **Shopify collection**, click **Choose collection**, then set **Selection style**.
 
-1. Start with one of the templates below, or add a **Dropdown** and set **Options source** to **Shopify collection**.
-2. Select the field and click **Choose collection**. Pick a collection available on your online store. You can save a draft without a collection. Choose one before publishing.
-3. Choose a **Selection style** based on what your team needs to know.
-
-| Selection style | What the customer sees | Answer saved | Starter |
+| Selection style | What the customer sees | Answer saved | Preview a starter |
 | --- | --- | --- | --- |
-| **Product first, then variant** | A product list, then the variants for that product. If only one variant qualifies, the form selects it automatically. | Variant ID | **Sample request** |
-| **All variants in one list** | One list with product and variant names together. | Variant ID | **Availability inquiry** |
-| **Products only** | One list of products, regardless of how many variants each has. | Product ID | **Product registration** |
+| **Product first, then variant** | A product list, then the variants for that product. If only one variant qualifies, the form selects it automatically. | Variant ID | [Sample request](https://tasks.mechanic.dev/forms/sample-request) |
+| **All variants in one list** | One list with product and variant names together. | Variant ID | [Availability inquiry](https://tasks.mechanic.dev/forms/availability-inquiry) |
+| **Products only** | One list of products, regardless of how many variants each has. | Product ID | [Product registration](https://tasks.mechanic.dev/forms/product-registration) |
+
+The form loads the collection from Shopify on each page load, using the visitor’s country and language. After editing a collection in Shopify, reload the page to see the changes. You can update the collection without republishing the form.
 
 Keep **Only show available options** selected to offer items Shopify marks available for sale. Clear it to let customers ask about sold-out sizes or register products they already own. The items still need to be visible on the storefront.
 
-Turn on **Show price** to display the storefront price. With **Products only**, customers see a starting price when the eligible variants have different prices. Choose one of the variant styles if you need an exact price for a calculation.
+**Show price** displays the public storefront price for the visitor’s country. **Products only** shows a starting price when eligible variants have different prices. For a calculation that needs one price, choose a variant style. Buyer-specific pricing, discounts, shipping, and taxes can change the final total.
 
-**Try form** uses example products and USD prices. [Test on your storefront](#test-without-surprises) to see your collection with the visitor’s country and language settings. The form loads its options from Shopify when the page loads. After editing the collection, reload the page to see the changes. You can update the collection without republishing the form.
+### Collect a sample request
 
-A form can load up to 500 products and 5,000 variants across its collections, within 60 requests and 20 seconds. Many variants per product can exhaust the request limit first. If loading exceeds any limit, the form stops before showing a partial list. Try a smaller collection.
+1. Open **Forms → Create form** and select **Choose Online store** if prompted. Under **Sample request**, choose **Use template**.
+2. Select the **Product** field, click **Choose collection**, and pick a collection available on your online store. You can choose the collection any time before publishing. Approve [product read access](../core/tasks/permissions.md#permissions-for-other-mechanic-features) if requested. Saved drafts and published forms both count toward this requirement.
+3. Choose **Try form**. Select **Classic T-shirt**, **Medium**, then **2 samples**. The estimated subtotal is USD 52. Switch to **Small** to see it change to USD 48. The preview uses example products and USD prices. It never sends a request.
+4. Choose **Back to editing**. In **Submission settings**, [connect a test webhook](#connect-your-tasks). Save, publish, and [add the form to your theme](#add-the-form-to-your-theme). Open the [storefront in a separate tab](#test-without-surprises) to see your own products. Choose a variant and **2 samples**, enter a test email address, and click **Request samples**.
+5. In **Submission settings**, choose **View events for this webhook topic**. Open the event and check the [submitted fields](../platform/webhooks.md#product-and-variant-answers). You should see the Shopify variant ID in `variant_id`, `two` in `quantity`, and the address in `email`. To notify your team, [connect an email task](#put-submissions-to-work). The starter leaves the cart unchanged and does not place an order.
 
-Connecting a collection requires [product read access](../core/tasks/permissions.md#permissions-for-other-mechanic-features). Both saved drafts and published forms count. A selection saves one [Shopify ID](../platform/webhooks.md#product-and-variant-answers). Choosing a product does not add it to the cart or place an order.
+### Troubleshoot collection choices
+
+* **No products are available.** Check that the collection and its products are visible on the online store in the visitor’s market. If you want to include sold-out items, clear **Only show available options**.
+* **Too many choices.** Try a smaller collection. Across its collections, a form can load up to 500 products and 5,000 variants within 60 requests and 20 seconds. Many variants per product can exhaust the request limit first. If loading exceeds any limit, the form stops before showing a partial list.
+* **A variant is required on an optional field.** With **Product first, then variant**, customers who choose a product must select a variant or clear their product choice to skip the question.
 
 ## Show a selection or estimate in a heading
 
-Try **Sample request**. Select a variant and choose **2 samples** to see the estimated subtotal. Change the variant to see the amount update. The starter uses a separate heading for each quantity, with **Show this field** controlling which one appears.
+The [sample request](#collect-a-sample-request) starter uses a separate heading for each quantity, with **Show this field** controlling which one appears.
 
 To build an estimate with a quantity customers can type, start with a variant dropdown and a **Number** field. Under **Field data**, give them the field keys `item` and `quantity`. Add a **Heading** after both fields and select **Use answers in this heading**.
 
@@ -137,6 +143,8 @@ Use this destination for details that should travel with the customer's order, s
 <figure><img src="../.gitbook/assets/storefront-forms-cart-settings.png" alt="Gift form submission settings with Automatically save to the cart selected and a link to the gift email task"><figcaption><p>Save with the cart now, then use an order event to run your tasks later.</p></figcaption></figure>
 
 Saving succeeds only after Shopify confirms the answers. It does not create a Mechanic event or send email. The cart must contain an item. A failed save keeps the answers available for retry. If saved answers cannot be loaded, the form asks the customer to retry before editing.
+
+When a customer returns to the cart, the form checks saved collection choices. If an option no longer qualifies, the form clears it and any dependent answers that no longer apply. Other answers stay in place. For a required choice, the customer can choose a replacement or remove the form’s answers. If the check fails, the customer can choose **Try again** or **Remove this form’s saved answers**.
 
 **Checkout routes that bypass the form also bypass these questions.** This includes Buy it now and cart drawers without the form. Accelerated payment buttons and custom theme checkout behavior may also bypass the save checks. These checks are a convenience on the cart page, not a checkout validation rule. Make the form easy to find and test the normal checkout button in your theme. With Functions, you can also [require the saved gift message for wrapped items at checkout](../resources/tutorials/require-a-gift-message-for-wrapped-items.md).
 
