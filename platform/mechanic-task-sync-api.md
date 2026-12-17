@@ -239,6 +239,44 @@ Publishing writes task content to Mechanic. It does not enable or disable an exi
 
 Updates require remote-change protection. Send `previous_content_hash` with `PUT /v1/tasks/:id` so Mechanic can reject stale updates instead of overwriting newer changes. This must be the `content_hash` from the task version your client last read from Mechanic, not a hash of the outgoing local payload. Use `force` only as an intentional bypass when your local payload should replace the current Mechanic task.
 
+### Staging pilot for reviewed saves
+
+Only approved staging shops can use this workflow. The [CLI review commands](mechanic-cli.md#review-a-task-on-staging), Ask Mechanic and MCP use the same checks. No shared task draft is created.
+
+On `https://api-staging.mechanic.dev`, verify the token with `GET /v1/auth/verify` and match `shop.shopify_domain` to the intended shop. Include the bearer token and `X-Mechanic-Shop-Domain` on every request. Keep review tokens private.
+
+1. Send the complete `task` to `POST /v1/task_authoring/preview`. Include `task_id` only when replacing a disabled task. Use up to 20 synthetic events and 96 KiB of task JSON. Include [expected actions](../core/tasks/previews/events.md#check-what-your-task-would-do) on each event and cover every subscription.
+2. Read `preview.status` even on HTTP 200. Review the normalized `task` against `before`, along with `shop`, `task_id`, checks, diagnostics and `preview.permissions.required_by_preview`. Only a passing preview returns a usable `review_token`.
+3. After the person confirms, send the returned `task`, `task_id` and `review_token` to `POST /v1/task_authoring/save` with the same credentials within 15 minutes. Mechanic repeats the checks. Verify `status` is `saved`, `enabled_at_save` is false and the shop and task ID match. Review permissions in Mechanic before enabling.
+
+Across clients, each staging shop can request 30 authoring previews and 6 reviewed saves per minute. Saves also consume preview capacity. Each staging shop can make 10 Task creation requests per minute across the editor, ordinary API and reviewed saves. Up to 100 saved tasks per shop are allowed by default, including disabled tasks. At the limit, editing, previewing and deleting existing tasks still work. Email [team@usemechanic.com](mailto:team@usemechanic.com) to request an increase.
+
+On HTTP 409, check the current task and repeat the review. HTTP 422 indicates the shop reached its saved task limit. On HTTP 429, wait for `Retry-After`. Never retry a save automatically.
+
+### New Form and Function drafts on staging
+
+Use the same staging authentication, shop verification and [client review process](mechanic-cli.md#review-forms-and-functions-on-staging). These routes share the 30 reviews and 6 saves per minute across all three resource types. The shop also needs access to the relevant builder and Form surface.
+
+| Resource | Review a new definition | Save the reviewed version |
+| --- | --- | --- |
+| Form | `POST /v1/form_authoring/preview` | `POST /v1/form_authoring/save` |
+| Function | `POST /v1/function_authoring/preview` | `POST /v1/function_authoring/save` |
+
+Run the shared builder checks locally. Send the normalized builder object under `definition` without an ID. Forms need no linked webhook. Keep Form cases local and include Function test carts in the definition. The server validates the document and returns `shop`, `definition` and a private `review_token`. A Form receives its ID at this step. No draft is saved until confirmation.
+
+Show the exact returned definition to the person reviewing the change. After confirmation send that definition and token to the matching save route within 15 minutes with the same credentials. Verify the shop, returned UUID, `status: "saved"` and `active: false`. These routes create new drafts only. Each shop can save up to 100 Forms and 100 unarchived Function drafts. A replay conflicts. Check the builder after any ambiguous response.
+
+### Live changes on staging
+
+Live changes require separate shop access. **Every active API token for an eligible shop** can request reviews and submit confirmations. Only grant tokens to clients you trust to show the exact change and require a human decision. A receipt binds the two requests. The server cannot verify who pressed the button.
+
+1. Verify the shop as above. Send `POST /v1/activation/review` with only the saved item's `kind`, UUID `id` and `action`. For `task` use `enable` or `disable`. For `form` use `publish` or `unpublish`. For `function` use `activate` or `deactivate`. Function activation also requires access to API publishing.
+2. Verify the returned `shop`, `kind`, `id` and `action`. Show the name, version, exact definition and all warnings to the reviewer. Keep the response private. Reversals use the live version. Do not send the definition or receipt to a model.
+3. Only after explicit confirmation, verify the same shop again. Within five minutes send `POST /v1/activation/confirm` with the same three fields plus the private `review_token`, using the same credential. A save receipt cannot authorize this step.
+4. Check the returned target and action. For `confirmed`, verify that `active` matches the requested state. For `pending`, `active` is null. Check Shopify publication history in Mechanic. Never retry a confirmation automatically.
+
+The shop shares 30 live reviews and 6 confirmations per minute across clients and resource types. Preview limits still apply. On HTTP 403 check permissions, tests and builder prerequisites. On 409 or an uncertain outcome check the saved and live versions before starting again. Respect `Retry-After` on 429.
+
 ## Rate limits and errors
 
 The task sync API has its own rate limits, separate from Shopify Admin API rate limits. If Mechanic returns `429 Too Many Requests`, respect the `Retry-After` response and retry later.
