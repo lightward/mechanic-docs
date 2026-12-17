@@ -13,7 +13,7 @@ Mechanic support covers the platform and tasks from the [task library](resources
 {% endhint %}
 
 {% hint style="info" %}
-Need something that you think others might need too? The Mechanic community accepts [task requests](resources/task-library/requesting.md), and the top-voted requests are regularly selected for implementation.
+Need something that you think others might need too? [Suggest a task for the library](resources/task-library/requesting.md).
 {% endhint %}
 
 ## If you're using AI
