@@ -16,6 +16,10 @@ For **platform issues** and issues with tasks from the [Mechanic task library](h
 Mechanic support covers the platform and [task library](resources/task-library/) tasks. For help with custom task logic (including AI-generated tasks), see the options below.
 {% endhint %}
 
+## Share feedback
+
+[Suggest a feature](mailto:team@usemechanic.com?subject=Mechanic%20feature%20request), [request a library task](resources/task-library/requesting.md) or [suggest an improvement](mailto:team@usemechanic.com?subject=Mechanic%20general%20feedback). Tell us what you’re trying to do and what gets in the way. Please leave out customer details and passwords.
+
 ## Ask Mechanic
 
 Mechanic includes a built-in AI assistant with access to Mechanic's full documentation and the [Shopify Dev MCP](platform/shopify-dev-mcp.md) (Shopify's GraphQL schema and API documentation). It can answer platform questions, help you find tasks, explain how features work, and assist with task code. Look for the **Ask Mechanic** button inside the app.
