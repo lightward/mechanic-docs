@@ -2,7 +2,7 @@
 
 Mechanic processes events in the order they're received, and — as of this writing — there are no affordances for prioritizing the event queue.
 
-If you need task prioritization, [tell us about your use case](mailto:team@usemechanic.com?subject=Mechanic%20feature%20request).
+If you need task prioritization, [tell us about your use case](https://mechanic.dev/feedback/?type=feature-request).
 
 For right now (i.e. as of this writing), the path forward usually involves redesigning the specific operational flow of your specific Mechanic account and its subscriptions.
 

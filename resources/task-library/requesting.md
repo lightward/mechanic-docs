@@ -1,6 +1,6 @@
 # Requesting
 
-Have an idea for the Mechanic task library? [Email the team](mailto:team@usemechanic.com?subject=Mechanic%20task%20request) with the event that should start the task, what should happen next, and an example of the result you want. Please leave out customer data and credentials.
+Have an idea for the Mechanic task library? [Request a task](https://mechanic.dev/feedback/?type=task-request) with the event that should start the task, what should happen next, and an example of the result you want. Please leave out customer data and credentials.
 
 ### What kind of task requests are accepted?
 

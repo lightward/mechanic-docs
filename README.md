@@ -14,6 +14,7 @@ Mechanic is a Shopify automation and development platform. Write Liquid code tha
 * [Build a form](app/forms-overview.md) — collect answers in your online store, Shopify POS, or customer account pages, then let your tasks handle the workflow
 * [Build a checkout rule](core/functions.md) — use Functions to offer a discount, build a bundle, or change a checkout option
 * [Join our Slack community](resources/slack.md) — get help and share ideas with other merchants and developers
+* [Suggest an improvement](https://mechanic.dev/feedback/) — tell the Mechanic team what would help you
 * [Read the changelog](https://mechanic.dev/changelog/) — see what’s new in Mechanic
 
 {% hint style="info" %}
