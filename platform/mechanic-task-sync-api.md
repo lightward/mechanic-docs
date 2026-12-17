@@ -249,9 +249,22 @@ On `https://api-staging.mechanic.dev`, verify the token with `GET /v1/auth/verif
 2. Read `preview.status` even on HTTP 200. Review the normalized `task` against `before`, along with `shop`, `task_id`, checks, diagnostics and `preview.permissions.required_by_preview`. Only a passing preview returns a usable `review_token`.
 3. After the person confirms, send the returned `task`, `task_id` and `review_token` to `POST /v1/task_authoring/save` with the same credentials within 15 minutes. Mechanic repeats the checks. Verify `status` is `saved`, `enabled_at_save` is false and the shop and task ID match. Review permissions in Mechanic before enabling.
 
-Across clients, each staging shop can request 30 authoring previews and 6 reviewed saves per minute. Saves also consume preview capacity. All staging shops share a limit per shop of 10 creation requests per minute across the editor, ordinary API and reviewed saves. Up to 100 saved tasks per shop are allowed by default, including disabled tasks. At the limit, editing, previewing and deleting existing tasks still work. Email [team@usemechanic.com](mailto:team@usemechanic.com) to request an increase.
+Across clients, each staging shop can request 30 authoring previews and 6 reviewed saves per minute. Saves also consume preview capacity. Each staging shop can make 10 Task creation requests per minute across the editor, ordinary API and reviewed saves. Up to 100 saved tasks per shop are allowed by default, including disabled tasks. At the limit, editing, previewing and deleting existing tasks still work. Email [team@usemechanic.com](mailto:team@usemechanic.com) to request an increase.
 
 On HTTP 409, check the current task and repeat the review. HTTP 422 indicates the shop reached its saved task limit. On HTTP 429, wait for `Retry-After`. Never retry a save automatically.
+
+### New Form and Function drafts on staging
+
+Use the same staging authentication, shop verification and [client review process](mechanic-cli.md#review-forms-and-functions-on-staging). These routes share the 30 reviews and 6 saves per minute across all three resource types. The shop also needs access to the relevant builder and Form surface.
+
+| Resource | Review a new definition | Save the reviewed version |
+| --- | --- | --- |
+| Form | `POST /v1/form_authoring/preview` | `POST /v1/form_authoring/save` |
+| Function | `POST /v1/function_authoring/preview` | `POST /v1/function_authoring/save` |
+
+Run the shared builder checks locally. Send the normalized builder object under `definition` without an ID. Forms need no linked webhook. Keep Form cases local and include Function test carts in the definition. The server validates the document and returns `shop`, `definition` and a private `review_token`. A Form receives its ID at this step. No draft is saved until confirmation.
+
+Show the exact returned definition to the person reviewing the change. After confirmation send that definition and token to the matching save route within 15 minutes with the same credentials. Verify the shop, returned UUID, `status: "saved"` and `active: false`. These routes create new drafts only. Each shop can save up to 100 Forms and 100 unarchived Function drafts. A replay conflicts. Check the builder after any ambiguous response.
 
 ## Rate limits and errors
 

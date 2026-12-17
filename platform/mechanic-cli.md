@@ -323,6 +323,33 @@ The dry run shows the task as Mechanic would save it. Keep this output private. 
 
 You can use a helper directory instead of a JSON file. The staging commands verify the shop independently of project credentials. For a changed or expired review, check the current task and preview again. Wait for the indicated delay on HTTP 429. If a save was interrupted, check Mechanic before trying again.
 
+## Review Forms and Functions on staging
+
+Use the pilot build for these commands. A Form keeps its synthetic test cases in a separate JSON file. A Function includes its test carts. Keep inputs fictional and preserve expected results when fixing a failed example.
+
+Run these local fish commands to inspect the available guides and test files offline.
+
+```fish
+mechanic tasks guide
+mechanic forms guide --family manufacturing-stage
+mechanic forms validate stage.json
+mechanic forms preview stage.json --cases stage.cases.json --json
+mechanic functions guide --family payment
+mechanic functions validate payment.json
+mechanic functions preview payment.json --json
+```
+
+To review new drafts on a pilot shop, run these commands inside the staging environment block above.
+
+```fish
+mechanic forms save-draft stage.json --cases stage.cases.json --review --dry-run --json
+mechanic functions save-draft payment.json --review --dry-run --json
+```
+
+Remove `--dry-run --json` to review and confirm in a terminal. **Keep `--review` on both commands.** The existing `functions save-draft` command without this flag follows the normal project workflow. The reviewed commands always create a new inactive item, even for a linked file. They leave project links unchanged. Verify the shop, selections, effects and checks before confirming. A match on imported examples still needs checkout verification with the shop's own products.
+
+Use the app builder for connected resources or edits. After a timeout, inspect saved items before starting a new review. A Form cannot create a receiving Task or connect a webhook through this workflow. No publication or activation occurs.
+
 ## Before publishing
 
 For a normal task change, this is the confidence loop:

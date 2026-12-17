@@ -29,3 +29,13 @@ Ask Mechanic can also expand for more room or dock to the bottom of the app in a
 ## For developers
 
 If you're writing tasks in an external AI coding tool (like Claude Code or Cursor), Mechanic also offers tools that connect your editor to the task library and docs. See [Using AI with Mechanic](../ai.md).
+
+## Review an automation on staging
+
+This pilot is available on selected staging shops. Use synthetic examples. When the Claude pilot is enabled, Anthropic receives your questions, pasted text, conversation and selected tool results. Keep credentials, private records and personal data out of test conversations.
+
+- For a **Task**, choose **Review task** or paste a task into **Preview and test a task**. Check [the expected actions](../core/tasks/previews/events.md#check-what-your-task-would-do), proposed changes and permissions. Confirm **Save disabled** when you're ready. The review expires after 15 minutes.
+- For a **Form**, choose **Open in builder**. Check what appears, which answers are required and what will be submitted. Select the destination and shop resources as needed. Choose **Save** to keep an unpublished draft. Keep your example answers separately.
+- For a **Function**, choose **Open in builder**, inspect the saved test carts and verify the intended checkout rule. Choose **Save draft**. A match on an imported example still needs testing with this shop's configuration.
+
+Opening the builder leaves the draft unsaved. Check the shop and the exact changes before saving. Publishing or enabling is a separate decision. To test the same files from a terminal, see [staging review commands](../platform/mechanic-cli.md#review-a-task-on-staging).
