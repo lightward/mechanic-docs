@@ -25,7 +25,7 @@ To install a task, use the [**Add task**](https://admin.shopify.com/apps/mechani
 Many tasks have configurable options (like thresholds, tag names, or email templates) that let you customize behavior without writing any code.
 
 {% hint style="info" %}
-Can't find exactly what you need? You can [request a task](resources/task-library/requesting.md) for the library — top-voted requests are regularly built.
+Can't find exactly what you need? You can [request a task](resources/task-library/requesting.md) for the library.
 {% endhint %}
 
 {% endstep %}
