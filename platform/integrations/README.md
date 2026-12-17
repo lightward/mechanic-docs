@@ -31,4 +31,4 @@ If you don't find a match in the task library, consider a custom task to achieve
 
 Mechanic supports OAuth 2.0 for services like Airtable, Google Drive, and Slack — connect and authorize directly from the Mechanic app, no API keys needed.
 
-Need a service not on the list? Put in a feature request [here](https://mechanic.canny.io/futures).
+Need a service not on the list? [Email the Mechanic team](mailto:team@usemechanic.com?subject=Mechanic%20feature%20request) with the service name and what you’d like to automate.

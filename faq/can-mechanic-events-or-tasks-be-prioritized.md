@@ -2,9 +2,7 @@
 
 Mechanic processes events in the order they're received, and — as of this writing — there are no affordances for prioritizing the event queue.
 
-Here's a future describing something different:
-
-{% embed url="https://mechanic.canny.io/futures/p/task-prioritization" %}
+If you need task prioritization, [tell us about your use case](mailto:team@usemechanic.com?subject=Mechanic%20feature%20request).
 
 For right now (i.e. as of this writing), the path forward usually involves redesigning the specific operational flow of your specific Mechanic account and its subscriptions.
 
