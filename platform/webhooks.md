@@ -57,6 +57,22 @@ For example, a customer chooses **2 samples** on the **Sample request** starter.
 }
 ```
 
+To read the selected variant in your task, use the snippet for your webhook’s event data mode. If your dropdown has a different key, replace the last `variant_id` with that key.
+
+**Auto**
+
+```liquid
+{% assign variant_id = event.data.fields.variant_id %}
+```
+
+**Full request**
+
+```liquid
+{% assign variant_id = event.data.body.fields.variant_id %}
+```
+
+For the example above, either snippet in its matching mode gives `gid://shopify/ProductVariant/456`.
+
 The starter uses a multiple-choice field with the values `one` and `two`. Map only those values to quantities 1 and 2. If you replace that question with a Number field, check for a positive whole number within the limits you allow. **Availability inquiry** also uses `variant_id` and can include a sold-out variant. **Product registration** uses `product_id`.
 
 Anyone can bypass form validation by posting directly to the webhook. Before creating a draft order from a selection, have your task check the ID type, collection membership, availability, quantity, and any other restrictions. Let Shopify price the variant for the intended buyer. The [cart quote task](../app/forms.md#example-request-a-quote-from-the-cart) builds its lines from the cart. To build lines from dropdown answers, use a custom task.

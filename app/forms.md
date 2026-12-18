@@ -100,7 +100,9 @@ Keep **Only show available options** selected to offer items Shopify marks avail
 
 ## Show a selection or estimate in a heading
 
-The [sample request](#collect-a-sample-request) starter uses a separate heading for each quantity, with **Show this field** controlling which one appears.
+To display the selected variant and price, add a **Heading** after the product dropdown and select **Use answers in this heading**. With the [Sample request](#collect-a-sample-request) starter’s field key, enter `{{ variant_id.label }} — {{ variant_id.price }}`. If your dropdown uses a different key, replace `variant_id` in both places.
+
+The starter uses a separate heading for each quantity, with **Show this field** controlling which one appears. Its choices have text values (`one` and `two`), so you can’t multiply the price by that answer directly.
 
 To build an estimate with a quantity customers can type, start with a variant dropdown and a **Number** field. Under **Field data**, give them the field keys `item` and `quantity`. Add a **Heading** after both fields and select **Use answers in this heading**.
 
@@ -118,6 +120,20 @@ Select a **Short answer**, **Long answer**, **Phone**, **Email**, or **Website**
 For example, on **Product registration**, enter `[A-Z]{2}[0-9]{3}` for the serial number pattern. Change **Custom error message** to “Use two capital letters and three digits, like AB123.” Try `AB12` and then `AB123` in **Try form**. The message covers any invalid answer to that field, including a missing required answer.
 
 The pattern checks the entire answer after trimming leading and trailing whitespace. Optional answers can stay blank. Patterns support literals, character classes, ranges, and repetition. Groups, alternatives, backreferences, and lookarounds are unsupported. Keep patterns within 120 characters and messages within 200.
+
+### Check errors on your storefront
+
+Leave a required field blank in **Try form**, then try the same step in the theme editor. Built-in wording can differ between previews. On the five field types above, use **Custom error message** to show the same wording in both places. For other fields, add an example in **Help text**.
+
+On the storefront, inline messages and invalid field borders default to red, with a lighter red for dark color schemes. Your theme can affect their appearance. To change both colors, set `--mechanic-form-error-color` in your theme’s CSS. For example, on a light background, try the following rule.
+
+```css
+.mechanic-form {
+  --mechanic-form-error-color: #a32020;
+}
+```
+
+Check the contrast against each background where the form appears. Correct the answer and check that the error clears.
 
 ## Collect leads and inquiries
 
