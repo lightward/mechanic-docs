@@ -26,6 +26,20 @@ Ask Mechanic can also expand for more room or dock to the bottom of the app in a
 
 <figure><img src="../.gitbook/assets/ask_mechanic_terminal.jpg" alt="Ask Mechanic docked to the bottom of the Mechanic app"><figcaption></figcaption></figure>
 
+## Asking about a saved automation
+
+The shop owner can turn on **Automation access** in **Settings → General → Ask Mechanic**. It starts off. You can ask about documentation and write new automations with this setting off.
+
+With access on, give the exact name of one saved Task, Form or Function. For example, ask “How many required fields does the Form named Custom furniture request have?” If several automations share the name, or Mechanic cannot read it, the assistant cannot give you a reliable answer.
+
+The assistant can see structural details such as field counts or the types of actions a Task contains. These summaries exclude source code, configured values, form submissions, events and runs. A summary cannot confirm whether an automation worked. Review and test any suggested changes before using them.
+
+**What you share in chat** goes to the assistant even when automation access is off. Ask Mechanic uses Claude by Anthropic as we transition from GitBook. Remove customer details, passwords and API keys from anything you type or paste. Start a new conversation if an older one cannot continue after a change in access or provider.
+
+The owner can turn access off or select **Show access history** in the same settings. Turning it off blocks new summary requests in Ask Mechanic, the [CLI](../platform/mechanic-cli.md) and [MCP](../platform/mcp.md). It cannot recall information already shared. The assistant on the public documentation site has no connection to your shop.
+
+Read [how Mechanic handles your data](../platform/policies/privacy.md) for details on retention and other AI clients.
+
 ## For developers
 
 If you're writing tasks in an external AI coding tool (like Claude Code or Cursor), Mechanic also offers tools that connect your editor to the task library and docs. See [Using AI with Mechanic](../ai.md).

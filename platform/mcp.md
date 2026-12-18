@@ -270,6 +270,20 @@ Refresh and rebuild the search index from bundled data. Generally not needed as 
 
 ***
 
+## Optional automation summaries
+
+With MCP 0.2.0 or later, the server can offer `get_automation_access` and `inspect_shop_automation` to your AI client. The first checks permission. The second requests a structural summary of one Task, Form or Function by its exact saved name. Public documentation and library search work without connecting a shop.
+
+The shop owner controls [automation access](../app/ask-mechanic.md) in **Settings → General → Ask Mechanic**. The setting starts off. Only enable these tools for a trusted client. The token itself can have broader permissions, even when summaries are off.
+
+On macOS or Linux, set these environment variables only for the process that needs them.
+
+* `MECHANIC_AI_ACCESS` set to `production`
+* `MECHANIC_SHOP_DOMAIN` set to the shop's exact `myshopify.com` domain
+* `MECHANIC_API_TOKEN_FILE` set to the absolute path to a regular file readable only by its owner, outside your project, containing a Mechanic API token
+
+Keep the token out of chat, project files and command arguments. Do not combine these settings with staging configuration or URL overrides. Unset `MECHANIC_AI_ACCESS` and restart the client to disconnect these tools. Turning the shop setting off stops new summary requests across all three clients.
+
 ## Usage best practices
 
 When working with your AI assistant and the Mechanic MCP server:
