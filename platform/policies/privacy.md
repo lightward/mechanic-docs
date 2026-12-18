@@ -24,9 +24,11 @@ Finally, we may also share your Personal Information to comply with applicable l
 
 When you use Ask Mechanic in the app, we send your question, material you type or paste, relevant conversation history, reference material and selected tool results to Anthropic’s Claude to answer your request. Do not include credentials or personal information in your questions or examples.
 
-You can choose to include the displayed page summary with a question. This can include unsaved editor details or an event topic, even when automation access is off. The summary excludes event payloads and run history. Browsing the in-app Task list keeps the list and search inside Mechanic. Confirming one Task with automation access enabled starts a new conversation with that Task’s name.
+You can choose to include the displayed page summary with a question. This can include unsaved editor details or an event topic, even when automation access is off. The summary excludes event payloads and run history. Browsing the in-app Task list keeps the list and search inside Mechanic.
 
-Optional [automation access](../../app/ask-mechanic.md) starts off. The shop owner can allow staff to ask about one saved Task, Form or Function by exact name. Mechanic can then share a summary of its structure with Claude. These summaries exclude scripts, configured values, submissions, event data and run history. Turning access off blocks future lookups. It cannot withdraw information already sent.
+Staff with access to a Task in Mechanic can confirm sharing it in a new chat even with automation access off. Mechanic sends Claude the selected Task’s name, enabled status, trigger count, trigger sources and detected action types. The summary excludes code, configured values and exact trigger topics. Follow-ups use that snapshot. This conversation cannot look up other saved automations.
+
+Optional [automation access](../../app/ask-mechanic.md) starts off. The shop owner can enable automatic lookups of one saved Task, Form or Function by exact name in ordinary chat, CLI and MCP. Mechanic can then share a summary of its structure with Claude. These summaries exclude scripts, configured values, submissions, event data and run history. Turning access off blocks future automatic lookups by name. It cannot withdraw information already sent.
 
 Connected CLI and MCP tools can request the same summaries with this permission. Your chosen AI client may receive the results under its own data practices. The setting does not change the permissions of an existing Mechanic API token.
 
