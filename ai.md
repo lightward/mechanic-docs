@@ -27,7 +27,7 @@ Mechanic support covers the platform and tasks from the [task library](resources
 
 Choose **Chat** or **Terminal** to describe a Task, Form or Function. Ask for examples that should pass and examples that should fail, then check the results before saving. For example, “Draft a repair request Form and test what happens when the order number is missing.”
 
-Choose **Show my Tasks** to browse privately inside Mechanic. Confirm one Task to ask about it in a fresh chat. The shop owner decides whether [Automation access](app/ask-mechanic.md) allows saved summaries. It starts off. Anything you type, paste or include with a question can still go to Claude. Keep personal data and credentials out of examples. Ask cannot inspect event payloads or run history.
+Choose **Show my Tasks** to browse privately inside Mechanic. Confirm one Task to share its saved structure in a fresh chat, even with [Automation access](app/ask-mechanic.md) off. This setting lets the shop owner enable automatic lookups by exact name in ordinary chat, CLI and MCP. It starts off. Anything you type, paste or include with a question can still go to Claude. Keep personal data and credentials out of examples. Ask cannot inspect event payloads or run history.
 
 For a cart or checkout rule in Mechanic, give an external assistant the schema from the builder, then import and test its draft in Mechanic. [Write a Function with your AI assistant](resources/tutorials/write-a-function-with-ai.md).
 
