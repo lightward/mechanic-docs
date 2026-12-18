@@ -8,7 +8,7 @@ description: Ask Mechanic is a built-in AI assistant that answers platform quest
 
 Look for the **Ask Mechanic** button in the Mechanic app to get started, or press `Cmd/Ctrl + J` to toggle it from anywhere (see [Keyboard shortcuts](keyboard-shortcuts.md)). No setup or external tools needed.
 
-<figure><img src="../.gitbook/assets/ask_mechanic.jpg" alt="The Ask Mechanic panel open inside the Mechanic app"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/ask_mechanic.jpg" alt="Chat showing the Function summary shared with a question and a Stop button"><figcaption></figcaption></figure>
 
 {% hint style="warning" %}
 Mechanic support covers the platform and tasks from the [task library](../resources/task-library/). Custom tasks (including AI-generated tasks) are not covered by support — for help with custom task logic, ask in the [Mechanic Slack community](../resources/slack.md) or [hire a developer](../hire-a-developer.md).
@@ -22,9 +22,26 @@ Mechanic support covers the platform and tasks from the [task library](../resour
 * "What integrations does Mechanic support?"
 * "Find a task that auto-tags orders by discount code"
 
-Ask Mechanic can also expand for more room or dock to the bottom of the app in a terminal-style view:
+## Expand or dock Ask Mechanic
 
-<figure><img src="../.gitbook/assets/ask_mechanic_terminal.jpg" alt="Ask Mechanic docked to the bottom of the Mechanic app"><figcaption></figcaption></figure>
+**Chat** opens beside your work. On a wide screen, select **Expand Ask Mechanic** for more room, or choose **Terminal** to move the conversation below your work. Drag the handle at the top of Terminal to resize it. Choose **Chat** to return to the side. Switching views keeps your conversation.
+
+While Ask Mechanic is answering, use **Stop** or press `Esc` to interrupt it. You can still read any part of the answer that has appeared. Type a follow-up at the bottom of the conversation.
+
+<figure><img src="../.gitbook/assets/ask_mechanic_terminal.jpg" alt="Terminal showing the same question with the shared Function summary on the right"><figcaption></figcaption></figure>
+
+## What goes with your question
+
+In both Chat and Terminal, **Question context** shows the details you can share from the open page. Select **Include with question** to send those details once. Opening Ask Mechanic leaves the box unchecked. Review the details again if you switch pages or edit the summary.
+
+* For a Function, you can include its name, type, number of branches and number of test carts. The assistant won’t see the rules or what’s in each cart.
+* For a Form, you can include its name, where it appears and how many questions it has.
+* For a Task, you can include its name, editor mode, enabled setting and number of preview events.
+* For an event, you can include the topic alone.
+
+The summary can reflect unsaved changes. Sharing it works like typing that information into chat, even with **Automation access** off. With access on, a shared name can also identify a saved automation. Check the name for sensitive details before sharing.
+
+While Ask Mechanic answers, the panel shows what went with your question. **No page details attached** means no page summary is included. If the question and summary together exceed the limit, the panel lets you know and keeps your question intact. Pasted attachments are listed separately and can carry over to follow-ups. Start a new conversation to leave earlier messages and attachments behind.
 
 ## Asking about a saved automation
 
