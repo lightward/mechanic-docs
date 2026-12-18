@@ -32,14 +32,14 @@ While Ask Mechanic is answering, use **Stop** or press `Esc` to interrupt it. Yo
 
 ## What goes with your question
 
-In both Chat and Terminal, **Question context** shows the details you can share from the open page. Select **Include with question** to send those details once. Opening Ask Mechanic leaves the box unchecked. Review the details again if you switch pages or edit the summary.
+In both Chat and Terminal, **Question context** shows the details you can share from the open page. Select **Include with question** and send a question from the input to share those details once. Suggested questions don’t include page details. Opening Ask Mechanic leaves the box unchecked. Review the details again if you switch pages or edit the summary.
 
 * For a Function, you can include its name, type, number of branches and number of test carts. The assistant won’t see the rules or what’s in each cart.
 * For a Form, you can include its name, where it appears and how many questions it has.
 * For a Task, you can include its name, editor mode, enabled setting and number of preview events.
-* For an event, you can include the topic alone.
+* For an event, you can share the displayed topic, such as `shopify/orders/create`. The event ID, payload and runs stay out of the summary.
 
-The summary can reflect unsaved changes. Sharing it works like typing that information into chat, even with **Automation access** off. With access on, a shared name can also identify a saved automation. Check the name for sensitive details before sharing.
+The summary can reflect unsaved changes. Sharing it works like typing that information into chat, even with **Automation access** off. With access on, a shared name can also identify a saved automation. Check the name or topic for sensitive details before sharing. Earlier questions can still be part of the conversation.
 
 While Ask Mechanic answers, the panel shows what went with your question. When there are no page details or attachments, the context panel stays hidden. If the selected summary would make your question too long, a note below the input lets you know. Ask Mechanic leaves out the summary and keeps your question intact. Pasted attachments are listed separately and can carry over to follow-ups. Start a new conversation to leave earlier messages and attachments behind.
 
