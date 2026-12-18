@@ -537,6 +537,20 @@ When a `--json` command fails before producing its normal output (auth problems,
 
 With `--json`, stdout is a single JSON document containing either the command output or this error envelope. Editors and automation share the shop’s [preview limits](mechanic-task-sync-api.md#rate-limits-and-errors). Wait for a pause in typing, keep one request in flight and retry only the latest draft after `retry_after_seconds`.
 
+## Optional automation summaries
+
+With CLI 0.3.0 or later, use `mechanic ai access --json` to check permission. To request one summary, use `mechanic ai access --kind task --name "Order tags" --json` with the exact saved name. The other supported kinds are `form` and `function`.
+
+The shop owner controls [automation access](../app/ask-mechanic.md) in **Settings → General → Ask Mechanic**. The setting starts off. Only enable these tools for a trusted client. The token itself can have broader permissions, even when summaries are off.
+
+On macOS or Linux, set these environment variables only for the process that needs them.
+
+* `MECHANIC_AI_ACCESS` set to `production`
+* `MECHANIC_SHOP_DOMAIN` set to the shop's exact `myshopify.com` domain
+* `MECHANIC_API_TOKEN_FILE` set to the absolute path to a regular file readable only by its owner, outside your project, containing a Mechanic API token
+
+Keep the token out of chat, project files and command arguments. Do not combine these settings with staging configuration or URL overrides. Unset `MECHANIC_AI_ACCESS` and restart the client to disconnect these tools. Turning the shop setting off stops new summary requests across all three clients.
+
 ## Related
 
 * [API tokens and task sync API](mechanic-task-sync-api.md)

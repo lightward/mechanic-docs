@@ -20,6 +20,16 @@ Personal Information we collect about you is shared with Help Scout for the purp
 
 Finally, we may also share your Personal Information to comply with applicable laws and regulations, to respond to a subpoena, search warrant or other lawful request for information we receive, or to otherwise protect our rights.
 
+## Ask Mechanic
+
+When you use Ask Mechanic in the app, we send your question, material you type or paste, relevant conversation history, reference material and selected tool results to the AI provider to answer your request. We use Anthropic's Claude and, during the transition, GitBook. Do not include credentials or personal information in your questions or examples.
+
+Optional [automation access](../../app/ask-mechanic.md) starts off. The shop owner can allow staff to ask about one saved Task, Form or Function by exact name. Mechanic can then share a summary of its structure with Claude. These summaries exclude scripts, configured values, submissions, event data and run history. Turning access off blocks future lookups. It cannot withdraw information already sent.
+
+Connected CLI and MCP tools can request the same summaries with this permission. Your chosen AI client may receive the results under its own data practices. The setting does not change the permissions of an existing Mechanic API token.
+
+The assistant on the public documentation site answers from public material. It cannot inspect your shop. If you use it, we send what you submit and relevant context to Anthropic. Mechanic can retain public documentation questions, answers and feedback for up to 120 days to help improve the documentation. Avoid including private shop or customer information.
+
 ## Data Protection and Security Measures
 
 We have implemented security procedures to protect the confidentiality of your data. This includes:
@@ -37,6 +47,10 @@ Additionally, if you are a European resident we note that we are processing your
 ## Data Retention
 
 The App retains records describing your Shopify store and your ownership thereof, as provided by Shopify, for the purposes of recording your store's relationship with the App. These records are limited to your Shopify store name, myshopify.com subdomain, and the owner name and email address.
+
+For in-app Claude conversations, Mechanic keeps encrypted context for up to one hour per response so you can ask follow-up questions. This period applies to Mechanic's conversation cache. Information you save or copy and copies handled by your AI provider may have different retention periods.
+
+Mechanic records the shop, time, decision, permission scope, owner identifier when applicable and verification details for automation access. This record excludes conversation content. Your current decision stays in effect for the same verified owner and installation without annual renewal. Mechanic keeps previous decisions for 12 months and removes expired entries during scheduled cleanup. Uninstalling clears the setting and its history. A new installation starts with access off.
 
 ## Changes
 
