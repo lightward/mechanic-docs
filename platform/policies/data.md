@@ -8,7 +8,7 @@ For more details, see Crunchy Data's [Security](https://www.crunchydata.com/secu
 
 ## Retention of events
 
-Mechanic automatically checks completed events and their runs for deletion. The standard waiting period is **15 days after completion**. This period is fixed for all stores. Cleanup runs in the background and can take longer, especially if other work depends on the event or there is a backlog.
+Mechanic automatically checks completed events and their runs for deletion. The standard waiting period is **15 days after completion**. This period is fixed for all stores. Cleanup runs in the background. Related work can keep an event in use longer.
 
 Event history includes the data that triggered an event, the results of running tasks, and the actions they performed. For example, a Shopify order event can include a customer's name, email address, and shipping address. What appears in your history depends on the tasks you use.
 
