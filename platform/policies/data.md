@@ -21,14 +21,15 @@ An event can stay in your history while a task or action is waiting to run, whil
 
 ### After uninstalling
 
-When you uninstall Mechanic, Shopify revokes the app's access to your store. Mechanic stops pending work and continues automatic event cleanup. You don't need to request that cleanup. Uninstalling doesn't immediately erase existing records. The 15-day waiting period for event history doesn't give a deadline for deleting every copy of customer data.
+When you uninstall Mechanic, Shopify revokes the app's access to your store. Mechanic stops pending work and continues to clean up event history automatically. You don't need to request this cleanup.
+
+As part of Shopify's store erasure process, Mechanic clears your cache after confirming that the app is still uninstalled.
 
 ### Other data and backups
 
-* Tasks can save values separately in the [cache](../cache/README.md). Each write can set a shorter expiry than the default of 60 days.
-* The [Files action](../../core/actions/files.md) stores generated file contents separately. They normally expire after one week.
-* Task settings, saved examples, and Shopify privacy requests are separate from event history. Avoid including real customer details in task settings and examples.
-* If a task sends data to another service, that service controls how long it keeps its copy.
-* Encrypted database backups can still contain data after it has been removed from the live service.
+* Mechanic automatically deletes [cached values](../cache/README.md) when they expire. By default, each value expires 60 days after its last update. Tasks can set a shorter expiry.
+* Files created by the [Files action](../../core/actions/files.md) expire after one week. Mechanic deletes their contents during automatic cleanup.
+* If a task sends data to another service, that service's retention policy applies to its copy.
+* Encrypted database backups expire on a rolling schedule, automatically removing older copies of deleted data.
 
 You can [contact us](mailto:team@usemechanic.com) to ask about your store's data or request deletion at any time. See our [privacy policy](privacy.md) for the store and owner details we keep to document your relationship with Mechanic.
