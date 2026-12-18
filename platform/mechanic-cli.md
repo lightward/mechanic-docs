@@ -537,19 +537,53 @@ When a `--json` command fails before producing its normal output (auth problems,
 
 With `--json`, stdout is a single JSON document containing either the command output or this error envelope. Editors and automation share the shop’s [preview limits](mechanic-task-sync-api.md#rate-limits-and-errors). Wait for a pause in typing, keep one request in flight and retry only the latest draft after `retry_after_seconds`.
 
+## Writing guides and offline checks
+
+Check `mechanic --version` and `npm view @lightward/mechanic-cli version` for the installed and published versions. The following examples require CLI 0.3.0 or later. If the registry still shows an older version, use the app until the update is available.
+
+In your local fish terminal, run these commands to read the guides. No shop token is required.
+
+```fish
+mechanic tasks guide --section core
+mechanic forms guide
+mechanic functions guide
+```
+
+For a Form, use a portable definition and a separate JSON file of synthetic answers with expected results. A Function includes its test carts. With those files in the current folder, run these checks in your local fish terminal.
+
+```fish
+mechanic forms validate form.json
+mechanic forms preview form.json --cases cases.json
+mechanic functions validate function.json
+mechanic functions preview function.json
+```
+
+Check each expected result. A valid file can still lack test coverage. These checks run locally. A connected `mechanic tasks preview` sends the Task to Mechanic. Review the diff and dry run before publishing. The separate staging review and activation commands are unavailable on production shops.
+
 ## Optional automation summaries
 
-With CLI 0.3.0 or later, use `mechanic ai access --json` to check permission. To request one summary, use `mechanic ai access --kind task --name "Order tags" --json` with the exact saved name. The other supported kinds are `form` and `function`.
+CLI 0.3.0 or later supports a read-only lookup by exact name. In a connected project, `mechanic tasks list` and `mechanic tasks pull` use ordinary API token permissions independently of this feature. Pulling Tasks can write source code and settings to disk. Keep those files private.
 
-The shop owner controls [automation access](../app/ask-mechanic.md) in **Settings → General → Ask Mechanic**. The setting starts off. Only enable these tools for a trusted client. The token itself can have broader permissions, even when summaries are off.
+The owner can turn **Automation access** on or off in **Settings → General → Ask Mechanic**. It starts off for each shop. Turning it off blocks new summary lookups across Ask Mechanic, CLI and MCP. It cannot recall earlier results. Your AI client may keep what it receives. The setting does not restrict the token’s other API permissions.
 
-On macOS or Linux, set these environment variables only for the process that needs them.
+Use macOS or Linux, or keep the token inside the Linux filesystem on WSL. Set the following only for the trusted process that needs them.
 
 * `MECHANIC_AI_ACCESS` set to `production`
-* `MECHANIC_SHOP_DOMAIN` set to the shop's exact `myshopify.com` domain
-* `MECHANIC_API_TOKEN_FILE` set to the absolute path to a regular file readable only by its owner, outside your project, containing a Mechanic API token
+* `MECHANIC_SHOP_DOMAIN` set to the exact shop domain, such as `example.myshopify.com`
+* `MECHANIC_API_TOKEN_FILE` set to the absolute path to a regular file outside your project containing only the token. The file must belong to the current user with no access for other users, for example mode `0600`. Use a direct path without a symlink.
 
-Keep the token out of chat, project files and command arguments. Do not combine these settings with staging configuration or URL overrides. Unset `MECHANIC_AI_ACCESS` and restart the client to disconnect these tools. Turning the shop setting off stops new summary requests across all three clients.
+Keep the token out of chat, project files and command arguments. Do not combine this setup with staging or endpoint overrides. Remove the settings and restart the process to disconnect it. A name must identify one saved automation. Summaries exclude code, configured values, submissions, event data and runs. See [what the owner controls](../app/ask-mechanic.md#asking-about-a-saved-automation).
+
+After configuring the three settings, run these examples in your local fish terminal. Replace each example with the exact saved name. The first command checks permission without requesting a summary.
+
+```fish
+mechanic ai access --json
+mechanic ai access --kind task --name "Order tags" --json
+mechanic ai access --kind form --name "Repair request" --json
+mechanic ai access --kind function --name "Trade discount" --json
+```
+
+If the result says access is disabled, the owner decides whether to enable it in Mechanic. The CLI cannot grant permission. You can use the offline guides either way.
 
 ## Related
 

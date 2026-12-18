@@ -22,7 +22,7 @@ Mechanic support covers the platform and [task library](resources/task-library/)
 
 ## Ask Mechanic
 
-Mechanic includes a built-in AI assistant with access to Mechanic's full documentation and the [Shopify Dev MCP](platform/shopify-dev-mcp.md) (Shopify's GraphQL schema and API documentation). It can answer platform questions, help you find tasks, explain how features work, and assist with task code. Look for the **Ask Mechanic** button inside the app.
+Choose [Ask Mechanic](app/ask-mechanic.md) in the app to find a Task, understand an option or draft an automation with Claude in Chat or Terminal. Choose **Show my Tasks** to browse inside Mechanic. Ask cannot read run history. For help with a failed run, share the link privately with support. The assistant on Learn answers from public documentation only.
 
 ## Slack community
 
@@ -43,12 +43,11 @@ Learn more: [Hire a Mechanic Partner](hire-a-developer.md)
 
 Mechanic offers dedicated AI tools for developers writing tasks:
 
-* [**Ask Mechanic**](app/ask-mechanic.md) — built-in AI assistant with access to Mechanic docs and Shopify's GraphQL schema and API documentation
+* [**Ask Mechanic**](app/ask-mechanic.md) — get help with Tasks, Forms and Functions in the app
 * [**Mechanic CLI**](platform/mechanic-cli.md) — preview, diff, and publish local task files safely
 * [**Mechanic MCP Server**](platform/mcp.md) — connect your AI coding tool to the task library and docs
 * [**Mechanic Agent Skills**](platform/agent-skills.md) — install task-writing expertise into your AI coding tool
 * [**Mechanic Sidekick Skill**](platform/sidekick.md) — write tasks with Shopify's built-in AI assistant
-* [**Mechanic GPT**](platform/chatgpt.md) — get help and write tasks in ChatGPT
 
 Learn more: [Using AI with Mechanic](ai.md)
 
