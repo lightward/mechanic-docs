@@ -1,11 +1,11 @@
 ---
-description: "Use AI tools to write, preview, diff, and publish Shopify automation tasks in Mechanic \u2014 CLI, MCP server, Agent Skills, Sidekick, and ChatGPT."
+description: "Use AI tools to write, preview, diff, and publish Shopify automation tasks in Mechanic \u2014 CLI, MCP server, Agent Skills, and Sidekick."
 ---
 
 # 🤖 Using AI with Mechanic
 
 {% hint style="info" %}
-**[Ask Mechanic](app/ask-mechanic.md)** is Mechanic's built-in AI assistant, with access to Mechanic's docs and Shopify's GraphQL schema and API documentation. Use it right inside the app to ask questions, find tasks, and get help with task code — no setup required.
+Open [Ask Mechanic](app/ask-mechanic.md) inside the app for help from Claude by Anthropic. Ask on Learn for answers with public documentation links. The public assistant has no connection to your shop.
 
 For developers writing tasks, Mechanic also offers dedicated AI tools:
 
@@ -13,7 +13,6 @@ For developers writing tasks, Mechanic also offers dedicated AI tools:
 * **[Mechanic MCP Server](platform/mcp.md)** — connect your AI coding tool to the task library and docs
 * **[Mechanic Agent Skills](platform/agent-skills.md)** — install task-writing expertise into your AI coding tool
 * **[Mechanic Sidekick Skill](platform/sidekick.md)** — write tasks with Shopify's built-in AI assistant
-* **[Mechanic GPT](platform/chatgpt.md)** — get help and write tasks in ChatGPT
 {% endhint %}
 
 {% hint style="warning" %}
@@ -26,7 +25,9 @@ Mechanic support covers the platform and tasks from the [task library](resources
 
 ### Ask Mechanic (in-app)
 
-**Ask Mechanic** is Mechanic's built-in AI assistant, available directly inside the app. It has access to Mechanic's full documentation and the [Shopify Dev MCP](platform/shopify-dev-mcp.md) (Shopify's GraphQL schema and API documentation), so it can answer platform questions, help you find tasks, explain how features work, and assist with task code. Look for the **Ask Mechanic** button in the app to get started — no setup or external tools needed.
+Choose **Chat** or **Terminal** to describe a Task, Form or Function. Ask for examples that should pass and examples that should fail, then check the results before saving. For example, “Draft a repair request Form and test what happens when the order number is missing.”
+
+Choose **Show my Tasks** to browse privately inside Mechanic. Confirm one Task to ask about it in a fresh chat. The shop owner decides whether [Automation access](app/ask-mechanic.md) allows saved summaries. It starts off. Anything you type, paste or include with a question can still go to Claude. Keep personal data and credentials out of examples. Ask cannot inspect event payloads or run history.
 
 For a cart or checkout rule in Mechanic, give an external assistant the schema from the builder, then import and test its draft in Mechanic. [Write a Function with your AI assistant](resources/tutorials/write-a-function-with-ai.md).
 
@@ -34,17 +35,13 @@ For a cart or checkout rule in Mechanic, give an external assistant the schema f
 
 The **[Mechanic CLI](platform/mechanic-cli.md)** gives AI and agent workflows a safe local loop: pull task files, edit them in a repo, preview local changes, review diffs, and publish intentionally. Use it when an assistant is making changes that should be checked before they reach Mechanic.
 
-The **[MCP server](platform/mcp.md)** and **[Agent Skills](platform/agent-skills.md)** are designed to work together. The MCP server gives your AI assistant access to Mechanic's task library and documentation at query time. Agent Skills install Mechanic's task-writing and CLI workflow patterns directly into your AI's context, so it knows how to structure subscriptions, handle preview mode, use GraphQL, and use the CLI to preview, diff, and publish local task files.
+The [MCP server](platform/mcp.md) searches a bundled snapshot of public guides and library Tasks. The CLI and MCP include offline writing guides and local Form and Function checks. The CLI can list and pull your shop’s Tasks with an API token. The optional summary tools in both clients use the same owner setting as Ask Mechanic. Check the [CLI](platform/mechanic-cli.md#optional-automation-summaries) and [MCP](platform/mcp.md#optional-automation-summaries) version requirements first.
 
 For the best results, use all three where they fit: the MCP server for research and reference, Agent Skills for writing code, and the CLI for previewing, diffing, and publishing local task files.
 
 The **[Shopify Dev MCP Server](platform/shopify-dev-mcp.md)** is also worth adding — it gives your AI assistant direct access to Shopify's GraphQL schema and query validation.
 
 If you're working in Shopify Admin, the **[Sidekick skill](platform/sidekick.md)** brings Mechanic task-writing expertise directly into Shopify's built-in AI assistant.
-
-### For ChatGPT users
-
-The **[Mechanic GPT](platform/chatgpt.md)** has access to Mechanic's full documentation and can answer questions about the platform, explain concepts, and write or debug task code — all within ChatGPT. For agentic coding workflows, the MCP server and Agent Skills produce better results — but the GPT is a convenient option if ChatGPT is your primary tool.
 
 ***
 

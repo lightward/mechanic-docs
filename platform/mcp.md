@@ -22,7 +22,7 @@ Your AI assistant uses the MCP server to read and interact with Mechanic's resou
 
 Before you set up the Mechanic MCP server, make sure you have:
 
-* **Node.js 18 or higher** installed on your system.
+* **Node.js** installed on your system. We recommend version 22 or later.
 * An **AI development tool** that supports MCP, such as Claude Desktop, Claude Code, Cursor, Codex CLI, or Gemini CLI.
 
 ***
@@ -48,7 +48,7 @@ Your AI assistant will use the MCP server to search Mechanic's task library and 
 The MCP server provides access to:
 
 * **350+ pre-built automation tasks** from [tasks.mechanic.dev](https://tasks.mechanic.dev)
-* **Complete Mechanic documentation** from [learn.mechanic.dev](https://learn.mechanic.dev)
+* **A documentation snapshot** from [learn.mechanic.dev](https://learn.mechanic.dev)
 * Task subscriptions, options, and full Liquid code
 * Documentation on Liquid templating, actions, events, and integrations
 
@@ -56,7 +56,7 @@ The MCP server provides access to:
 
 ## Set up the server
 
-The server runs locally in your development environment and doesn't require authentication.
+Public search and local checks run without a shop token. Connect a shop only if you need the optional read-only tools below.
 
 ### Step 1: Configure your AI development tool
 
@@ -266,23 +266,39 @@ Find tasks related to a specific task by analyzing shared tags, event subscripti
 
 ### `refresh_index`
 
-Refresh and rebuild the search index from bundled data. Generally not needed as the server includes pre-built indexes.
+The packaged server uses the public snapshot bundled with that version. Calling `refresh_index` does not download newer documentation when that snapshot is present. Restart your client with the latest package for updated records. Follow the Learn link to check the live guide.
 
 ***
 
+## Writing guides and offline checks
+
+In your local fish terminal, check `npm view @lightward/mechanic-mcp version`. These tools require MCP 0.2.0 or later. If your client still shows only the search and retrieval tools, check the published version and restart the server after updating.
+
+* Ask for `get_task_writing_guide` with `{"section":"core"}` to plan subscriptions and Task previews.
+* Ask for `get_form_writing_guide` with `{"family":"basic-form"}`. Pass the definition as a JSON string to `validate_form_definition` with synthetic `cases`. Check that an omitted required field produces the expected error.
+* Ask for `get_function_writing_guide` with `{"family":"discount"}`. Include carts with expected results in the definition and pass it as a JSON string to `validate_function_definition`. Check each result separately.
+
+These tools can run offline. Your chosen AI client still sees their arguments and results. Use fictional inputs. Review the draft in Mechanic before saving. Shop preview, save and activation tools for staging are unavailable in production.
+
 ## Optional automation summaries
 
-With MCP 0.2.0 or later, the server can offer `get_automation_access` and `inspect_shop_automation` to your AI client. The first checks permission. The second requests a structural summary of one Task, Form or Function by its exact saved name. Public documentation and library search work without connecting a shop.
+MCP 0.2.0 or later can expose two read-only tools when explicitly configured. Public `search_tasks` searches the task library. To browse installed Tasks, use **Show my Tasks** inside Mechanic or the [CLI](mechanic-cli.md). MCP cannot list your shop’s Tasks.
 
-The shop owner controls [automation access](../app/ask-mechanic.md) in **Settings → General → Ask Mechanic**. The setting starts off. Only enable these tools for a trusted client. The token itself can have broader permissions, even when summaries are off.
+The owner can turn **Automation access** on or off in **Settings → General → Ask Mechanic**. It starts off for each shop. Turning it off blocks new summary lookups across Ask Mechanic, CLI and MCP. It cannot recall earlier results. Your AI client may keep what it receives. The setting does not restrict the token’s other API permissions.
 
-On macOS or Linux, set these environment variables only for the process that needs them.
+Use macOS or Linux, or keep the token inside the Linux filesystem on WSL. Set the following only for the trusted process that needs them.
 
 * `MECHANIC_AI_ACCESS` set to `production`
-* `MECHANIC_SHOP_DOMAIN` set to the shop's exact `myshopify.com` domain
-* `MECHANIC_API_TOKEN_FILE` set to the absolute path to a regular file readable only by its owner, outside your project, containing a Mechanic API token
+* `MECHANIC_SHOP_DOMAIN` set to the exact shop domain, such as `example.myshopify.com`
+* `MECHANIC_API_TOKEN_FILE` set to the absolute path to a regular file outside your project containing only the token. The file must belong to the current user with no access for other users, for example mode `0600`. Use a direct path without a symlink.
 
-Keep the token out of chat, project files and command arguments. Do not combine these settings with staging configuration or URL overrides. Unset `MECHANIC_AI_ACCESS` and restart the client to disconnect these tools. Turning the shop setting off stops new summary requests across all three clients.
+Keep the token out of chat, project files and command arguments. Do not combine this setup with staging or endpoint overrides. Remove the settings and restart the process to disconnect it. A name must identify one saved automation. Summaries exclude code, configured values, submissions, event data and runs. See [what the owner controls](../app/ask-mechanic.md#asking-about-a-saved-automation).
+
+Configure the environment in the MCP client’s private server settings. Restart it and check that both tools appear.
+
+1. Ask the client to call `get_automation_access` with `{}` to check the setting. Only the shop owner can change it.
+2. With permission, ask it to call `inspect_shop_automation` with `{"kind":"form","name":"Repair request"}`, substituting the exact name you want. The other kinds are `task` and `function`. A Form summary can tell you how many fields are required.
+3. If the result is disabled or unavailable, check the owner setting, shop and exact name. Avoid guessing names. A client’s own confirmation prompt is separate from the shop owner’s permission.
 
 ## Usage best practices
 

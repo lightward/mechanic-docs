@@ -4,7 +4,9 @@ description: Ask Mechanic is a built-in AI assistant that answers platform quest
 
 # Ask Mechanic
 
-**Ask Mechanic** is Mechanic's built-in AI assistant. It can answer platform questions, help you find tasks, and explain how features work — all without leaving the app. It has access to Mechanic's full documentation and Shopify's API documentation.
+**Ask Mechanic** uses Claude Sonnet by Anthropic in the Mechanic app. Ask it to find a library Task, explain a Shopify API field, or draft a Task, Form or Function. For example, “When staff update an order’s manufacturing stage, how can we notify the customer only if the stage changed? Show me how to test both cases.”
+
+The assistant on **Learn** answers from public documentation and links to its sources. It has no connection to your shop. Use the app to work with your own automations.
 
 Look for the **Ask Mechanic** button in the Mechanic app to get started, or press `Cmd/Ctrl + J` to toggle it from anywhere (see [Keyboard shortcuts](keyboard-shortcuts.md)). No setup or external tools needed.
 
@@ -26,9 +28,29 @@ Mechanic support covers the platform and tasks from the [task library](../resour
 
 **Chat** opens beside your work. On a wide screen, select **Expand Ask Mechanic** for more room, or choose **Terminal** to move the conversation below your work. Drag the handle at the top of Terminal to resize it. Choose **Chat** to return to the side. Switching views keeps your conversation.
 
-While Ask Mechanic is answering, use **Stop** or press `Esc` to interrupt it. You can still read any part of the answer that has appeared. Type a follow-up at the bottom of the conversation.
+While Ask Mechanic is answering, use **Stop** or press `Esc` to interrupt it. You can still read any part of the answer that has appeared. Type a follow-up at the bottom of the conversation. Stopping an answer cannot recall what you already sent.
 
 <figure><img src="../.gitbook/assets/ask_mechanic_terminal.jpg" alt="Terminal showing the same question with the shared Function summary on the right"><figcaption></figcaption></figure>
+
+## Find a Task in your shop
+
+Choose **Show my Tasks** in Chat or Terminal, or ask “Can you list my Tasks?” Mechanic shows the Tasks you already have access to. Search by name or trigger, choose **Show more Tasks**, or select a Task’s name to open its editor.
+
+You can browse with **Automation access** off. The list and your search stay in Mechanic. Browsing doesn’t contact Claude.
+
+### Ask Claude about one Task
+
+1. Choose **Ask** beside the Task. Review its name and what Claude can see. Choose **Cancel** to go back without sharing it. If several Tasks share a name, open the one you want in the editor instead.
+2. Choose **Ask Claude**. Mechanic checks **Automation access**, which is off by default. Only the shop owner can turn it on in **Settings → General → Ask Mechanic**. If access is off or Mechanic can’t verify it, the Task name stays in the app.
+3. With access on, Mechanic starts a **new chat** and sends a question with that one Task’s exact name. Claude can request a summary of its structure. The new chat starts without the Task list, previous messages, pasted attachments or page details.
+
+If the question fails, **Choose a Task again** takes you back to the list for a new selection and access check.
+
+## Review a draft
+
+For a Task, review the subscriptions, options and code. [Preview the Task](../core/tasks/previews/) with an example that should cause an action and one that should do nothing. Check the proposed actions before enabling it.
+
+For a Form, ask for sample answers and expected errors. For a Function, ask for test carts and expected results. When a checked draft is ready and you have access to its builder, choose **Open in builder**. Review the fields or rules and run your own tests there. Opening a draft leaves the decisions to save and publish to you.
 
 ## What goes with your question
 
@@ -37,25 +59,31 @@ In both Chat and Terminal, **Question context** shows the details you can share 
 * For a Function, you can include its name, type, number of branches and number of test carts. The assistant won’t see the rules or what’s in each cart.
 * For a Form, you can include its name, where it appears and how many questions it has.
 * For a Task, you can include its name, editor mode, enabled setting and number of preview events.
-* For an event, you can share the displayed topic, such as `shopify/orders/create`. The event ID, payload and runs stay out of the summary.
+* On an event page, select **Include with question** to share the displayed topic, such as `shopify/orders/create`, with a question you type. The event ID, payload and runs stay out of the summary. Starting a chat from the Task list leaves out this page topic, even if the box was checked.
 
 The summary can reflect unsaved changes. Sharing it works like typing that information into chat, even with **Automation access** off. With access on, a shared name can also identify a saved automation. Check the name or topic for sensitive details before sharing. Earlier questions can still be part of the conversation.
 
-While Ask Mechanic answers, the panel shows what went with your question. When there are no page details or attachments, the context panel stays hidden. If the selected summary would make your question too long, a note below the input lets you know. Ask Mechanic leaves out the summary and keeps your question intact. Pasted attachments are listed separately and can carry over to follow-ups. Start a new conversation to leave earlier messages and attachments behind.
+While Ask Mechanic answers, the panel shows what went with your question. When there are no page details or attachments, the context panel stays hidden. If the selected summary would take your question over 2,048 characters, a note below the input lets you know. Ask Mechanic leaves out the summary and keeps your question intact. Pasted attachments are listed separately and can carry over to follow-ups. Start a new conversation to leave earlier messages and attachments behind.
 
 ## Asking about a saved automation
 
-The shop owner can turn on **Automation access** in **Settings → General → Ask Mechanic**. It starts off. You can ask about documentation and write new automations with this setting off.
+The same **Automation access** setting controls saved automation summaries in ordinary chat. You can ask about documentation and write new automations with this setting off.
 
 With access on, give the exact name of one saved Task, Form or Function. For example, ask “How many required fields does the Form named Custom furniture request have?” If several automations share the name, or Mechanic cannot read it, the assistant cannot give you a reliable answer.
 
 The assistant can see structural details such as field counts or the types of actions a Task contains. These summaries exclude source code, configured values, form submissions, events and runs. A summary cannot confirm whether an automation worked. Review and test any suggested changes before using them.
 
-**What you share in chat** goes to the assistant even when automation access is off. Ask Mechanic uses Claude by Anthropic as we transition from GitBook. Remove customer details, passwords and API keys from anything you type or paste. Start a new conversation if an older one cannot continue after a change in access or provider.
+**What you share in chat** goes to the assistant even when automation access is off. Remove customer details, passwords and API keys from anything you type or paste. Start a new conversation if an older one cannot continue after a change in access or provider.
 
 The owner can turn access off or select **Show access history** in the same settings. Turning it off blocks new summary requests in Ask Mechanic, the [CLI](../platform/mechanic-cli.md) and [MCP](../platform/mcp.md). It cannot recall information already shared. The assistant on the public documentation site has no connection to your shop.
 
 Read [how Mechanic handles your data](../platform/policies/privacy.md) for details on retention and other AI clients.
+
+## History and limits
+
+**Conversation history** holds up to five recent chats in the current app tab. A reload or a different tab starts fresh. You can reopen a checked Form or Function there while it’s available. Copy anything you want to keep to a safe place before reloading. Mechanic keeps encrypted context for follow-ups for up to one hour per response. If an old chat can’t continue, start a new one.
+
+One answer can require several calls to Claude. The app limits calls per minute and daily usage per shop. Daily and monthly limits are also shared across shops. If you reach a limit, follow the retry guidance or use the docs and task library directly. Daily and monthly usage periods start at midnight UTC. Browsing your Task list in the app does not use a model call.
 
 ## For developers
 
