@@ -41,7 +41,7 @@ In both Chat and Terminal, **Question context** shows the details you can share 
 
 The summary can reflect unsaved changes. Sharing it works like typing that information into chat, even with **Automation access** off. With access on, a shared name can also identify a saved automation. Check the name for sensitive details before sharing.
 
-While Ask Mechanic answers, the panel shows what went with your question. **No page details attached** means no page summary is included. If the question and summary together exceed the limit, the panel lets you know and keeps your question intact. Pasted attachments are listed separately and can carry over to follow-ups. Start a new conversation to leave earlier messages and attachments behind.
+While Ask Mechanic answers, the panel shows what went with your question. When there are no page details or attachments, the context panel stays hidden. If the selected summary would make your question too long, a note below the input lets you know. Ask Mechanic leaves out the summary and keeps your question intact. Pasted attachments are listed separately and can carry over to follow-ups. Start a new conversation to leave earlier messages and attachments behind.
 
 ## Asking about a saved automation
 
