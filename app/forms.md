@@ -113,6 +113,21 @@ If the chosen variant costs USD 12 and the customer enters 3, the estimate is US
 
 You can insert an earlier answer with a single value. For calculations, combine numbers, ratings, prices, and decimal constants with `+`, `-`, `*`, or `/`. Multiplication and division run first. You can scale a price by a number and add prices in the same currency. Each text box accepts up to 10 expressions with up to 12 values each. These expressions display plain text and do not run Liquid. Only the answers go to your task or cart. Your task should check quantities and get current prices from Shopify.
 
+### Show a metafield from the selected product or variant
+
+Suppose each product includes a different gift. Store the gift in a Shopify product metafield such as `custom.gwp`. You can show its title when a shopper makes a selection, without maintaining a second list in the form. This display doesn’t add a gift to the cart or send the metafield value to a task.
+
+1. In Shopify, [allow public Storefront API access](https://shopify.dev/docs/storefronts/headless/building-with-the-storefront-api/products-collections/metafields) on the metafield definition. Only expose information you want anyone to read.
+2. In Shopify’s [Headless channel](https://shopify.dev/docs/storefronts/headless/building-with-the-storefront-api/getting-started), select your storefront. Under **Manage API access**, open **Storefront API** and copy the **public** access token. Make sure the products and any gifts they reference are available to this channel.
+3. In the theme editor, select the **Mechanic form** block, paste the token into **Public Storefront API token** and save. Visitors can see this value. Never paste a private token or an Admin API token. The dropdown itself works without a token.
+4. Add a **Heading** after the [collection dropdown](#use-a-shopify-collection-in-a-dropdown). Select **Use answers in this heading**. Choose **Heading** or **Help text** under **Insert into**. Under **Insert an answer**, choose your dropdown’s **product metafield** option. Enter `custom` for **Namespace** and `gwp` for **Key**, then choose **Insert metafield**.
+5. With the starter’s `variant_id` key, the result could read `Included gift — {{ variant_id.product.metafields.custom.gwp.value }}`. If each variant has its own gift, choose **variant metafield** instead and use `{{ variant_id.variant.metafields.custom.gwp.value }}`. **Products only** supports product metafields only.
+6. **Try form** uses sample values. [Publish and place your form](#add-the-form-to-your-theme), then switch between two products on the storefront to check that the gift changes.
+
+The form displays single-line or multi-line text, integers, decimals, and titles of referenced products and variants. Lists of single-line text, products or variants display up to 20 entries separated by commas. If the token, access or a value is missing, the type is unsupported, or a list is incomplete or too long, the text that needs it stays hidden. The rest of the form still works.
+
+A form can use five distinct metafield lookups. Repeating the same expression counts once. Changing the dropdown, product or variant source, namespace or key counts as a new lookup. Even numeric metafields are for display only. You can’t use them in calculations.
+
 ## Check the format of an answer
 
 Select a **Short answer**, **Long answer**, **Phone**, **Email**, or **Website** field and open **Answer validation**. Set **Minimum characters** or **Maximum characters** between 1 and 5,000, or use **Pattern (regex)** to check a format.
@@ -120,6 +135,19 @@ Select a **Short answer**, **Long answer**, **Phone**, **Email**, or **Website**
 For example, on **Product registration**, enter `[A-Z]{2}[0-9]{3}` for the serial number pattern. Change **Custom error message** to “Use two capital letters and three digits, like AB123.” Try `AB12` and then `AB123` in **Try form**. The message covers any invalid answer to that field, including a missing required answer.
 
 The pattern checks the entire answer after trimming leading and trailing whitespace. Optional answers can stay blank. Patterns support literals, character classes, ranges, and repetition. Groups, alternatives, backreferences, and lookarounds are unsupported. Keep patterns within 120 characters and messages within 200.
+
+### Check a date inside a code
+
+A pattern can check where the digits go. The date check also checks month lengths and leap years. For example, a batch code might start with `AB-`, followed by the date and a two-digit batch number.
+
+1. Choose a **Short answer** field. Under **Answer validation**, enter `AB-[0-9]{6}-[0-9]{2}` in **Pattern (regex)** to check the whole code.
+2. Select **Check a date in this answer**. Set **Date format** to **YYMMDD** and **Starting character** to `4`. Count from 1 after removing leading and trailing spaces. The first digit follows `AB-`.
+3. Set **First year in range** to `1950`. This sets a fixed 100-year range from 1950 through 2049. For example, `50` means 1950 and `49` means 2049. Choose the range that fits your codes. You can enter any first year from 1000 to 9900.
+4. Enter “Use a valid batch date and number, like AB-240229-07” in **Custom error message**. In **Try form**, check that `AB-240229-07` passes and `AB-230229-07` fails. February 29 exists in 2024 but not in 2023.
+
+For four-digit years, choose **YYYYMMDD**, **DDMMYYYY** or **MMDDYYYY**. The date must use consecutive digits and fit within **Maximum characters**. The date check only examines those digits. Set a pattern or length limit if the rest of the answer matters. For a standalone calendar date, you can use a **Date** field instead.
+
+This check runs in the browser. [Check submitted answers in your task](../platform/webhooks.md#storefront-form-submissions) before relying on them.
 
 ### Check errors on your storefront
 
@@ -218,7 +246,13 @@ Choose **View events for this webhook topic** to see its events. Open an event t
 
 Write a **Confirmation message** such as “Thanks! We received your request.” Tasks run in the background, so the message should confirm receipt without promising that a task has already finished.
 
-Under **After submitting**, choose **Add confirmation link** to give customers a next step after the message. Add up to three links, each with a label and a full HTTPS address or an email link such as `mailto:team@example.com`. For example, link to your sample policy or a contact page. Confirmation links are available for forms that send to tasks.
+### Put a link in a confirmation message
+
+Forms that send answers to tasks can show up to three links. Under **After submitting**, choose **Add confirmation link**. Enter the link text and a full HTTPS address or an email link such as `mailto:team@example.com`. By default, the link appears below the message.
+
+To link words inside a sentence, enter `contact us` as the link text, set the destination to your contact page and select **Place in confirmation message**. Move the placeholder that appears at the end of **Confirmation message** into the sentence. For example, if the placeholder is `{{ link_1 }}`, enter `Thanks for your request! Please {{ link_1 }} if you have questions.`
+
+Customers see “Please contact us if you have questions.” with only “contact us” linked. Use the placeholder from the link settings and keep its number. The message treats HTML as plain text.
 
 Writing your own task? See [Storefront form submissions](../platform/webhooks.md#storefront-form-submissions) for answer fields, file uploads, and submission metadata.
 
