@@ -26,9 +26,11 @@ Mechanic support covers the platform and tasks from the [task library](../resour
 
 ## Expand or dock Ask Mechanic
 
-**Chat** opens beside your work. On a wide screen, select **Expand Ask Mechanic** for more room, or choose **Terminal** to move the conversation below your work. Drag the handle at the top of Terminal to resize it. Choose **Chat** to return to the side. Switching views keeps your conversation.
+**Chat** opens beside your work. On a wide screen, select **Expand Ask Mechanic** for more room. Choose **Terminal** to move the conversation below your work. Drag the handle at the top of Terminal to resize it. Switching views keeps your conversation.
 
-While Ask Mechanic is answering, use **Stop** or press `Esc` to interrupt it. You can still read any part of the answer that has appeared. Type a follow-up at the bottom of the conversation. Stopping an answer cannot recall what you already sent.
+When Shopify Sidekick leaves less room, Terminal moves any context above the conversation. If the app gets too narrow for Terminal, Ask Mechanic temporarily switches to Chat and returns to Terminal when there’s room again.
+
+While Ask Mechanic is answering, use **Stop** or press `Esc` to interrupt it. You can still read any part of the answer that has appeared. Long replies start at your question. Scroll at your own pace or choose **Jump to latest** beside the follow-up input to see the end. Stopping an answer cannot recall what you already sent.
 
 <figure><img src="../.gitbook/assets/ask_mechanic_terminal.jpg" alt="Terminal showing the same question with the shared Function summary on the right"><figcaption></figcaption></figure>
 
@@ -36,15 +38,17 @@ While Ask Mechanic is answering, use **Stop** or press `Esc` to interrupt it. Yo
 
 Choose **Show my Tasks** in Chat or Terminal, or ask “Can you list my Tasks?” Mechanic shows the Tasks you already have access to. Search by name or trigger, choose **Show more Tasks**, or select a Task’s name to open its editor.
 
-You can browse with **Automation access** off. The list and your search stay in Mechanic. Browsing doesn’t contact Claude.
+You can browse with **Automation access** off. The list and your search stay in Mechanic. Browsing doesn’t send anything to the assistant.
 
-### Ask Claude about one Task
+### Ask about one Task
 
-1. Choose **Ask** beside the Task. Review its name and what Claude can see. Choose **Cancel** to go back without sharing it. If several Tasks share a name, open the one you want in the editor instead.
-2. Choose **Ask Claude**. Mechanic checks **Automation access**, which is off by default. Only the shop owner can turn it on in **Settings → General → Ask Mechanic**. If access is off or Mechanic can’t verify it, the Task name stays in the app.
-3. With access on, Mechanic starts a **new chat** and sends a question with that one Task’s exact name. Claude can request a summary of its structure. The new chat starts without the Task list, previous messages, pasted attachments or page details.
+Anyone with access to these Tasks in Mechanic can share one saved Task in a new chat, even with **Automation access** off. This leaves the shop’s setting unchanged.
 
-If the question fails, **Choose a Task again** takes you back to the list for a new selection and access check.
+1. Choose **Ask** beside a Task. Review its name and the details that will be shared. Choose **Cancel** to go back without sharing anything.
+2. Choose **Start new chat**. Mechanic verifies the selection in your shop and shares the Task’s name, enabled status, trigger count, trigger sources and detected action types. The chat starts without code, option values, exact trigger topics, other Tasks, previous messages, attachments or page details.
+3. Ask follow-up questions about that snapshot. The assistant can’t refresh it or look up other saved automations in this chat, even if the owner has enabled automatic lookups. To share changes or discuss a different Task, select it from **Show my Tasks** again.
+
+If several Tasks share a name, open the one you want in the editor. If the request fails, **Choose a Task again** takes you back to the list for a new selection and confirmation.
 
 ## Review a draft
 
@@ -54,7 +58,7 @@ For a Form, ask for sample answers and expected errors. For a Function, ask for 
 
 ## What goes with your question
 
-In both Chat and Terminal, **Question context** shows the details you can share from the open page. Select **Include with question** and send a question from the input to share those details once. Suggested questions don’t include page details. Opening Ask Mechanic leaves the box unchecked. Review the details again if you switch pages or edit the summary.
+In an ordinary Chat or Terminal conversation, **Question context** shows the details you can share from the open page. Select **Include with question** and send a question you type. After a successful reply, **Shared in this chat** means you can ask a follow-up without checking the box again. The conversation can use the earlier summary. Mechanic doesn’t automatically send the page again. If you switch pages, change the summary or start a new chat, review the details before including them. Suggested questions don’t attach page details.
 
 * For a Function, you can include its name, type, number of branches and number of test carts. The assistant won’t see the rules or what’s in each cart.
 * For a Form, you can include its name, where it appears and how many questions it has.
@@ -65,9 +69,9 @@ The summary can reflect unsaved changes. Sharing it works like typing that infor
 
 While Ask Mechanic answers, the panel shows what went with your question. When there are no page details or attachments, the context panel stays hidden. If the selected summary would take your question over 2,048 characters, a note below the input lets you know. Ask Mechanic leaves out the summary and keeps your question intact. Pasted attachments are listed separately and can carry over to follow-ups. Start a new conversation to leave earlier messages and attachments behind.
 
-## Asking about a saved automation
+## Looking up a saved automation by name
 
-The same **Automation access** setting controls saved automation summaries in ordinary chat. You can ask about documentation and write new automations with this setting off.
+Only the shop owner can enable automatic lookups by exact name in **Settings → General → Ask Mechanic → Automation access**. This setting starts off. You can still share a Task from **Show my Tasks**, ask about documentation and write new automations.
 
 With access on, give the exact name of one saved Task, Form or Function. For example, ask “How many required fields does the Form named Custom furniture request have?” If several automations share the name, or Mechanic cannot read it, the assistant cannot give you a reliable answer.
 
@@ -75,7 +79,7 @@ The assistant can see structural details such as field counts or the types of ac
 
 **What you share in chat** goes to the assistant even when automation access is off. Remove customer details, passwords and API keys from anything you type or paste. Start a new conversation if an older one cannot continue after a change in access or provider.
 
-The owner can turn access off or select **Show access history** in the same settings. Turning it off blocks new summary requests in Ask Mechanic, the [CLI](../platform/mechanic-cli.md) and [MCP](../platform/mcp.md). It cannot recall information already shared. The assistant on the public documentation site has no connection to your shop.
+The owner can turn access off or select **Show access history** in the same settings. Turning it off blocks new automatic lookups by name in Ask Mechanic, the [CLI](../platform/mechanic-cli.md) and [MCP](../platform/mcp.md). It cannot recall information already shared. A connected CLI can still list and pull Tasks using ordinary API token permissions. The MCP summary tool can look up one exact name and cannot list installed Tasks. The assistant on the public documentation site has no connection to your shop.
 
 Read [how Mechanic handles your data](../platform/policies/privacy.md) for details on retention and other AI clients.
 

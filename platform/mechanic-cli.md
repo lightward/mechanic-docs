@@ -564,7 +564,7 @@ Check each expected result. A valid file can still lack test coverage. These che
 
 CLI 0.3.0 or later supports a read-only lookup by exact name. In a connected project, `mechanic tasks list` and `mechanic tasks pull` use ordinary API token permissions independently of this feature. Pulling Tasks can write source code and settings to disk. Keep those files private.
 
-The owner can turn **Automation access** on or off in **Settings → General → Ask Mechanic**. It starts off for each shop. Turning it off blocks new summary lookups across Ask Mechanic, CLI and MCP. It cannot recall earlier results. Your AI client may keep what it receives. The setting does not restrict the token’s other API permissions.
+The owner can turn **Automation access** on or off in **Settings → General → Ask Mechanic**. It starts off for each shop. Turning it off blocks new automatic lookups by exact name in Ask Mechanic, CLI and MCP. Staff can still explicitly share one Task from the [in-app Task list](../app/ask-mechanic.md) in a new chat. It cannot recall earlier results. Your AI client may keep what it receives. The setting does not restrict the token’s other API permissions.
 
 Use macOS or Linux, or keep the token inside the Linux filesystem on WSL. Set the following only for the trusted process that needs them.
 
