@@ -9,6 +9,12 @@ Use a [preview event](events.md) to see how a task responds to a particular inpu
 
 You can [check the expected outcome](events.md#check-what-your-task-would-do) of each event as you edit. For example, verify that a paid order proposes one email and that a cancelled order proposes none. You can also preview a local task file using the [Mechanic CLI](../../../platform/mechanic-cli.md#preview-locally) without saving the task to your shop.
 
+## Does previewing a task send an email?
+
+No. Previewing a task shows the proposed [Email action](../../actions/email.md) without sending anything. You can open **Expand preview** to read the message safely.
+
+**Send a copy** sends a real email to the address you enter, [without attachments](../../../faq/how-do-i-preview-email-attachments.md). To inspect the email without sending it, leave the address blank and close the preview when you’re done.
+
 ## When a preview is unavailable
 
 If the shop is sending too many preview requests, the editor clears the old results and waits before trying again. You can keep editing. Mechanic retries only the latest draft, up to three times automatically. It respects the server’s requested wait and increases the delay after repeated rate limits.

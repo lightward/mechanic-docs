@@ -10,6 +10,12 @@ The **Email** action is for sending email. ✅ It supports the store's [**email 
 **Email approval is required.** Until your store is approved for sending email, every Email action fails with "Please contact team@usemechanic.com to get approved for sending emails." To request approval, write to [team@usemechanic.com](mailto:team@usemechanic.com) with your store's myshopify.com address and a line about what you're sending. Once approved, failed Email action runs can be [retried](../runs/retries.md). See [Email](../../platform/email/README.md) for more.
 {% endhint %}
 
+## Preview an email without sending it
+
+In the [task preview](../tasks/previews/README.md), open **Expand preview** to read the message. Neither previewing the task nor expanding the email sends it to the customer.
+
+If you enter an address and choose **Send a copy**, Mechanic sends a real email to that address without attachments. To check a file separately, see [How do I preview email attachments?](../../faq/how-do-i-preview-email-attachments.md)
+
 ## Restrictions
 
 Mechanic sends email via [Postmark](https://postmarkapp.com/), our email provider. Currently, Mechanic only supports Postmark's transactional message stream, which means that marketing and other bulk mail may not be sent. To learn more about what is and isn't a transactional message, see Postmark's article: ["What are Transactional emails?"](https://postmarkapp.com/support/article/804-what-are-transactional-emails).
