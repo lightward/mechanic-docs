@@ -62,13 +62,14 @@ Lightward will notify the customer without undue delay if Lightward becomes awar
 
 ## Appendix A: Sub-Processors for Mechanic
 
-*Last updated: November 20, 2026*
+*Last updated: December 19, 2026*
 
 Sub-processors are engaged only as necessary to provide Mechanic.
 
 ### Infrastructure & Hosting
 
 * Fly.io — application hosting
+* Cloudflare — hosting for Mechanic’s public documentation and its Ask Mechanic assistant
 * Crunchy Data — managed PostgreSQL database hosting
 * Redis Ltd (Redis Cloud) — application cache, background job queue, and real-time update delivery
 * Amazon Web Services (AWS) — infrastructure services, including queueing and storage
@@ -79,14 +80,15 @@ Sub-processors are engaged only as necessary to provide Mechanic.
 
 ### Optional Service Providers
 
-These providers are used only when the merchant enables specific features or integrations.
+* Anthropic — generates answers with Claude when someone uses Ask Mechanic in the app or on the public documentation site
+
+The following providers are used only when the merchant enables specific features or integrations.
 
 * Postmark (ActiveCampaign, LLC) — email delivery
 * PDFCrowd — PDF generation
 * Slack Technologies, LLC — Slack integration
 * Google LLC — Google integration
 * Airtable — Airtable integration
-* GitBook — documentation and AI-powered assistance, used only when a user uses Ask Mechanic AI in app
 
 ### Monitoring
 
