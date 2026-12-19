@@ -57,9 +57,9 @@ If you installed an earlier version of either task, review the library update be
 
 ## Supported fields
 
-Use up to 50 fields on a single page. You can add short or long text, email, phone, number, date, dropdown, checkbox and heading fields. You can also show questions based on earlier answers.
+Use up to 50 fields on a single page. You can add short or long text, email, phone, number, date, dropdown, checkbox and heading fields. You can also show questions based on earlier answers. File uploads, customer prefill, and cart saving are not included.
 
-For a dropdown, enter the choices yourself. [Shopify collection dropdowns](forms.md#use-a-shopify-collection-in-a-dropdown), live estimates, custom answer validation and confirmation links are available on storefront forms only. Account and order forms don't support file uploads, customer prefill or cart saving.
+For a dropdown, enter the choices yourself. [Shopify collection dropdowns](forms.md#use-a-shopify-collection-in-a-dropdown), live estimates, custom answer validation and confirmation links are available on storefront forms only.
 
 ## Choose when it appears
 
