@@ -26,7 +26,9 @@ Mechanic support covers the platform and tasks from the [task library](../resour
 
 ## Expand or dock Ask Mechanic
 
-**Chat** opens beside your work. On a wide screen, select **Expand Ask Mechanic** for more room, or choose **Terminal** to move the conversation below your work. Drag the handle at the top of Terminal to resize it. Choose **Chat** to return to the side. Switching views keeps your conversation.
+**Chat** opens beside your work. On a wide screen, select **Expand Ask Mechanic** for more room. Choose **Terminal** to move the conversation below your work. Drag the handle at the top of Terminal to resize it. Switching views keeps your conversation.
+
+When Shopify Sidekick leaves less room, Terminal moves any context above the conversation. If the app gets too narrow for Terminal, Ask Mechanic temporarily switches to Chat and returns to Terminal when there’s room again.
 
 While Ask Mechanic is answering, use **Stop** or press `Esc` to interrupt it. You can still read any part of the answer that has appeared. Long replies start at your question. Scroll at your own pace or choose **Jump to latest** beside the follow-up input to see the end. Stopping an answer cannot recall what you already sent.
 
