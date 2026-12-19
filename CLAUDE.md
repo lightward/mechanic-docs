@@ -12,7 +12,7 @@ This is the documentation repository for Mechanic, a Shopify development and aut
 - **Techniques**: Best practices for task development
 - **FAQ**: Common questions and troubleshooting
 
-The documentation is published and rendered through GitBook, with markdown files containing GitBook-specific syntax like `{% hint %}`, `{% tabs %}`, and `{% endtabs %}`.
+The [Mechanic Learn repository](https://github.com/lightward/mechanic-learn) builds the public documentation and the matching sources for Ask Mechanic. Its importer supports the existing Markdown directives such as `{% hint %}`, `{% tabs %}`, and `{% endtabs %}`.
 
 ## Commands
 
@@ -27,7 +27,7 @@ git push                           # Push to remote
 
 ### Viewing Documentation
 
-The documentation is served through GitBook. Files are written in markdown with GitBook extensions.
+Check the published page on [Mechanic Learn](https://learn.mechanic.dev/) and its Markdown representation. For a release, compare `/docs-version.json` and `/_ask/version` with the published source commit.
 
 ## Architecture Overview
 
@@ -50,7 +50,7 @@ The documentation is served through GitBook. Files are written in markdown with 
 ├── resources/                     # Task library, tutorials
 ├── faq/                          # Frequently asked questions
 ├── .gitbook/assets/              # Images and media files
-├── SUMMARY.md                    # GitBook table of contents
+├── SUMMARY.md                    # Documentation table of contents
 └── README.md                     # Introduction page
 ```
 
@@ -149,7 +149,7 @@ code here
 {% endtab %}
 ```
 
-This spacing is critical for GitBook rendering. Recent commits show ongoing maintenance to fix formatting issues.
+Keep this spacing so the importer separates the hint from the code block.
 
 ## Documentation Patterns
 
@@ -176,14 +176,14 @@ This spacing is critical for GitBook rendering. Recent commits show ongoing main
 
 ## Important Constraints
 
-1. **No Build Process**: This is a pure documentation repository with no build tools or dependencies. Changes are published directly through GitBook.
+1. **Publication** — Open a pull request here. The Learn refresh checks main for changes, validates the guides and updates the public site and Ask sources together. See the [publication procedure](https://github.com/lightward/mechanic-learn/blob/main/hosting/publication/README.md).
 
-2. **GitBook Integration**: The repository is connected to GitBook, which manages publishing. Do not modify `.gitbook/` directory contents.
+2. **Assets** — Existing pages reference images in `.gitbook/assets/`. Keep these tracked files and their relative paths intact.
 
-3. **SUMMARY.md**: This file defines the table of contents for GitBook. Update it when adding new documentation files.
+3. **SUMMARY.md** — Update the table of contents when adding a guide. Coordinate new, renamed or moved pages with the Learn route review before publication.
 
 4. **External References**: This documentation is referenced by:
-   - The Mechanic web application (docs.mechanic.dev)
+   - The Mechanic web application (learn.mechanic.dev)
    - The task library (tasks.mechanic.dev)
    - Community resources
    - API documentation
