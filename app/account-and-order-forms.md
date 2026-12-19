@@ -48,9 +48,10 @@ Every enabled task subscribed to the topic can run. If you use both starters for
 
 ## Reply to a request
 
-The email tasks send a notification to the inboxes you choose. The customer receives an email when someone on your team replies.
+The email tasks notify the inboxes you choose. To answer the customer, choose **Reply** on the notification. Check the recipient and remove any quoted internal details before sending.
 
-Choose **Reply** in your inbox and check the recipient. The tasks use the address on the customer's Shopify profile, even if the customer entered a different address in the form. If the profile has no email, the notification says so and replies go to your shop's contact address. Remove any quoted internal details before sending.
+- **If the customer has an email on their Shopify profile**, your reply goes there, even if they entered a different address on the form.
+- **If the profile has no email**, the notification says so. Replies go to your shop’s contact address. Check the customer’s Shopify profile for another way to reach them.
 
 If you installed an earlier version of either task, review the library update before testing replies. Custom tasks control their own email behavior.
 
