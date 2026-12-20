@@ -18,6 +18,8 @@ A key difference is that there will be an additional query embedded within the [
 
 #### Basic structure of a ShopifyQL query task
 
+Want a report to trigger your task when a number reaches a goal? Use [ShopifyQL events](../../platform/events/shopifyql.md). Continue here if you want to run a query from inside a task and work with its results.
+
 ```liquid
 {%- capture shopifyql_query -%}
   FROM sales

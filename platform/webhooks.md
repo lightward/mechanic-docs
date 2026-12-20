@@ -91,6 +91,14 @@ When reviewing a task subscription, use `mechanic webhooks list` to see which en
 
 ## Configuration
 
+In the task editor, choose **Add subscription** → **Mechanic webhooks**. Pick an existing webhook to subscribe to its topic, or click **New** to create one. Choose an unused topic, click **Add to task**, then save the task. Find the new URL under **Settings** → **Mechanic webhooks**. Share it only with the service that should send data to Mechanic.
+
+If the topic is already in use, check which webhook sends to it. Choose **Use existing topic** to receive those deliveries. If you need a separate URL and separate deliveries, enter a different topic.
+
+![The task editor offers to use an existing warehouse webhook topic when a second webhook asks for the same name](../.gitbook/assets/task-subscriptions-new-webhook.jpg)
+
+You can also create and manage webhooks directly in **Settings** → **Mechanic webhooks**.
+
 <figure><img src="../.gitbook/assets/mechanic-webhooks.png" alt="The Mechanic webhooks section in Settings, showing webhook name, event topic, event data mode, and webhook URL fields"><figcaption></figcaption></figure>
 
 * Name — Something to remember this webhook by ✨

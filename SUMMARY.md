@@ -154,6 +154,7 @@
 * [Events](platform/events/README.md)
   * [Event topic list](platform/events/topics.md)
   * [Event filters](platform/events/filters.md)
+  * [ShopifyQL events](platform/events/shopifyql.md)
 * [GraphQL](platform/graphql/README.md)
   * [Basics](platform/graphql/basics/README.md)
     * [Shopify Admin API GraphiQL explorer](platform/graphql/basics/shopify-admin-api-graphiql-explorer.md)

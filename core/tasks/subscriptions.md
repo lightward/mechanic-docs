@@ -10,6 +10,24 @@ A task may have any number of subscriptions.
 
 ![](<../../.gitbook/assets/Screen Shot 2022-05-05 at 10.09.07 AM.png>)
 
+## Add a subscription
+
+In the code editor, click **Add subscription** to search by name or topic. Pick a result to add its topic to **Subscriptions**. You can still type topics directly, one per line.
+
+![The Add subscription menu in a task, with search and five groups of events](../../.gitbook/assets/subscription-dropdown-menu.jpg)
+
+| If you want the task to run when… | Choose |
+| --- | --- |
+| Shopify creates an order or updates a product | **Shopify events** |
+| You run a task manually or on a schedule | **Mechanic events** |
+| Another system sends data to a URL | [Mechanic webhooks](../../platform/webhooks.md) |
+| Shopify sends a filtered webhook or selected fields | [Custom Shopify webhooks](../../platform/shopify/custom-webhooks.md) |
+| A report reaches a goal | [ShopifyQL events](../../platform/events/shopifyql.md) |
+
+Inside either webhook group or **ShopifyQL events**, pick an existing entry or click **New**. Give a new entry its own unused `user/...` topic. Click **Add to task**, then save the task to create it in **Settings**. Previewing a task doesn't create anything.
+
+Several tasks can share a topic. Removing a subscription from one task leaves the shop's webhook or ShopifyQL event available to the others. If several webhooks already send events to one topic, subscribing once receives deliveries from all active webhooks on that topic.
+
 {% hint style="info" %}
 Subscriptions to `user/...` topics may be backed by a [custom Shopify webhook](../../platform/shopify/custom-webhooks.md), which sends Shopify-side filtered or trimmed deliveries onto a Mechanic topic of your choosing. Events arriving from a custom Shopify webhook carry `event.shopify_topic` (the source Shopify topic in canonical form, e.g. `shopify/products/update`) and have `event.source` set to `custom_shopify_webhook_subscription:<uuid>`. Mechanic also builds the usual Shopify subject variable from the source topic, such as `product` for `shopify/products/update` or `metaobject` for `shopify/metaobjects/update`.
 {% endhint %}
