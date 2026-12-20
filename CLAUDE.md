@@ -180,7 +180,7 @@ Keep this spacing so the importer separates the hint from the code block.
 
 2. **Assets** — Existing pages reference images in `.gitbook/assets/`. Keep these tracked files and their relative paths intact.
 
-3. **SUMMARY.md** — Update the table of contents when adding a guide. Coordinate new, renamed or moved pages with the Learn route review before publication.
+3. **SUMMARY.md** — Add each new guide with a unique H1 and a relative link such as `* [My guide](my-guide.md)` in the table of contents. Indent children by two spaces per level. After merge to main, the next successful hourly refresh publishes the guide to Learn, both versions of Ask Mechanic and MCP. Coordinate moves and removals with Learn to preserve existing links.
 
 4. **External References**: This documentation is referenced by:
    - The Mechanic web application (learn.mechanic.dev)
