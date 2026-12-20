@@ -1,12 +1,12 @@
 ---
-description: Run Mechanic tasks when a Shopify report meets a condition. Set a daily sales goal, choose when it can trigger again, and share it across tasks.
+description: Trigger Mechanic tasks with Shopify Analytics. Set a daily sales goal, choose when it can trigger again, and share it across tasks.
 ---
 
 # ShopifyQL events
 
-Want to email your team the first time sales hit $5,000 each day? Set up a ShopifyQL event. Mechanic checks your Shopify report and sends an event when the result meets your condition. One task could email the team and another could end a promotion. Both can subscribe to the same topic.
+Use ShopifyQL events to trigger tasks with Shopify Analytics. For example, when today’s sales reach $5,000, one task could email your team and another could end a promotion. Both can subscribe to the same event.
 
-Mechanic normally checks every 10 minutes while at least one subscribed task is enabled. **A check by itself doesn't run your task.** With a daily goal, if you reach it at lunchtime, checks for that event pause automatically until tomorrow.
+Choose a metric, like total sales, and set a condition. Mechanic runs your ShopifyQL query and checks the value it returns. It normally checks every 10 minutes while at least one subscribed task is enabled. **A check by itself doesn't run your task.** With a daily goal, if you reach it at lunchtime, checks for that event pause automatically until tomorrow.
 
 ## Try a daily sales goal
 
@@ -26,7 +26,7 @@ For this example, keep only `user/sales/daily_goal` in **Subscriptions**. Use th
 {% log event.data.value %}
 ```
 
-Save the task, enable it, and approve access to reports if prompted. Mechanic needs [Shopify's report permissions](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopifyqlQuery) to check a query. Saving creates the event in **Settings**. Previewing or discarding the draft leaves the shop unchanged.
+Save the task, enable it, and approve access to reports if prompted. Shopify requires the [`read_reports` permission](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopifyqlQuery) to run ShopifyQL queries. Saving creates the event in **Settings**. Previewing or discarding the draft leaves the shop unchanged.
 
 If a check returns 4,900 and the next one returns 5,084.35, the task logs `5084.35`. Checks for this event pause for the rest of the day. They resume at the first scheduled check after midnight in the shop's time zone. That day's first reading can trigger the task even if it's already over 5,000.
 
@@ -43,12 +43,12 @@ For example, if sales are already above your goal when you enable the task, **On
 The query controls what you measure. The period controls when another event can be sent. Use `DURING today` for today's sales. For a weekly total, use `DURING this_week` and choose **Week**. Recurring events can run indefinitely. If you set an end time, choose one within the next 30 days. The editor shows end times in your browser's time zone.
 
 {% hint style="warning" %}
-Shopify reports can lag behind orders, and a brief change between checks can be missed. Allow for extra sales if a task ends a promotion. A daily reset only resumes checks. If you want a discount to start again tomorrow, arrange that separately.
+It can take time for new orders to appear in Shopify Analytics. Mechanic can also miss a brief change between checks. Allow for extra sales if a task ends a promotion. A daily reset only resumes checks. If you want a discount to start again tomorrow, arrange that separately.
 {% endhint %}
 
 ## Share an event between tasks
 
-In a second task, choose **Add subscription** → **ShopifyQL events** and select the existing event by name. You can also type its topic directly into **Subscriptions**. Typing a topic alone doesn't create a report.
+In a second task, choose **Add subscription** → **ShopifyQL events** and select the existing event by name. You can also type its topic directly into **Subscriptions**. Typing a topic alone doesn't set up the query.
 
 ![ShopifyQL events available to a task, with the daily goal already shared by two tasks](../../.gitbook/assets/subscription-dropdown-shopifyql.jpg)
 
@@ -60,7 +60,7 @@ A shop can check up to 10 distinct queries in a 10-minute interval. If more are 
 
 When a task includes a ShopifyQL event, choose a compatible event already in your shop or create a new one. Review the threshold and end time before reusing an event. The existing settings stay in place.
 
-If the suggested topic is already taken by a different report, the editor offers an unused name such as `user/sales/daily_goal_2`. Accept it and review the preview. Mechanic updates the subscription and supported topic comparisons in the task code. Compatible library updates keep your choice. The original event and its tasks stay as they were.
+If the suggested topic is already in use by an event with a different query, the editor offers an unused name such as `user/sales/daily_goal_2`. Accept it and review the preview. Mechanic updates the subscription and supported topic comparisons in the task code. Compatible library updates keep your choice. The original event and its tasks stay as they were.
 
 ## Use the result in Liquid
 
@@ -73,6 +73,6 @@ The event's topic is available as `event.topic`. Read the result from `event.dat
 | `metric`, `operator`, `threshold` | The column, comparison and target that were checked |
 | `name`, `checked_at` | The event name and the time of the check |
 
-Readings and thresholds are decimal strings. To use a value in Liquid arithmetic, convert it with `event.data.value | times: 1.0`. If a task needs all the rows of a report, see [Query analytics data with ShopifyQL](../../resources/tutorials/query-analytics-data-with-shopifyql.md).
+Readings and thresholds are decimal strings. To use a value in Liquid arithmetic, convert it with `event.data.value | times: 1.0`. If a task needs multiple rows from a query, see [Query analytics data with ShopifyQL](../../resources/tutorials/query-analytics-data-with-shopifyql.md).
 
-If a check fails, look in **Settings** → **ShopifyQL events**. Check that the task is enabled, report access is approved, and the query returns exactly one row with the metric you named. Correct an invalid query to resume checks. Temporary errors can delay the next check.
+If a check fails, look in **Settings** → **ShopifyQL events**. Check that the task is enabled, Shopify has granted `read_reports`, and the query returns exactly one row with the metric you named. Correct an invalid query to resume checks. Temporary errors can delay the next check.

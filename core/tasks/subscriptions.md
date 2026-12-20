@@ -22,7 +22,7 @@ In the code editor, click **Add subscription** to search by name or topic. Pick 
 | You run a task manually or on a schedule | **Mechanic events** |
 | Another system sends data to a URL | [Mechanic webhooks](../../platform/webhooks.md) |
 | Shopify sends a filtered webhook or selected fields | [Custom Shopify webhooks](../../platform/shopify/custom-webhooks.md) |
-| A report reaches a goal | [ShopifyQL events](../../platform/events/shopifyql.md) |
+| Today’s sales reach a goal in Shopify Analytics | [ShopifyQL events](../../platform/events/shopifyql.md) |
 
 Inside either webhook group or **ShopifyQL events**, pick an existing entry or click **New**. Give a new entry its own unused `user/...` topic. Click **Add to task**, then save the task to create it in **Settings**. Previewing a task doesn't create anything.
 

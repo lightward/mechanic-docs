@@ -28,8 +28,18 @@ Advanced mode provides a tabbed editor with a sidebar showing **Options** and a 
 
 The main editing surface:
 
-* **Subscriptions** — the Shopify events (like order creation or fulfillment) that trigger this task, one per line. Supports [offsets](../core/tasks/subscriptions.md) for delays (e.g., `shopify/orders/create+1.hour`).
+* **Subscriptions** — the topics that trigger this task, one per line. Add an [offset](../core/tasks/subscriptions.md#offsets) like `shopify/orders/create+1.hour` to wait an hour.
 * **Code** — the task's [Liquid code](../platform/liquid/), written in Mechanic's implementation of the Liquid language (related to but distinct from Shopify theme Liquid)
+
+#### Add a subscription
+
+Click **Add subscription** to search by name or topic. Choose **Shopify events** for an order or product change, or **Mechanic events** for a manual trigger or schedule. Selecting an event adds its topic to **Subscriptions**. If you already know the topic, you can type it directly.
+
+![The Add subscription menu in the task editor, with search and five event groups](../.gitbook/assets/subscription-dropdown-menu.jpg)
+
+You can also select an existing [Mechanic webhook](../platform/webhooks.md), [custom Shopify webhook](../platform/shopify/custom-webhooks.md) or [ShopifyQL event](../platform/events/shopifyql.md). To create one, open the group, choose **New**, and give it an unused topic. Click **Add to task** and save the task. Other tasks can then [subscribe to the same topic](../core/tasks/subscriptions.md#add-a-subscription).
+
+Manage shared events and webhooks in [Settings](settings.md). Removing a subscription from one task leaves the shared setup in place.
 
 When a subscription uses a `user/...` topic backed by a [custom Shopify webhook](../platform/shopify/custom-webhooks.md), the task editor shows the matching webhook source and status. It also warns when a `user/...` subscription looks like it should be backed by a custom Shopify webhook but no enabled source is receiving, and when a native `shopify/...` subscription would conflict with an enabled unfiltered custom Shopify webhook.
 
