@@ -42,6 +42,12 @@ Advanced Shopify-side filters and payload customization for supported Shopify we
 
 If you're not sure which path you want: most data coming from Shopify should use a regular `shopify/...` task subscription. Use Custom Shopify webhooks only when Shopify should filter or reshape the delivery before Mechanic receives it. Data coming from anywhere else should use Mechanic webhooks.
 
+## ShopifyQL events
+
+Choose **New ShopifyQL event** to trigger tasks with Shopify Analytics. For example, send an event when today’s sales reach $5,000. Open a saved event to see its last reading, when checks resume, and which tasks subscribe to it.
+
+You can also [add a subscription](../core/tasks/subscriptions.md#add-a-subscription) from a task. Choose **ShopifyQL events** to reuse an event or create one. [Set up a daily sales goal](../platform/events/shopifyql.md).
+
 ## Event filters
 
 Advanced. Liquid code that runs before tasks to decide whether an event should be processed — for example, skipping test orders or pausing processing during maintenance. See [Event filters](../platform/events/filters.md).

@@ -51,7 +51,9 @@ Custom Shopify webhooks are different from [Mechanic webhooks](../webhooks.md), 
 
 ## How do I create a custom Shopify webhook?
 
-Open **Settings**, choose **Custom Shopify webhooks**, and click **New custom Shopify webhook**.
+In the task editor, choose **Add subscription** → **Custom Shopify webhooks**. Pick an existing webhook to use its topic, or click **New**. For a new webhook, choose an unused Mechanic topic, select the Shopify topic and customize the delivery. Click **Add to task**, then save the task to create the webhook. Other tasks can subscribe to the same Mechanic topic.
+
+You can also open **Settings**, choose **Custom Shopify webhooks**, and click **New custom Shopify webhook**.
 
 <figure><img src="../../.gitbook/assets/custom-shopify-webhooks.png" alt="Custom Shopify webhooks in Mechanic settings, showing Shopify topics routed to user topics"><figcaption></figcaption></figure>
 

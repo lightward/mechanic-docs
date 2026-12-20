@@ -6,7 +6,12 @@ description: A complete index
 
 Mechanic supports a variety of [**event topics**](../../core/events/topics.md), each a classification of an [**event**](../../core/events/). Each [**task**](../../core/tasks/) can signal its interest in specific topics by using [**subscriptions**](../../core/tasks/subscriptions.md).
 
-This page is a complete index of pre-defined topics, organized by the event topic's **domain**.
+This page lists built-in topics by domain. You can also subscribe to topics that belong to your shop.
+
+In the task editor, open **Advanced mode** → **Code** → [**Add subscription**](../../core/tasks/subscriptions.md#add-a-subscription). Search by name or topic, or type a topic directly into **Subscriptions**.
+
+* [ShopifyQL events](shopifyql.md) trigger tasks with Shopify Analytics. For example, run a task when today’s sales reach $5,000. See [an example topic](#shopifyql-events).
+* [Mechanic webhooks](../webhooks.md) and [custom Shopify webhooks](../shopify/custom-webhooks.md) use topics you choose for your shop.
 
 Looking for Shopify webhook topics? Jump straight to the [Shopify topic list](#shopify).
 
@@ -308,6 +313,12 @@ Mechanic allows developers several ways to generate custom User events:
 * The [Event action](../../core/actions/event.md) can be used with any User event topic
 * [Mechanic webhooks](../webhooks.md) may be configured to generate events using any User event topic
 * [Custom Shopify webhooks](../shopify/custom-webhooks.md) deliver filtered or customized Shopify webhook events onto a User event topic
+
+### ShopifyQL events
+
+[ShopifyQL events](shopifyql.md) use a topic you choose, like `user/sales/daily_goal`. Choose **Add subscription** → **ShopifyQL events** to select an existing event or click **New** to set one up. Typing a topic alone subscribes the task without setting up a query.
+
+[Set up a daily sales goal](shopifyql.md#try-a-daily-sales-goal) and read the result from `event.data.value`.
 
 ## Third-party
 

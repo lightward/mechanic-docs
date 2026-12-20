@@ -23,10 +23,12 @@ These are starting points, not limits. Once installed, a task can be configured,
 
 ## Installing a task
 
+If a task includes a [ShopifyQL event](../../platform/events/shopifyql.md#install-a-task-from-the-library), the editor starts with the task disabled. Choose a compatible event from your shop or set up a new one. Review the proposed topic and threshold before enabling the task.
+
 1. Navigate to the **Add task** page in the Mechanic app to find a task that fits your needs. You can also browse [tasks.mechanic.dev](https://tasks.mechanic.dev/) to explore the library.
 2. In the app, click **Install this task** to add the task to your Mechanic account
 3. Configure any task options (settings fields) as needed
-4. Click **Save** to activate the task
+4. When you're ready to activate the task, select **Enabled** and click **Save**.
 
 Once installed, a library task is your own copy. You can modify the code, change options, or adjust subscriptions to fit your specific requirements.
 

@@ -12,6 +12,7 @@ An event always has a [**topic**](topics.md) and **data** (even if the data is n
 
 Events reach Mechanic from several sources:
 
+* **[ShopifyQL events](../../platform/events/shopifyql.md)** — Trigger tasks with Shopify Analytics, for example when today’s sales reach $5,000. Use [Add subscription](../tasks/subscriptions.md#add-a-subscription) to pick an existing event or create one.
 * **Shopify webhooks** — Shopify sends events when something changes in your store. For example, `shopify/orders/create` fires when a new order is placed, and `shopify/products/update` fires when a product is edited. These are the most common event source.
 * **Schedules** — Mechanic can generate events on a schedule. A topic like [`mechanic/scheduler/daily`](../../platform/events/topics.md#scheduler) fires once per day, useful for reporting, cleanup, or monitoring tasks.
 * **On-demand runs** — Tasks can be run manually using `mechanic/user` topics. Topics like `mechanic/user/trigger`, `mechanic/user/text`, and `mechanic/user/form` add a "Run task" button in the Mechanic app. Topics like `mechanic/user/order` respond to [Shopify admin action links](../shopify/admin-action-links.md).
