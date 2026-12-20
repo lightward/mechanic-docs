@@ -48,7 +48,7 @@ Your AI assistant will use the MCP server to search Mechanic's task library and 
 The MCP server provides access to:
 
 * **350+ pre-built automation tasks** from [tasks.mechanic.dev](https://tasks.mechanic.dev)
-* **A documentation snapshot** from [learn.mechanic.dev](https://learn.mechanic.dev)
+* **Public guides** from [learn.mechanic.dev](https://learn.mechanic.dev)
 * Task subscriptions, options, and full Liquid code
 * Documentation on Liquid templating, actions, events, and integrations
 
@@ -266,7 +266,11 @@ Find tasks related to a specific task by analyzing shared tags, event subscripti
 
 ### `refresh_index`
 
-The packaged server uses the public snapshot bundled with that version. Calling `refresh_index` does not download newer documentation when that snapshot is present. Restart your client with the latest package for updated records. Follow the Learn link to check the live guide.
+Starting with MCP 0.3.0, the server checks for new public guides and library Tasks at startup and every five minutes while running. Ask your assistant to use `refresh_index` to check now. The result reports each source separately. If one is unavailable, you can keep using its last good copy while the other updates.
+
+Search runs locally. Update requests go to Learn and GitHub for public content. They do not include your question, shop data or API token. Your AI client still receives the results it requests. This refresh does not change any Tasks installed in a shop.
+
+To keep public content offline, set `MECHANIC_OFFLINE=1` in your MCP server environment. This stops public updates. It does not disable separately configured shop tools. Versions through 0.2.2 use only the bundled snapshot. Upgrade and restart once to get automatic updates.
 
 ***
 

@@ -35,7 +35,7 @@ For a cart or checkout rule in Mechanic, give an external assistant the schema f
 
 The **[Mechanic CLI](platform/mechanic-cli.md)** gives AI and agent workflows a safe local loop: pull task files, edit them in a repo, preview local changes, review diffs, and publish intentionally. Use it when an assistant is making changes that should be checked before they reach Mechanic.
 
-The [MCP server](platform/mcp.md) searches a bundled snapshot of public guides and library Tasks. The CLI and MCP include offline writing guides and local Form and Function checks. The CLI can list and pull your shop’s Tasks with an API token. The optional summary tools in both clients use the same owner setting as Ask Mechanic. Check the [CLI](platform/mechanic-cli.md#optional-automation-summaries) and [MCP](platform/mcp.md#optional-automation-summaries) version requirements first.
+The [MCP server](platform/mcp.md) searches public guides and library Tasks locally. Starting with MCP 0.3.0, these copies update automatically by default. The CLI and MCP include offline writing guides and local Form and Function checks. The CLI can list and pull your shop’s Tasks with an API token. The optional summary tools in both clients use the same owner setting as Ask Mechanic. Check the [CLI](platform/mechanic-cli.md#optional-automation-summaries) and [MCP](platform/mcp.md#optional-automation-summaries) version requirements first.
 
 For the best results, use all three where they fit: the MCP server for research and reference, Agent Skills for writing code, and the CLI for previewing, diffing, and publishing local task files.
 
