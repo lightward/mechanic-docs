@@ -297,6 +297,33 @@ Use `publish --force` only when you intentionally want the local file to replace
 {% endstep %}
 {% endstepper %}
 
+## Install a task with shared events
+
+In the shared events preview, a new task can include `shopify_webhooks` or `shopifyql_events`. A field watch like `shopify/variants/change watch:price` uses the normal publish command.
+
+Save the [Books task JSON](../core/tasks/shared-events.md#books-task-json) as `tasks/books.json` in a project connected to the intended shop. Review the sources in the file first. Choose **one mode** for the whole task.
+
+* `create` creates new sources on unused topics.
+* `reuse` requires matching sources on the specified topics. For a webhook, check the Shopify topic, filter and payload fields. For ShopifyQL, check the report and threshold.
+
+Local fish terminal in the project
+
+```fish
+mechanic tasks publish books --event-setup create --dry-run --json
+```
+
+The dry run shows the plan without saving. Mechanic checks whether the sources match the shop when you install. If the plan looks right, publish the task.
+
+Local fish terminal in the project
+
+```fish
+mechanic tasks publish books --event-setup create --json
+```
+
+Use `--event-setup reuse` in both commands if the shop already has the matching webhook. The task starts disabled. If you're using an agent, have it show you the definitions and dry run before saving.
+
+This option works with one unlinked task. You can't combine it with `--all`, `--force` or `--review`. Use the editor for a mix of new and existing sources or to set an end time for a new one-time report. Manage later changes to shared sources in Mechanic Settings.
+
 ## Before publishing
 
 For a normal task change, this is the confidence loop:

@@ -6,6 +6,8 @@ description: Subscribe Mechanic tasks to Shopify metaobject create, update, and 
 
 Mechanic's regular `shopify/...` task subscriptions do not include Shopify metaobject topics. To run a task when a metaobject is created, updated, or deleted, create a [custom Shopify webhook](../platform/shopify/custom-webhooks.md) and route the Shopify delivery onto a `user/...` topic.
 
+If your task already includes a webhook definition, [review it in the task editor](../core/tasks/shared-events.md) before creating a separate webhook.
+
 {% stepper %}
 {% step %}
 
