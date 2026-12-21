@@ -4,7 +4,21 @@ description: Get actionable visibility into event, task, and action errors
 
 # Error handling
 
-Mechanic creates error events when an error occurs during an event run, a task run, or an action run. Each run type has its own error event topic. You can subscribe to these error topics to take action based on these errors (e.g. to send an email letting you know an error has occurred).
+A task run can succeed while an action it requested fails. For example, Shopify might reject a collection change after the task finishes. Open [Events](../app/events.md) and check the action result as well as the task run.
+
+## Email and Slack alerts
+
+Use the [Error reporter](https://tasks.mechanic.dev/error-reporter) library task to receive alerts for event, task and action errors. If you already have a copy, open it to check its settings before adding another.
+
+1. Choose email, Slack or both. Enter the recipients or select a connected Slack account and channel.
+2. Leave **Skip errors when the original task handles them** unchecked if you want alerts even when a task subscribes to its own errors. The check looks at subscriptions, so it can skip an alert even if your custom notification never reaches you.
+3. Enable and save the task. It handles new errors going forward. It groups repeated errors and won’t send a notification for every occurrence.
+
+If a scheduled task never starts, there may be no failed run to report. Check the task's enabled state and schedule separately.
+
+## Error events
+
+Mechanic creates an error event when an enabled task qualifies to receive it. Errors while handling an error event don’t create another error event.
 
 There are three error topics that Mechanic can throw: `mechanic/errors/action`, `mechanic/errors/event`, `mechanic/errors/task`.
 
@@ -146,7 +160,3 @@ This occurs when a task run fails. (Examples: a task run exceeds Mechanic's memo
 ```
 
 {% endcode %}
-
-## Example task
-
-You can install our error reporter task [here](https://tasks.mechanic.dev/error-reporter).
