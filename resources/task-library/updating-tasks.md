@@ -76,6 +76,15 @@ The review works the same way as the library-task group: inspect the changes, ap
 
 ## When a task needs individual review
 
+If the blue **Library update available** notice offers **Open new copy**, the update changes the option fields or Mechanic can't match your copy to a known library version. There’s no **Review update** button for that copy.
+
+1. Click **Open new copy** in the notice or review window. The latest library version opens in a new tab, unsaved and disabled. Your existing task keeps its settings and enabled state.
+2. Compare the two tabs. Give the new copy a distinct name, set its options and review the preview. For example, if a collection ID field has changed to a picker, select the original collection. Custom code, subscriptions and settings from your copy won’t carry over.
+3. If you need custom behavior, work with the task’s author to bring it across before switching. Save the new copy with **Enabled** unchecked until you're ready.
+4. Disable and save the original before enabling and saving the replacement. Check the next run and its actions in [Events](../../app/events.md). Keep the disabled original until you've verified the result.
+
+The update notice doesn’t indicate whether a task ran successfully. See [Error handling](../../platform/error-handling.md) for email and Slack alerts.
+
 Click the title of a task marked **Needs review** in the review window to open that task in a new tab. You can inspect its code and options while keeping the original review open. Any updates already running continue in the original tab.
 
 Mechanic may leave a copy unchanged for several reasons:
@@ -106,7 +115,7 @@ If a result says the update couldn't be confirmed, use **Retry unconfirmed updat
 ## How you're notified
 
 * **In the task list:** update indicators identify tasks with available updates or copies that need individual review. **Review library updates** lets you browse updates by library task.
-* **In the task editor:** a **Library update available** banner links to the library task and offers **Review update** when your copy is eligible. Otherwise, it explains what needs attention.
+* **In the task editor:** a **Library update available** banner offers **Review update** for eligible copies. If the options changed or the code and settings don’t match a known version, choose **Open new copy** to compare them.
 * **By email:** Mechanic can include eligible task updates in its daily notification email, with links to open the tasks. These emails go to the **System contact email** configured in [Settings](../../app/settings.md), or your store's Shopify email address if no system contact email is set.
 
 ![An example daily notification email lists a task update and an Open to apply update link.](../../.gitbook/assets/task-library-email.png)

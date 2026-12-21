@@ -45,7 +45,7 @@ You can browse with **Automation access** off. The list and your search stay in 
 Anyone with access to these Tasks in Mechanic can share one saved Task in a new chat, even with **Automation access** off. This leaves the shop’s setting unchanged.
 
 1. Choose **Ask** beside a Task. Review its name and the details that will be shared. Choose **Cancel** to go back without sharing anything.
-2. Choose **Start new chat**. Mechanic verifies the selection in your shop and shares the Task’s name, enabled status, trigger count, trigger sources and detected action types. The chat starts without code, option values, exact trigger topics, other Tasks, previous messages, attachments or page details.
+2. Choose **Start new chat**. Mechanic verifies the selection in your shop and shares the Task’s name, enabled status, trigger count, trigger sources, detected action types and the reason for any available library update. The chat starts without code, option values, exact trigger topics, other Tasks, previous messages, attachments or page details.
 3. Ask follow-up questions about that snapshot. The assistant can’t refresh it or look up other saved automations in this chat, even if the owner has enabled automatic lookups. To share changes or discuss a different Task, select it from **Show my Tasks** again.
 
 If several Tasks share a name, open the one you want in the editor. If the request fails, **Choose a Task again** takes you back to the list for a new selection and confirmation.

@@ -26,7 +26,7 @@ When you use Ask Mechanic in the app, we send your question, material you type o
 
 You can choose to include the displayed page summary with a question. This can include unsaved editor details or an event topic, even when automation access is off. The summary excludes event payloads and run history. Browsing the in-app Task list keeps the list and search inside Mechanic.
 
-Staff with access to a Task in Mechanic can confirm sharing it in a new chat even with automation access off. Mechanic sends Claude the selected Task’s name, enabled status, trigger count, trigger sources and detected action types. The summary excludes code, configured values and exact trigger topics. Follow-ups use that snapshot. This conversation cannot look up other saved automations.
+Staff with access to a Task in Mechanic can confirm sharing it in a new chat even with automation access off. Mechanic sends Claude the selected Task’s name, enabled status, trigger count, trigger sources, detected action types and the reason for any available library update. The summary excludes code, configured values and exact trigger topics. Follow-ups use that snapshot. This conversation cannot look up other saved automations.
 
 Optional [automation access](../../app/ask-mechanic.md) starts off. The shop owner can enable automatic lookups of one saved Task, Form or Function by exact name in ordinary chat, CLI and MCP. Mechanic can then share a summary of its structure with Claude. These summaries exclude scripts, configured values, submissions, event data and run history. Turning access off blocks future automatic lookups by name. It cannot withdraw information already sent.
 
