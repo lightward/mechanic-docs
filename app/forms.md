@@ -147,11 +147,29 @@ A pattern can check where the digits go. The date check also checks month length
 
 For four-digit years, choose **YYYYMMDD**, **DDMMYYYY** or **MMDDYYYY**. The date must use consecutive digits and fit within **Maximum characters**. The date check only examines those digits. Set a pattern or length limit if the rest of the answer matters. For a standalone calendar date, you can use a **Date** field instead.
 
-This check runs in the browser. [Check submitted answers in your task](../platform/webhooks.md#storefront-form-submissions) before relying on them.
+#### How Forms reads a two-digit year
+
+**First year in range** tells Forms which century to use. Every pair of digits from `00` to `99` has one match in the 100 years you choose. That window stays fixed as time passes.
+
+For example, enter `1930` to use 1930 through 2029. In **YYMMDD**, `300228` means February 28, 1930 and `290228` means February 28, 2029. Both are real dates. To exclude future dates, set **Latest date** to **Today**. If someone could mean either 1930 or 2030, ask for a four-digit year.
+
+### Limit the earliest or latest date
+
+Open **Answer validation** on a **Date** field. On a **Short answer** field, first enable **Check a date in this answer**. The limits apply to the date inside the code. Your task still receives the whole answer.
+
+Choose **Earliest date**, **Latest date**, or both. The dates at both ends are allowed. Leave either end at **No limit** to keep it open.
+
+- To accept a birth date for someone at least 10 years old, set **Latest date** to **Before today**, enter `10` and choose **Years**. If today is December 21, 2026, December 21, 2016 passes and December 22, 2016 fails. The cutoff moves each day.
+- To accept bookings from today through the next 30 days, set **Earliest date** to **Today** and **Latest date** to **After today**, `30`, **Days**.
+- For a fixed deadline, choose **Specific date** and enter the last day you accept.
+
+Relative limits use the visitor’s local date. Choose 1 to 999 days, months or years. If the destination month is shorter, Forms uses its last day. For example, one month before March 31 is February 28, or February 29 in a leap year.
+
+In **Try form**, test each limit and one day outside it. Use made-up answers. This check runs in the browser and cannot verify age or identity. [Check submitted answers in your task](../platform/webhooks.md#storefront-form-submissions) before relying on them.
 
 ### Check errors on your storefront
 
-Leave a required field blank in **Try form**, then try the same step in the theme editor. Built-in wording can differ between previews. On the five field types above, use **Custom error message** to show the same wording in both places. For other fields, add an example in **Help text**.
+Leave a required field blank in **Try form**, then try the same step in the theme editor. Built-in wording can differ between previews. On **Date**, **Short answer**, **Long answer**, **Phone**, **Email**, and **Website** fields, use **Custom error message** to show the same wording in both places. For other fields, add an example in **Help text**.
 
 On the storefront, inline messages and invalid field borders default to red, with a lighter red for dark color schemes. Your theme can affect their appearance. To change both colors, set `--mechanic-form-error-color` in your theme’s CSS. For example, on a light background, try the following rule.
 
