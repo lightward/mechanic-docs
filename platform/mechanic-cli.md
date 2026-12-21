@@ -297,6 +297,18 @@ Use `publish --force` only when you intentionally want the local file to replace
 {% endstep %}
 {% endstepper %}
 
+## Validate Shopify field watches offline
+
+To check a task file before connecting to a shop, run this command in a local fish terminal.
+
+```fish
+mechanic tasks validate tasks/prices.json --json
+```
+
+The CLI includes a copy of the [Shopify field choices](events/shopify-field-watches.md) from the editor. It checks the topic, field names and placement of the delay in literal watch subscriptions. For example, `shopify/variants/change+5.minutes watch:price,compareAtPrice` is valid. If you type `compare_at_price`, the error suggests `compareAtPrice`.
+
+You can also validate a helper folder or a directory of tasks. A validation error gives exit code `2`. If Liquid generates a watch, the report may include a warning. Use `tasks preview` to validate the rendered lines and check which features are available on the connected shop.
+
 ## Install a task with shared events
 
 In the shared events preview, a new task can include `shopify_webhooks` or `shopifyql_events`. A field watch like `shopify/variants/change watch:price` uses the normal publish command.
