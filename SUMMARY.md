@@ -155,6 +155,7 @@
 * [Events](platform/events/README.md)
   * [Event topic list](platform/events/topics.md)
   * [Watch Shopify fields](platform/events/shopify-field-watches.md)
+    * [Shopify watch fields by topic](platform/events/shopify-watch-fields.md)
   * [Event filters](platform/events/filters.md)
   * [ShopifyQL events](platform/events/shopifyql.md)
 * [GraphQL](platform/graphql/README.md)
