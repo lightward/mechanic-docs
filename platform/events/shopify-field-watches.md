@@ -35,7 +35,7 @@ shopify/variants/change+5.minutes watch:price,compareAtPrice
 
 If both fields change in one delivery, this line runs once. Two separate matching lines give you two runs. Changes to several variants can arrive separately.
 
-The field names are case-sensitive. Use **Watch fields** to see the available names for each topic. Here are examples for all seven topics in the preview.
+The field names are case-sensitive. Use **Watch fields** in the editor or [browse all watch fields by topic](shopify-watch-fields.md). Here are examples for all seven topics in the preview.
 
 | When to run | Subscription |
 | --- | --- |
