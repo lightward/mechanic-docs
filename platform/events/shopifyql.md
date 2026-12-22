@@ -6,7 +6,7 @@ description: Trigger Mechanic tasks with Shopify Analytics. Set a daily sales go
 
 Use ShopifyQL events to trigger tasks with Shopify Analytics. For example, when today’s sales reach $5,000, one task could email your team and another could end a promotion. Both can subscribe to the same event.
 
-Choose a metric, like total sales, and set a condition. Mechanic runs your ShopifyQL query and checks the value it returns. It normally checks every 10 minutes while at least one subscribed task is enabled. **A check by itself doesn't run your task.** With a daily goal, if you reach it at lunchtime, checks for that event pause automatically until tomorrow.
+Choose a metric, like total sales, and set a condition. Mechanic runs your ShopifyQL query and checks the value it returns. It normally checks every 2 minutes while at least one subscribed task is enabled. **A check by itself doesn't run your task.** With a daily goal, if you reach it at lunchtime, checks for that event pause automatically until tomorrow.
 
 ## Try a daily sales goal
 
@@ -54,7 +54,7 @@ In a second task, choose **Add subscription** → **ShopifyQL events** and selec
 
 Open **Settings** → **ShopifyQL events** to check the last reading, see when checks resume, or review subscribed tasks. Editing a shared event affects all of them. Changing the query or condition resets its starting value. Disable the last active subscriber to pause checks. Remove all subscriptions before deleting an event.
 
-A shop can check up to 10 distinct queries in a 10-minute interval. If more are waiting, Mechanic prioritizes the least recently checked. Tasks sharing the same event share its checks.
+A shop can check up to 10 distinct queries every 2 minutes. If more are waiting, Mechanic prioritizes the least recently checked. Tasks sharing the same event share its checks.
 
 ## Install a task from the library
 
