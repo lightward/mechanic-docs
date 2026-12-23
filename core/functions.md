@@ -75,6 +75,8 @@ A fixed price keeps an already lower selling price. An amount off can reduce the
 
 Changing a variant’s metafield in Shopify updates the discount without republishing the Function. The discount applies in the cart and checkout. Showing wholesale prices on product pages requires separate storefront work.
 
+To change **Discount type** after selecting a metafield, switch the source back to **Enter a price** or **Enter an amount** first. Then choose the new type and reselect the metafield.
+
 If the source selector is missing, choose **Apply to eligible units** under **Reward quantity**, clear **Limit discounted units**, and turn off compare-at pricing if selected.
 
 ## Set a discount percentage from a metafield
