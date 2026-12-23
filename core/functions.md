@@ -50,6 +50,35 @@ For an automatic discount, enter a **Label shown to shoppers** under **Discount 
 
 To give one path its own label, open its **Then** step and choose **Customize label for this outcome**. When the discount applies, the test cart shows the matching path’s label beside the savings. A path with no override uses the discount’s default label. Code discounts show the code the buyer entered.
 
+## Set a price or amount off from a variant metafield
+
+If each variant has its own wholesale price, store that price in Shopify. Mechanic calculates the discount from the current selling price for each eligible unit.
+
+For a variant selling at 7,000 with a metafield value of 1,000, choose the discount type based on what the number means.
+
+| Discount type | What 1,000 means | Discount per unit | Price after this discount |
+| --- | --- | ---: | ---: |
+| **Fixed price per item** | The price the buyer should pay | 6,000 | 1,000 |
+| **Amount off each unit** | How much to subtract | 1,000 | 6,000 |
+
+### Give tagged customers wholesale prices
+
+1. In Shopify, create a **Decimal** metafield on product variants, such as `custom.wholesale_price`. Enter each variant’s wholesale price in your shop currency. Leave the field blank on variants that should keep their regular price.
+2. In Mechanic, go to **Functions → Create function → Give a discount → Create blank rule**. Choose an automatic discount.
+3. Under **When**, choose **Customer tag** and enter your wholesale tag, such as `hkr`.
+4. Under **Then**, choose **Selected items** and **Fixed price per item**. Set **Price source** to **Variant metafield** and enter `custom.wholesale_price` in **Price metafield**. Check which items qualify under **Discounted items**.
+5. In **Test cart → Edit cart**, enter the customer tag and a value under **Sample amounts** for each variant you want to test. Try two units, a variant with no value, and a cart without the tag. Check your discount combinations before publishing.
+
+To subtract an amount instead, choose **Amount off each unit**. Set **Amount source** to **Variant metafield** and enter the namespace and key in **Amount metafield**.
+
+A fixed price keeps an already lower selling price. An amount off can reduce the price to zero. Missing, invalid, zero or negative values give no discount. Shopify supplies the exchange rate at checkout. Mechanic converts and rounds each value to the cart currency before multiplying by quantity. A value that rounds to zero gives no discount. Enter sample amounts in the test cart’s currency.
+
+Changing a variant’s metafield in Shopify updates the discount without republishing the Function. The discount applies in the cart and checkout. Showing wholesale prices on product pages requires separate storefront work.
+
+To change **Discount type** after selecting a metafield, switch the source back to **Enter a price** or **Enter an amount** first. Then choose the new type and reselect the metafield.
+
+If the source selector is missing, choose **Apply to eligible units** under **Reward quantity**, clear **Limit discounted units**, and turn off compare-at pricing if selected.
+
 ## Set a discount percentage from a metafield
 
 Use a metafield when the percentage varies by item or customer. For example, you can store 10 on one variant and 15 on another. A shopper buying both gets 10% off the first and 15% off the second. You can update those values in Shopify without republishing the Function.
@@ -83,9 +112,9 @@ Suppose a $20 tote costs $16 for Gold members and $18 for Silver members. The cu
 ### Limits when using metafields
 
 * Use one customer metafield key across conditions, customer percentages and customer-specific variant limits in a rule. Product percentages and product filters also share one product metafield key.
-* For variant percentages, every path must use a variant percentage. You can use up to two distinct variant metafield keys. Keep each key in the same format across paths. This type of discount can't also use product metafield filters or cart and line attributes.
+* For discounts based on variant metafields, every path must use a variant metafield. You can use up to two distinct variant metafield keys. Use each key consistently for money, percentages or a JSON tier map. This type of discount can't also use product metafield filters or cart and line attributes.
 * Tier keys are case-sensitive. Use 1–64 characters from `A–Z`, `a–z`, `0–9`, `_` and `-`. Keep the JSON object flat and small because Shopify supplies it for every cart line.
-* To switch an already published discount to or from variant percentages, create a new Function. You also need a new Function to switch between an automatic discount and a discount code.
+* To switch an already published discount to or from variant metafields, create a new Function. You also need a new Function to switch between an automatic discount and a discount code.
 
 ## Limit a discount to customer segments
 
