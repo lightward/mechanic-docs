@@ -8,6 +8,8 @@ description: >-
 
 Custom Shopify webhooks let Mechanic receive Shopify webhook deliveries with Shopify-side filters, customized payload fields, metafields, and metaobject events. They are an advanced Shopify event option.
 
+Want to run a task when a particular field changes? Try a [Shopify field watch](../events/shopify-field-watches.md) (preview). For a condition on a value, such as `type:book`, use a filter here. [See how two tasks can share a Books webhook](../../core/tasks/shared-events.md).
+
 Use them when you want Shopify to filter webhook deliveries, send a smaller payload, include metafields in the webhook payload, or deliver **metaobject** webhook events. Mechanic receives matching deliveries and turns them into custom `user/...` events, which your tasks subscribe to like any other event topic.
 
 {% hint style="info" %}

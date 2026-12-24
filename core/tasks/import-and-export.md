@@ -9,6 +9,8 @@ Mechanic tasks may be imported and exported as JSON, using the "Import" or "Expo
 
 For local editing, Git history, previews, diffs, and safer publishing back to Mechanic, use [local task development with the Mechanic CLI](../../platform/mechanic-cli.md). The CLI uses the same task JSON shape, with helper folders for editing Liquid and docs in separate files.
 
+If a task includes `shopify_webhooks` or `shopifyql_events`, start a new blank task and choose **Import**. [Review the shared events](shared-events.md#move-a-task-to-another-shop) before you save. This preview requires a single new task. Bulk import and replacing existing tasks are unavailable for these files.
+
 ## Importing
 
 Mechanic has the ability to import tasks from JSON individually and in bulk, from the "Import tasks" screen.
