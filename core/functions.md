@@ -136,7 +136,19 @@ Choose **Specific POS locations** to run the offer at selected stores. Enter one
 
 In **Test cart**, choose **Edit cart** and change **Test checkout**. For a location-specific offer, try a listed location and an unlisted one. Mechanic verifies the location name when you publish. To confirm that the location has POS Pro for automatic discounts, open **Point of Sale → Settings → POS Pro Subscription** in Shopify admin. [Manage POS subscriptions by location](https://help.shopify.com/en/manual/sell-in-person/getting-started/shopify-pos-from-admin/add-locations)
 
-## Block checkout for expired variants
+## Check a variant date at checkout
+
+Use **Variant date outside window** to block checkout when a selected item’s date falls outside the range you allow. Shopify checks the date again when it evaluates the cart, even if the buyer added the item yesterday. The range moves with your store’s calendar. Today and both endpoints count.
+
+| What you sell | Variant Date metafield | Days allowed before today | Days allowed after today |
+| --- | --- | ---: | ---: |
+| Bakery boxes for pickup today | `custom.pickup_date` | 0 | 0 |
+| Workshops starting today through 30 days from now | `custom.class_date` | 0 | 30 |
+| Back issues from the last 60 days, including today | `custom.issue_date` | 59 | 0 |
+
+Each row is a separate example. Choose the products this rule checks using a product tag, collection, variant or product metafield. If a selected variant’s date is missing or invalid, the condition matches. Fill in dates for existing variants before you publish. Use the same variant date metafield across all paths of a Function.
+
+### Block checkout for expired back issues
 
 A newspaper store sells today’s issue and the previous 59 days of back issues. Someone adds the oldest available issue to their cart just before midnight. When Shopify checks that cart the next day, the issue has expired. A validation can ask the buyer to remove it, even if the store’s daily task hasn’t run yet.
 
@@ -146,7 +158,7 @@ A newspaper store sells today’s issue and the previous 59 days of back issues.
 4. Open **Item filters** and set **Product tag** to `back-issues`. You can also select a collection, a variant or a product metafield. A tag on the product covers new variants automatically.
 5. Under **Then**, enter a message like “This issue is unavailable. Remove it and select an issue from the last 60 days.”
 
-The condition matches if any selected variant has an expired, future, missing or invalid date in this example. Other products can stay in the cart. Use the same variant date metafield across all paths of a Function.
+In this example, future issues are also unavailable. A buyer can remove the unavailable issue and keep the other products in their cart.
 
 ### Test a cart across midnight
 
