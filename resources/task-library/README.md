@@ -23,6 +23,8 @@ These are starting points, not limits. Once installed, a task can be configured,
 
 ## Installing a task
 
+If you see **Set up Shopify webhooks** during installation, [review the proposed filter and fields](../../core/tasks/shared-events.md). You can use a matching webhook already in your shop. Tasks that provide a [separate webhook import](custom-webhook-imports.md) still use their own instructions.
+
 If a task includes a [ShopifyQL event](../../platform/events/shopifyql.md#install-a-task-from-the-library), the editor starts with the task disabled. Choose a compatible event from your shop or set up a new one. Review the proposed topic and threshold before enabling the task.
 
 1. Navigate to the **Add task** page in the Mechanic app to find a task that fits your needs. You can also browse [tasks.mechanic.dev](https://tasks.mechanic.dev/) to explore the library.

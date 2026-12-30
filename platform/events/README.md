@@ -9,12 +9,13 @@ In Mechanic, an [event](../../core/events/) represents something that happened �
 
 ## How events work
 
-Each event has a **topic** (like `shopify/orders/create`) and **data** (the payload from Shopify or another source). [Tasks](../../core/tasks/) declare interest in events by adding [subscriptions](../../core/tasks/subscriptions.md) that match specific topics. When an event arrives, Mechanic runs every task that subscribes to that event's topic.
+Each event has a **topic** (like `shopify/orders/create`) and **data** (the payload from Shopify or another source). [Tasks](../../core/tasks/) declare interest in events by adding [subscriptions](../../core/tasks/subscriptions.md) that match specific topics. When an event arrives, Mechanic checks each enabled task’s subscriptions. A subscription can also specify which fields must change to trigger a run.
 
 ## Event sources
 
 Events can come from several places:
 
+* **[Shopify field watches](shopify-field-watches.md)** — run when a selected field changes, such as a variant’s price (preview)
 * **Shopify webhooks** — triggered by activity in your store (orders, customers, products, fulfillments, etc.)
 * **Mechanic scheduler** — timed events like `mechanic/scheduler/daily` or `mechanic/scheduler/hourly`
 * **[ShopifyQL events](shopifyql.md)** — trigger tasks with Shopify Analytics, for example when you reach a daily sales goal

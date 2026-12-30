@@ -37,6 +37,8 @@ Click **Add subscription** to search by name or topic. Choose **Shopify events**
 
 ![The Add subscription menu in the task editor, with search and five event groups](../.gitbook/assets/subscription-dropdown-menu.jpg)
 
+On shops with the [Shopify field watches preview](../platform/events/shopify-field-watches.md), choose a change topic and select the fields in **Watch fields**. For example, choosing **price** for `shopify/variants/change` adds `shopify/variants/change watch:price`.
+
 You can also select an existing [Mechanic webhook](../platform/webhooks.md), [custom Shopify webhook](../platform/shopify/custom-webhooks.md) or [ShopifyQL event](../platform/events/shopifyql.md). To create one, open the group, choose **New**, and give it an unused topic. Click **Add to task** and save the task. Other tasks can then [subscribe to the same topic](../core/tasks/subscriptions.md#add-a-subscription).
 
 Manage shared events and webhooks in [Settings](settings.md). Removing a subscription from one task leaves the shared setup in place.
