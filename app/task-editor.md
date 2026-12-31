@@ -1,5 +1,5 @@
 ---
-description: Configure a task, edit Liquid code, or build and test a task with Ask Mechanic, Claude Code or Codex.
+description: Configure a task, edit Liquid code, or build and test a task with your own AI. Use Ask Mechanic for help in the app.
 ---
 
 # Task editor
