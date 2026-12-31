@@ -9,7 +9,7 @@ Step-by-step guides for common Mechanic development patterns. These tutorials wa
 ## Written tutorials
 
 * [Your first custom task](your-first-custom-task.md) — build a complete task from scratch
-* [Build a Task with Claude Code or Codex](build-a-task-with-claude-code-or-codex.md)
+* [Build a Task with your own AI](build-a-task-with-claude-code-or-codex.md)
 * [Debug a Task with Claude Code or Codex](debug-a-task-with-claude-code-or-codex.md)
 * [Creating a Mechanic webhook](creating-a-mechanic-webhook.md) — set up an endpoint that triggers Mechanic tasks from external services
 * [Practicing writing tasks](practicing-writing-tasks.md) — exercises for learning Mechanic's Liquid environment

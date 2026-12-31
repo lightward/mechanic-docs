@@ -12,8 +12,8 @@ Mechanic remembers your choice for saved tasks and tasks from the [task library]
 
 When available, choose **Build with AI** above the library on **Add task** or beside **Code** in the task editor. Opening it doesn’t send anything.
 
-* **Ask Mechanic** works inside the app. Edit the suggested prompt and choose **Send to Ask Mechanic** to start a new chat. The editor doesn’t attach your task code or settings automatically.
-* **Claude Code or Codex** uses the same prompt for either tool. [Set up the CLI and skills](../resources/tutorials/build-a-task-with-claude-code-or-codex.md) and paste the prompt into your private project. It includes the shop domain and, for a saved task, its ID. Unsaved edits stay in the browser. Pulling a task can put its code and settings on disk.
+* **Use your own AI (recommended for developers)** is selected by default. Use Claude Code, Codex, Gemini CLI or another coding tool that can run terminal commands. [Set up the CLI and skills](../resources/tutorials/build-a-task-with-claude-code-or-codex.md) and choose **Copy prompt**. Paste it into your coding tool in a private project. It includes the shop domain and, for a saved task, its ID. Unsaved edits stay in the browser. Pulling a task can put its code and settings on disk.
+* **Ask Mechanic** lets you get help inside the app. Edit the suggested prompt and choose **Send to Ask Mechanic** to start a new chat. The editor doesn’t attach your task code or settings automatically.
 
 Review any personal connection in Shopify. It grants access to private event history and direct publishing for up to 24 hours. The starter prompt asks for local changes and tests only. To [debug a failed event](../resources/tutorials/debug-a-task-with-claude-code-or-codex.md), start from the event instead.
 

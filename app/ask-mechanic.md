@@ -26,7 +26,7 @@ Mechanic support covers the platform and tasks from the [task library](../resour
 
 ## Build a task
 
-Choose **Build with AI** on **Add task** or beside **Code** in the [task editor](task-editor.md#build-with-ai) when available. Choose **Ask Mechanic**, edit your prompt and select **Send to Ask Mechanic**. This starts a new chat. To work in your own editor, choose **Claude Code or Codex** and copy the shared starter prompt.
+Choose **Build with AI** on **Add task** or beside **Code** in the [task editor](task-editor.md#build-with-ai) when available. Choose **Ask Mechanic**, edit your prompt and select **Send to Ask Mechanic**. This starts a new chat. To work in your own editor, leave **Use your own AI** selected and choose **Copy prompt**.
 
 ## Investigate a failed event
 

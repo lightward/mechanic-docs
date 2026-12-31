@@ -4,7 +4,7 @@ description: "Use AI tools to write, preview, diff, and publish Shopify automati
 
 # 🤖 Using AI with Mechanic
 
-Using Claude Code or Codex? [Build and test a wholesale order alert](resources/tutorials/build-a-task-with-claude-code-or-codex.md) or [investigate a failed Task by event ID](resources/tutorials/debug-a-task-with-claude-code-or-codex.md).
+Using Claude Code, Codex, Gemini CLI or another coding tool? [Build and test a wholesale order alert](resources/tutorials/build-a-task-with-claude-code-or-codex.md) or [investigate a failed Task by event ID](resources/tutorials/debug-a-task-with-claude-code-or-codex.md).
 
 {% hint style="info" %}
 Open [Ask Mechanic](app/ask-mechanic.md) inside the app for help from Claude by Anthropic. Ask on Learn for answers with public documentation links. The public assistant has no connection to your shop.
@@ -47,7 +47,9 @@ If you're working in Shopify Admin, the **[Sidekick skill](platform/sidekick.md)
 
 ***
 
-## Build a Task from Claude Code or Codex
+<a id="build-a-task-from-claude-code-or-codex"></a>
+
+## Build a Task with your own AI
 
 Use the [Mechanic CLI](platform/mechanic-cli.md#set-up-a-local-task-project). Have your assistant run `mechanic start --shop example.myshopify.com --json` with your shop domain. Check the Shopify link before granting private history and publishing access. Then give it a rule and an example that should do nothing.
 

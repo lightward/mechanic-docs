@@ -2,7 +2,7 @@
 description: Connect your Task project through Shopify, test a wholesale order alert with Preview Events, then review or save it disabled.
 ---
 
-# Build a Task with Claude Code or Codex
+# Build a Task with your own AI
 
 You want one email when a wholesale order reaches $500. A retail order for $800 should send nothing. Build the Task in your editor, prove both cases and stop before it runs on a real order.
 
@@ -20,11 +20,11 @@ mechanic --version
 npx skills add lightward/mechanic-skills
 ```
 
-Choose `mechanic-cli` and `mechanic-task-writer`. Open that folder in a new Claude Code or Codex session. The CLI runs the commands. Skills teach the assistant how to use them. You can do this without MCP.
+Choose `mechanic-cli` and `mechanic-task-writer`. Open that folder in Claude Code, Codex, Gemini CLI or another coding tool that can run terminal commands. The CLI runs the commands. Skills teach the assistant how to use them. You can do this without MCP.
 
 ## Connect through Shopify
 
-If **Build with AI** appears on **Add task**, choose **Claude Code or Codex** and copy the prompt into your project. It already includes your shop domain. When the assistant asks what to build, use the [wholesale alert example](#describe-the-rule-and-the-exceptions) below. You can also start manually.
+If **Build with AI** appears on **Add task**, open it and leave **Use your own AI** selected. Choose **Copy prompt** and paste it into your project. It already includes your shop domain. When the assistant asks what to build, use the [wholesale alert example](#describe-the-rule-and-the-exceptions) below. You can also start manually.
 
 Connected tools must be available for your shop. In an existing project ask the assistant to run `mechanic start --json`. For a new project, replace the example domain in this prompt.
 
@@ -32,7 +32,7 @@ Connected tools must be available for your shop. In an existing project ask the 
 Run mechanic start --shop example.myshopify.com --json. Give me the Shopify approval link and wait for me. Don't pull my Tasks or publish anything.
 ```
 
-Check the shop, account and request name in Shopify. Personal access includes **private event history and direct Task publishing** for up to 24 hours. Approve only if you trust that tool with both. Tell the assistant “Approved” so it can repeat the command and finish connecting. Each tool has its own connection.
+Check the shop, account and request name in Shopify. Personal access includes **private event history and direct Task publishing** for up to 24 hours. Approve only if you trust that tool with both. Tell the assistant “Approved” so it can repeat the command and finish connecting. The CLI keeps separate connections for Claude Code and Codex when it detects them. Other tools, including Gemini CLI, use the terminal connection by default.
 
 Returning tomorrow? The same command reuses working access or gives you a fresh link after expiry. If you only need one event, [use a limited investigation](debug-a-task-with-claude-code-or-codex.md#start-with-one-event).
 

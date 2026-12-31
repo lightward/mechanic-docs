@@ -4,9 +4,9 @@ description: Install Mechanic skills for writing tasks and Functions and working
 
 # 🤖 Mechanic Agent Skills
 
-Using Claude Code or Codex? [Build and test a wholesale order alert](../resources/tutorials/build-a-task-with-claude-code-or-codex.md) or [investigate a failed Task by event ID](../resources/tutorials/debug-a-task-with-claude-code-or-codex.md).
+Using Claude Code, Codex, Gemini CLI or another coding tool? [Build and test a wholesale order alert](../resources/tutorials/build-a-task-with-claude-code-or-codex.md) or [investigate a failed Task by event ID](../resources/tutorials/debug-a-task-with-claude-code-or-codex.md).
 
-For Task work in Claude Code or Codex, start with `mechanic-task-writer` and `mechanic-cli`. There are also skills for Forms and Functions. For connected Task work, [sign in personally with the CLI](mechanic-cli.md#set-up-a-local-task-project). Installing skills does not grant access to a shop.
+For Task work, start with `mechanic-task-writer` and `mechanic-cli`. There are also skills for Forms and Functions. For connected Task work, [sign in personally with the CLI](mechanic-cli.md#set-up-a-local-task-project). Installing skills does not grant access to a shop.
 
 ***
 
@@ -111,7 +111,7 @@ For a single event, start with [Task previews](../core/tasks/previews/). Use `ex
 
 ***
 
-After testing, ask for one of these next steps in Claude Code or Codex.
+After testing, ask your assistant for one of these next steps.
 
 * “Show me the [publish plan](mechanic-cli.md#check-the-publish-plan) for this Task and wait for my approval.” With write access, you can then publish directly from the CLI.
 * “Give me a [Shopify review link](mechanic-cli.md#review-a-new-task-in-shopify) for this new Task and stop.” This requires a personal connection. Review in Shopify and choose **Save disabled** or **Decline**.

@@ -4,13 +4,13 @@ description: Edit Mechanic tasks locally, preview changes, and sync them with yo
 
 # Local development with the Mechanic CLI
 
-Using Claude Code or Codex? [Build and test a wholesale order alert](../resources/tutorials/build-a-task-with-claude-code-or-codex.md) or [investigate a failed Task by event ID](../resources/tutorials/debug-a-task-with-claude-code-or-codex.md).
+Using Claude Code, Codex, Gemini CLI or another coding tool? [Build and test a wholesale order alert](../resources/tutorials/build-a-task-with-claude-code-or-codex.md) or [investigate a failed Task by event ID](../resources/tutorials/debug-a-task-with-claude-code-or-codex.md).
 
-Use the CLI from your terminal, Claude Code or Codex to write, test and debug Tasks. For a new project, [install the CLI](#set-up-a-local-task-project) and sign in personally through Shopify. Connected features require CLI 0.4.0 or later and a shop where they are enabled.
+Use the CLI from your terminal or a coding assistant that can run terminal commands to write, test and debug Tasks. For a new project, [install the CLI](#set-up-a-local-task-project) and sign in personally through Shopify. Connected features require CLI 0.4.0 or later and a shop where they are enabled.
 
 > Run `mechanic start --shop example.myshopify.com --json` with my shop domain. Give me the Shopify link, wait for approval, then help me test one Task without saving.
 
-Check the shop, your account and the request name. **Connect with publishing access** allows this tool to read private event history and publish Tasks directly for up to 24 hours. Tell the assistant when you approve. It repeats the same command to finish. Each tool has its own connection.
+Check the shop, your account and the request name. **Connect with publishing access** allows this tool to read private event history and publish Tasks directly for up to 24 hours. Tell the assistant when you approve. It repeats the same command to finish. The CLI keeps separate connections for Claude Code and Codex when it detects them. Other tools, including Gemini CLI, use the terminal connection by default.
 
 **Returning to a project?** Run `mechanic start` in the same tool. It reuses working personal access or gives you a new link after expiry. Existing project files, shop tokens and CI jobs keep working. No migration is required.
 
@@ -20,7 +20,7 @@ For a new Task, choose between a [direct publish](#check-the-publish-plan) and [
 
 ## Why has a Task been failing this week?
 
-In a personally connected project, ask Claude Code or Codex *“Why has Wholesale dispatch been failing this week? How often? Show me the evidence.”* Use a personal connection for each tool. When you approve the connection in Shopify, the device gains access to the shop’s retained events, including private data, alongside Task publishing access. Older connections need one fresh approval. Shop API tokens cannot read events.
+In a personally connected project, ask your assistant *“Why has Wholesale dispatch been failing this week? How often? Show me the evidence.”* When you approve the connection in Shopify, the device gains access to the shop’s retained events, including private data, alongside Task publishing access. Older connections need one fresh approval. Shop API tokens cannot read events.
 
 In your local fish terminal, replace the Task name with yours.
 
@@ -350,7 +350,7 @@ mechanic tasks publish order-tagger --dry-run
 
 ### Review a new Task in Shopify
 
-You can stay in Claude Code or Codex for writing and testing. To review the result in Shopify, ask “Test this new Task and give me the Shopify review link. Don’t save it.” Or use your personal connection to run:
+You can stay in your coding tool for writing and testing. To review the result in Shopify, ask “Test this new Task and give me the Shopify review link. Don’t save it.” Or use your personal connection to run:
 
 ```sh
 mechanic tasks preview order-tagger
