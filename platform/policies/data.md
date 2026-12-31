@@ -16,7 +16,7 @@ If you want to have your data retained for longer, start here:
 [Can I have my Mechanic data retained for more (or less) than 15 days?](../../faq/can-i-have-my-mechanic-data-retained-for-more-or-less-than-15-days.md)
 {% endhint %}
 
-For stores that have uninstalled Mechanic, events will be retained for the same retention period _after the event's latest activity_, whether or not an event is "complete".
+For Mechanic accounts that have been inactive for more than 15 days, events are deleted 15 days _after the event's latest activity_, whether or not an event is "complete". See [Inactive accounts](#inactive-accounts).
 
 Retained event information includes:
 
@@ -26,10 +26,46 @@ Retained event information includes:
 
 For the purposes of data retention, an event is considered "complete" when all of the following are true:
 
-1. The event has no related runs which are pending (i.e. event/task/action runs that have neither succeeded nor failed)
+1. The event has no related runs which are pending (i.e. event/task/action runs that have neither succeeded nor failed). A run that was cancelled counts as failed.
 2. The event's descendent events, up to five generations, have no related runs that are pending (see [Parent and child events](../../core/events/parent-and-child-events.md))
 
 The content of event data varies based on the tasks configured for your Mechanic account. A task that monitors customer events will result in Mechanic storing customer data, for example. Similarly, a task that monitors order events will result in Mechanic storing order data (which includes customer data). However, tasks that simply scan orders or customers in bulk (perhaps on a schedule, or upon request) may not necessarily store order or customer data.
+
+### Runs that wait more than 30 days
+
+A run that has waited in the queue for more than 30 days is cancelled without running. The wait is counted from the time the run was due, so a run scheduled for a future date is not affected until 30 days after that date.
+
+A cancelled run counts as failed. Its event is deleted 15 days after the event is complete, like any other event.
+
+To learn more, see [Maximum wait](../../core/runs/concurrency.md#maximum-wait).
+
+### Shopify bulk operations
+
+When a task starts a [Shopify bulk operation](../../core/shopify/bulk-operations.md), Mechanic waits for Shopify to finish it, and then sends the result to the task.
+
+Mechanic may keep the event that started a bulk operation for up to 35 days after the Shopify action was performed, so that the result can be delivered. This applies even if the event is otherwise complete. After 35 days, the usual 15 day rule applies, and a result that arrives later is not delivered.
+
+### Inactive accounts
+
+A Mechanic account is inactive when any of the following is true:
+
+* Mechanic has been uninstalled from the store
+* The Mechanic account is suspended (for example, when a trial period has ended)
+* The store's Shopify plan is frozen or cancelled
+
+While an account is inactive, Mechanic does not perform its runs.
+
+* When Mechanic is uninstalled, waiting runs are cancelled.
+* When an account is suspended, or the store's Shopify plan is frozen or cancelled, waiting runs are held for up to 15 days. If the account becomes active again in that time, the held runs are performed.
+
+When an account has been inactive for more than 15 days:
+
+* New events are recorded, and no tasks are run for them.
+* Waiting runs are cancelled without running. This includes runs that were scheduled for a future date.
+* Runs cannot be retried.
+* Events are deleted 15 days after their latest activity, whether or not they are "complete".
+
+If the account becomes active again, Mechanic processes new events as usual. Events that were deleted while the account was inactive are not restored.
 
 ### Examples
 
@@ -70,3 +106,18 @@ The content of event data varies based on the tasks configured for your Mechanic
 3. A merchant-configured Mechanic task is scheduled to run 90 days in the future, at which time it will send a follow-up customer email.
 4. The next day, Mechanic is removed from the store's apps list.
 5. 15 days later, because Mechanic has been uninstalled, Mechanic deletes the order creation event _even though_ it is not considered complete.
+
+#### Deletion for a suspended account
+
+1. A store's Mechanic trial period ends, and the account is suspended.
+2. Shopify sends Mechanic an order creation event. Mechanic records the event, and holds its run.
+3. 10 days later, the store owner subscribes. The account is active again, and the held run is performed.
+
+If the store owner had not subscribed, then 15 days after the account was suspended, Mechanic would cancel the held run. 15 days after that, Mechanic would delete the event.
+
+#### A run that waits more than 30 days
+
+1. A task subscribes to an event topic that occurs more often than the store's run queue can process.
+2. The queue falls behind. After some time, the oldest waiting runs were due more than 30 days ago.
+3. Mechanic cancels each run that has waited more than 30 days. These runs are shown as failed, with a message that says they were cancelled after waiting more than 30 days.
+4. 15 days later, Mechanic deletes the events for those runs.
