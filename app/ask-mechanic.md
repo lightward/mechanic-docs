@@ -24,6 +24,22 @@ Mechanic support covers the platform and tasks from the [task library](../resour
 * "What integrations does Mechanic support?"
 * "Find a task that auto-tags orders by discount code"
 
+## Investigate a failed event
+
+When investigations are available, open the event and choose **Ask why this failed** or **Ask about this event**. You can also choose **Investigate Task runs** in Ask Mechanic.
+
+1. Check the shop and event. Start with run summaries. Select **Include Task logs and errors** only if you need the details. Choose the affected Task before sharing its code.
+2. Choose **Show options for action results and draft tests**, then **Test with recorded event data** to compare a proposed script with the original. Choose **Follow new events in this workflow** only if you need to watch the next steps as they happen.
+3. Choose **Start investigation**. Ask “Which step failed, what already ran, and what’s still pending?” When following a workflow, choose **Explain latest changes** to ask about new activity. If a fix is needed, ask for a before and after comparison with the same input.
+4. To change the existing Task, choose **Review changes**. Check the Task name, enabled state and exact script diff. **Apply changes** saves that version. Decline to leave it alone. A changed Task needs a new review.
+5. Choose **End investigation** when you’re done. A session lasts up to 30 minutes. Check the expiry shown in the panel.
+
+An investigation can share event identifiers, topics, Task names, run details and sample data with Claude by Anthropic. Logs, code and test results can contain private shop or customer information. Check the selected access even when **Automation access** is off. Ending access cannot recall material already shared.
+
+### Test without a failed event
+
+Choose **Test a Task draft** and review **Allow draft tests with live Shopify reads** before choosing **Start draft test**. A draft can query current shop data. Only allow this for code you trust. A preview doesn’t run the proposed actions, save the Task or prove Shopify would accept a write. This test doesn’t require access to event history.
+
 ## Expand or dock Ask Mechanic
 
 **Chat** opens beside your work. On a wide screen, select **Expand Ask Mechanic** for more room. Choose **Terminal** to move the conversation below your work. Drag the handle at the top of Terminal to resize it. Switching views keeps your conversation.

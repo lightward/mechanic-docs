@@ -56,7 +56,7 @@ The MCP server provides access to:
 
 ## Set up the server
 
-Public search and local checks run without a shop token. Connect a shop only if you need the optional read-only tools below.
+Public search and local checks run without a shop token. For your own events, use a [temporary investigation](#investigate-an-event). The optional [automation summaries](#optional-automation-summaries) use different access.
 
 ### Step 1: Configure your AI development tool
 
@@ -283,6 +283,26 @@ In your local fish terminal, check `npm view @lightward/mechanic-mcp version`. T
 * Ask for `get_function_writing_guide` with `{"family":"discount"}`. Include carts with expected results in the definition and pass it as a JSON string to `validate_function_definition`. Check each result separately.
 
 These tools can run offline. Your chosen AI client still sees their arguments and results. Use fictional inputs. Review the draft in Mechanic before saving. Shop preview, save and activation tools for staging are unavailable in production.
+
+## Investigate an event
+
+When investigations are available for your shop, run a separate local server for that shop with MCP 0.5.0 or later. For an `npx` configuration, replace the example domain in the arguments below. Restart the server once after changing the configuration.
+
+```json
+{
+  "command": "npx",
+  "args": ["--yes", "--ignore-scripts", "@lightward/mechanic-mcp@0.5.0", "--review-shop", "example.myshopify.com"]
+}
+```
+
+1. Paste the event link into the connected assistant and ask “Where did this stop? Which actions ran?” If your client supports prompts, try `investigate-mechanic-event`.
+2. Review the request in Shopify. Choose which logs, code or tests to allow. Tell the assistant when you’ve approved. Keep the server running to collect the result. After a restart, request a new review.
+3. For a fix, ask the assistant to compare the original script and proposed edit against the same recorded event. Testing a draft with current Shopify reads requires additional permission. Try `test-mechanic-draft` for an unpublished Task.
+4. Review any script change separately in Shopify. Check the exact diff and whether the Task is enabled. The assistant can request a review and check your decision. Only your approval applies the edit.
+
+For a new Task, use the [CLI’s direct publish or Shopify review](mechanic-cli.md#review-a-new-task-in-shopify) from your editor. The local MCP investigation can request a change to an existing Task script. It cannot use that investigation to create a Task.
+
+The server holds the session in memory. Ask the assistant to end it when finished. Your AI client can retain what it receives. Keep shop tokens and raw event exports out of the chat.
 
 ## Optional automation summaries
 

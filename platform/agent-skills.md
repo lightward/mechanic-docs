@@ -4,37 +4,30 @@ description: Install Mechanic skills for writing tasks and Functions and working
 
 # 🤖 Mechanic Agent Skills
 
-Install Mechanic expertise directly into your AI coding tool. Mechanic’s skills help an assistant write automation tasks, use the CLI, and build Functions with test carts.
+Using Claude Code or Codex? [Build and test a wholesale order alert](../resources/tutorials/build-a-task-with-claude-code-or-codex.md) or [investigate a failed Task by event ID](../resources/tutorials/debug-a-task-with-claude-code-or-codex.md).
+
+For Task work in Claude Code or Codex, start with `mechanic-task-writer` and `mechanic-cli`. There are also skills for Forms and Functions. For connected Task work, [sign in personally with the CLI](mechanic-cli.md#set-up-a-local-task-project). Installing skills does not grant access to a shop.
 
 ***
 
 ## What are Agent Skills?
 
-Agent Skills are markdown instruction files that get installed into your AI coding tool's configuration directory. When your AI assistant starts a conversation, it reads these files automatically — giving it specialized knowledge without you having to explain anything or paste instructions.
-
-Think of it like a reference manual that your AI always has open. The skills contain Mechanic's task-writing and local-development patterns, conventions, and common pitfalls, so your assistant knows how to produce correct task code and use the CLI safely.
+Skills are instructions your assistant can use when a request matches. Installing a skill doesn’t install the CLI, connect a shop or authorize changes.
 
 ***
 
 ## What the skills provide
 
-The `mechanic-task-writer` skill gives your assistant deep knowledge of Mechanic's task patterns:
+Use `mechanic-task-writer` for importable Task JSON, Liquid, GraphQL queries and subscriptions. It covers saved Preview Events with expected actions, deliberate stops and workflows that span more than one run.
 
-* Complete importable JSON task output — not just the Liquid code
-* Correct async/sync patterns (read with `| shopify`, write with `{% action %}`)
-* Preview blocks for every subscribed event topic
-* GraphQL-first Shopify API usage
-* Proper webhook ID handling (`admin_graphql_api_id`)
-* Bulk operation patterns with `__typename` and `__parentId`
-* Two-pass workflows via `mechanic/actions/perform`
-* Case-insensitive tag comparison
-* Task options with correct suffixes
+The `mechanic-form-writer` skill helps your assistant build a Form and check example answers, validation errors and the handoff to a Task.
 
 The `mechanic-function-writer` skill helps your assistant write an importable rule and test carts for discounts, validation, bundles, delivery, and payment options. Follow [Write a Function with your AI assistant](../resources/tutorials/write-a-function-with-ai.md) to try an offer.
 
 The `mechanic-cli` skill teaches your assistant how to work safely in a local task repo:
 
-* Initialize a repo and authenticate with an API token
+* [Investigate a failed event](mechanic-cli.md#investigate-an-event) with temporary access and compare a fix before requesting a separate review
+* Set up a local project and choose when to connect it
 * Pull existing tasks or create a blank local task with `mechanic tasks new`
 * Prefer local task slugs like `order-tagger` for task commands
 * Bundle helper folders before previewing or publishing
@@ -71,6 +64,10 @@ npx skills add lightward/mechanic-skills --skill mechanic-cli
 ```
 
 ```fish
+npx skills add lightward/mechanic-skills --skill mechanic-form-writer
+```
+
+```fish
 npx skills add lightward/mechanic-skills --skill mechanic-function-writer
 ```
 
@@ -104,14 +101,22 @@ Close and reopen your AI coding tool. Skills are loaded when a session starts, s
 
 ## Using the skills
 
-Once installed, the skills work automatically. You can use them in two ways:
+Try this in a private workspace with fictional data.
 
-* **Just ask naturally.** Say something like "help me build a Mechanic task that auto-tags orders over $100" and your assistant will use the skill's patterns automatically.
-* **Use a slash command.** In Claude Code, type `/mechanic-task-writer` to explicitly invoke task-writing help, or `/mechanic-cli` for local task repo workflows. In Codex, use `$mechanic-task-writer` or `$mechanic-cli`.
+> Write a Task that emails the warehouse once for a paid wholesale order. Skip retail orders. Save Preview Events with expected actions. Show the recipient and number of emails for each case. Don’t publish.
 
-For task-writing requests, your assistant will produce complete, importable task JSON with correct subscriptions, preview blocks, and GraphQL queries. In a local task repo, the `mechanic-cli` skill helps the assistant use commands like `mechanic tasks preview order-tagger`, `mechanic tasks diff order-tagger`, and `mechanic tasks publish order-tagger --dry-run` before publishing.
+If your tool doesn’t select the skill, try `/mechanic-task-writer` or `/mechanic-cli` in Claude Code, or `$mechanic-task-writer` or `$mechanic-cli` in Codex.
+
+For a single event, start with [Task previews](../core/tasks/previews/). Use `expected_actions` to check the proposed actions and `{}` for a deliberate stop. If a later event depends on an earlier one, ask the assistant to test the sequence. For example, replay the same input to check whether the Task proposes a second email. A simulation uses supplied responses. It can’t establish what Shopify accepted or what was delivered.
 
 ***
+
+After testing, ask for one of these next steps in Claude Code or Codex.
+
+* “Show me the [publish plan](mechanic-cli.md#check-the-publish-plan) for this Task and wait for my approval.” With write access, you can then publish directly from the CLI.
+* “Give me a [Shopify review link](mechanic-cli.md#review-a-new-task-in-shopify) for this new Task and stop.” This requires a personal connection. Review in Shopify and choose **Save disabled** or **Decline**.
+
+A new Task starts disabled either way. Installing a skill grants no shop access.
 
 ## Troubleshooting
 

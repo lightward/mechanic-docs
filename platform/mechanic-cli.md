@@ -4,13 +4,87 @@ description: Edit Mechanic tasks locally, preview changes, and sync them with yo
 
 # Local development with the Mechanic CLI
 
-Use the Mechanic CLI to keep tasks in local files. Edit them in your own tools, preview changes, and sync your work with the shop.
+Using Claude Code or Codex? [Build and test a wholesale order alert](../resources/tutorials/build-a-task-with-claude-code-or-codex.md) or [investigate a failed Task by event ID](../resources/tutorials/debug-a-task-with-claude-code-or-codex.md).
 
-This is the recommended path for task work that belongs in Git, needs review, or benefits from an editor, an AI coding tool, or a repeatable deployment process.
+Use the CLI from your terminal, Claude Code or Codex to write, test and debug Tasks. For a new project, [install the CLI](#set-up-a-local-task-project) and sign in personally through Shopify. Connected features require CLI 0.4.0 or later and a shop where they are enabled.
 
-{% hint style="info" %}
-The CLI uses a shop API token for connected commands. If you are building custom scripts, see [API tokens and sync endpoints](mechanic-task-sync-api.md). For most users, start with the CLI.
-{% endhint %}
+> Run `mechanic start --shop example.myshopify.com --json` with my shop domain. Give me the Shopify link, wait for approval, then help me test one Task without saving.
+
+Check the shop, your account and the request name. **Connect with publishing access** allows this tool to read private event history and publish Tasks directly for up to 24 hours. Tell the assistant when you approve. It repeats the same command to finish. Each tool has its own connection.
+
+**Returning to a project?** Run `mechanic start` in the same tool. It reuses working personal access or gives you a new link after expiry. Existing project files, shop tokens and CI jobs keep working. No migration is required.
+
+For just one failure, [start on the event](#investigate-an-event) to share a workflow without granting publishing access.
+
+For a new Task, choose between a [direct publish](#check-the-publish-plan) and [Shopify review](#review-a-new-task-in-shopify). Both create the Task disabled. A temporary event investigation alone cannot publish.
+
+## Why has a Task been failing this week?
+
+In a personally connected project, ask Claude Code or Codex *“Why has Wholesale dispatch been failing this week? How often? Show me the evidence.”* Use a personal connection for each tool. When you approve the connection in Shopify, the device gains access to the shop’s retained events, including private data, alongside Task publishing access. Older connections need one fresh approval. Shop API tokens cannot read events.
+
+In your local fish terminal, replace the Task name with yours.
+
+```fish
+mechanic events history --task "Wholesale dispatch"
+mechanic events history --task "Wholesale dispatch" --messages --json
+```
+
+The first command counts retained runs over the last seven days. Each failed run counts once even if several actions failed. The second groups runs by the first error excerpt, up to 500 characters. Inspect the examples before deciding why it happened. A successful Task render can still produce a failed action.
+
+Use `--since` and `--until` for a specific period. Dates begin at midnight UTC and the end is exclusive. Summaries stop at 10,000 runs and flag partial coverage. Narrow the dates or continue with `--cursor`. Use `--runs` for individual Task runs, or omit `--task` to page through event summaries across the shop.
+
+For a specific example, use `mechanic events show <event-id> --logs`, `mechanic events result <action-run-id>`, `mechanic events result <task-run-id> --task-run` or `mechanic events data <event-id>`. Results and errors can include customer data or secrets. Your AI tool may retain what it reads. Share only what the investigation needs. A temporary development session stays within its approved workflow. It does not gain access to shop history.
+
+## Investigate an event
+
+**Already in a project?** Ask “What happened on Mechanic event 9361e8cf-c3a1-4c29-bf85-3fd35ac9fc54? Check related events too.” Replace the example with your event ID. The CLI knows the shop from the project. With personal access, it can check that event immediately. For access to one workflow, `mechanic investigate <event-id> --json` gives you a limited Shopify approval link. Outside a project, use the full event link.
+
+To investigate directly with personal access, replace the example ID in your local fish terminal.
+
+```fish
+set event_id 9361e8cf-c3a1-4c29-bf85-3fd35ac9fc54
+mechanic events trace $event_id --json
+mechanic events show $event_id --logs --json
+```
+
+Compare each Task run with its actions. A Task can render successfully and still have a failed HTTP action. Use `mechanic events result <action-run-id> --json` to check the response. A child event with no recorded result is still unconfirmed.
+
+**Starting from the app**
+
+1. Open the event in Shopify and choose **Copy prompt for Claude Code or Codex**. Paste it in a private workspace. The copied prompt can run a specific CLI version using `npx` with Node.js 22 or later. You don’t need a global install, a skill, MCP or a shop token.
+2. Open the link your assistant gives you. In Shopify, check the shop, event, requesting tool and access. Summaries include sample data. Share only the additional logs, Task code or test data you need. Your assistant can retain the results. Choose **Start session**, then reply “approved” in the same chat. There’s no code to copy. The review link lasts five minutes. The approved session lasts up to 30 minutes.
+3. Ask what ran, what failed and what’s still unknown. If a fix is needed, ask to test the original and proposed scripts with the same recorded event. Review the proposed actions. No actions run during a test. If the first session only includes summaries, ask for a new review of the additional access.
+4. To save a fix, open the separate review link. Check the Task, enabled state and script diff. **Apply changes** edits the existing Task. A disabled Task stays disabled. An enabled Task uses the edit for future runs.
+
+**Coming back later.** Paste the event prompt again. If access expired, follow the fresh Shopify link in the same tool. Claude Code and Codex can each have their own session. End the one you’re finished with. If Shopify access was removed, ask your shop administrator for help.
+
+**Working from a terminal.** With the CLI installed, run this in a local fish terminal, replacing the quoted example with your event link.
+
+```fish
+mechanic investigate --standalone "https://admin.shopify.com/store/example/apps/mechanic/events/9361e8cf-c3a1-4c29-bf85-3fd35ac9fc54" --json
+```
+
+Standalone investigation can start outside a project. For follow-up commands such as `mechanic dev status` or `mechanic dev propose`, use a project for that shop in the same tool. In an empty private folder, run `mechanic init --shop example.myshopify.com --offline` to create one without requesting publishing access. If you used the copied prompt without installing the CLI, replace `mechanic` in these commands with `npx --yes --ignore-scripts @lightward/mechanic-cli@0.4.0`.
+
+**Restoring the script.** Keep the original privately. Check for intervening edits, then request a new review of the reverse diff against the current version. Restoring the script cannot retract sent emails, cancel scheduled events or reverse Shopify writes.
+
+### Follow a workflow in progress
+
+For “what happened?”, read the trace. Already linked child events are included. If you’re trying the order again or waiting for a callback, tell your assistant. It can offer **Follow new events in this workflow** in Shopify. You decide whether to include new children. A separate retry that starts a new workflow needs its own event ID.
+
+In a local fish terminal in the shop’s project, replace the example ID and request access to this workflow.
+
+```fish
+mechanic dev start --event 9361e8cf-c3a1-4c29-bf85-3fd35ac9fc54 --follow
+```
+
+Check **Follow new events in this workflow** before choosing **Start session**. Once connected, run this in the same local fish terminal to watch for a minute.
+
+```fish
+mechanic events trace --watch --seconds 60
+```
+
+The CLI checks every five seconds. No updates means no change was observed during that minute. Check the last status before assuming a run finished. One approval covers newly linked children during that session, subject to the trace limits. Watching stops after a minute. Run `mechanic dev stop` to end access.
 
 ## How it fits together
 
@@ -50,33 +124,35 @@ mechanic version
 {% endstep %}
 {% step %}
 
-### Create an API token
+<a id="create-an-api-token"></a>
 
-In the Mechanic app, open **Settings > API tokens** and create a token for this device, repository, or automation.
+### Choose shop access
 
-Copy the token immediately. Mechanic only shows it once.
+For regular Task development, use your own Shopify account. If you only want local files, add `--offline` to the setup command below. Existing [shop API tokens](mechanic-task-sync-api.md#api-tokens) remain available for trusted automation. They can’t read events.
 
 {% endstep %}
 {% step %}
 
 ### Initialize the project
 
-Create a folder for the shop's task files, then initialize it:
+In a local fish terminal, replace the example domain with your shop.
 
-```bash
+```fish
 mkdir example-mechanic-tasks
 cd example-mechanic-tasks
-mechanic init --shop example.myshopify.com
+mechanic start --shop example.myshopify.com
 ```
 
-When prompted, paste the API token from Mechanic. The CLI stores it outside the project folder.
+Review the link in Shopify and repeat the last command after approval. If you already use a shop token, stay in the same folder and tool. Leave the token and your shell settings alone. The assistant can run `mechanic start --json` right there. Each tool gets its own personal connection. Ordinary sync keeps using the shop token. Event reads and previews with `--from-event` never fall back to it. With both present, `mechanic auth logout` disconnects personal access and keeps the shop token. Older personal connections can renew history access with `mechanic auth login --json`.
+
+If a previous investigation is still saved, paste the event link to resume. When you’re done with that investigation, run `mechanic dev stop` and then `mechanic start` to work personally.
 
 {% endstep %}
 {% step %}
 
 ### Choose how to start
 
-After initializing the project, choose one path.
+A new local Task stays in your project until you choose to save it to Mechanic.
 
 **Bring one existing task into local files:**
 
@@ -272,6 +348,21 @@ mechanic tasks publish order-tagger --dry-run
 {% endstep %}
 {% step %}
 
+### Review a new Task in Shopify
+
+You can stay in Claude Code or Codex for writing and testing. To review the result in Shopify, ask “Test this new Task and give me the Shopify review link. Don’t save it.” Or use your personal connection to run:
+
+```sh
+mechanic tasks preview order-tagger
+mechanic tasks propose order-tagger --json
+```
+
+Use an unlinked file or helper directory. Include passing `expected_actions` for every Preview Event, including `{}` for cases that should do nothing. Cover every subscription. Check the shop and request name, then open the link within five minutes using the same Shopify account. Inspect the examples, Liquid and settings. **Save disabled** creates one Task. **Decline** creates nothing. Enabling is a separate decision in Mechanic.
+
+After deciding, use `mechanic tasks propose --status <review_id> --json`. The original file stays unlinked. Pull the saved Task by its returned ID before editing it again. If the result has expired, check the Task list before proposing it again.
+
+Prefer to save directly? Run `mechanic tasks publish order-tagger --dry-run` and review the output. With permission to write, `mechanic tasks publish order-tagger` creates the new Task disabled. Choose one save method per Task. A review link is optional. It does not restrict the direct publishing rights you granted when connecting the CLI. If you want review only, tell your assistant to stop at the link.
+
 ### Publish intentionally
 
 `tasks publish` writes the selected local task to Mechanic. If the task is already enabled, the newly published version is live for future runs immediately. Publishing does not turn enabled tasks off or disabled tasks on.
@@ -388,7 +479,7 @@ mechanic functions validate functions/offer.json
 mechanic functions preview functions/offer.json
 ```
 
-To save the rule to a shop, [create an API token](#create-an-api-token) and [initialize the project](#initialize-the-project) for a shop with Functions access. Run these commands from the folder containing `mechanic.json`:
+To save the rule to a shop, [create an API token](mechanic-task-sync-api.md#api-tokens) and [initialize the project](#initialize-the-project) for a shop with Functions access. Run these commands from the folder containing `mechanic.json`:
 
 ```fish
 mechanic functions save-draft functions/offer.json
