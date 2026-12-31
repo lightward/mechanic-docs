@@ -36,12 +36,22 @@ After saving, open **How to check a run**. Choose **View task events** to see wh
 
 Choose **Build with AI** on **Add task** or beside **Code** in the [task editor](task-editor.md#build-with-ai) when available. Choose **Ask Mechanic**, edit your prompt and select **Send to Ask Mechanic**. This starts a new chat. To work in your own editor, leave **Use your own AI** selected and choose **Copy prompt**.
 
+## Did my task do what I expected?
+
+Open **View task events** on a saved task, then open the event. Choose **Ask Mechanic what happened** if investigations are available. Edit the question before starting. On an order creation or update, try **Did this order get tagged?**
+
+* **Start with the summary** to see which tasks ran and whether their actions completed, failed or are still pending. A green task run can have no actions.
+* **Share stored action results** for the relevant task to check Shopify’s reply. For a direct tag request, Mechanic checks whether the target was this order. If Shopify accepted it, open the order in Shopify to see which tags are there now. The response alone can’t tell you whether the tag was already there or was removed later.
+* **Include Task logs and errors** to find out why a task skipped an action or failed. For example, the first-order tagging task logs the customer’s order count for a repeat purchase. A count of two explains why the second order was skipped. If the task didn’t log a reason, Ask may only be able to tell you that it took no action.
+
+Choose the task before sharing private results or logs. You can leave task code, live reads and recorded event data off. Review the question and access, then choose **Start investigation**.
+
 ## Investigate a failed event
 
-When investigations are available, open the event and choose **Ask why this failed** or **Ask about this event**. You can also choose **Investigate Task runs** in Ask Mechanic.
+When investigations are available, open the event and choose **Ask why this failed** or **Ask Mechanic what happened**. You can also choose **Investigate Task runs** in Ask Mechanic.
 
 1. Check the shop and event. Start with run summaries. Select **Include Task logs and errors** only if you need the details. Choose the affected Task before sharing its code.
-2. Choose **Show options for action results and draft tests**, then **Test with recorded event data** to compare a proposed script with the original. Choose **Follow new events in this workflow** only if you need to watch the next steps as they happen.
+2. On an event, choose **More options for following events and testing changes**. For recent task runs, choose **Show options for action results and draft tests**. Select **Test with recorded event data** to compare a proposed script with the original. Choose **Follow new events in this workflow** only if you need to watch the next steps as they happen.
 3. Choose **Start investigation**. Ask “Which step failed, what already ran, and what’s still pending?” When following a workflow, choose **Explain latest changes** to ask about new activity. If a fix is needed, ask for a before and after comparison with the same input.
 4. To change the existing Task, choose **Review changes**. Check the Task name, enabled state and exact script diff. **Apply changes** saves that version. Decline to leave it alone. A changed Task needs a new review.
 5. Choose **End investigation** when you’re done. A session lasts up to 30 minutes. Check the expiry shown in the panel.

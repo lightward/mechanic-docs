@@ -32,7 +32,7 @@ Try **Auto-tag a customer's first order** from the task library.
 1. Search for **first order**, open the task and choose **Set up task**. If you need help, choose **Ask Mechanic about setup**. You can edit the question before sending it.
 2. Enter `First order` in **Order tag to add**. Review **Preview** to see the proposed action. A preview doesn’t change any orders.
 3. Leave **Enabled** on and save when you’re ready to tag future first orders. To save without turning the task on, switch **Enabled** off first. If Shopify permissions are missing, review them before expecting the task to run.
-4. After a new order comes in, choose **View task events** and open the event. Check the task run and its actions. For a customer's first order, check the tag on the order in Shopify. For a returning customer, a successful run with no tagging action is expected.
+4. After a new order comes in, choose **View task events** and open the event. Check the task run and its actions, or [ask what happened](ask-mechanic.md#did-my-task-do-what-i-expected). For a customer's first order, check the tag on the order in Shopify. For a returning customer, a successful run with no tagging action is expected.
 
 On a saved task, open **How to check a run** for guidance. Some tasks wait for a schedule or an event. Others have a **Run task** button that can make real changes.
 
