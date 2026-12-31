@@ -1,28 +1,48 @@
 ---
-description: Create, edit, and test Mechanic tasks — configure options in Basic mode or write Liquid code in Advanced mode.
+description: Configure a task, edit Liquid code, or build and test a task with your own AI. Use Ask Mechanic for help in the app.
 ---
 
 # Task editor
 
-The task editor is where you configure and write Mechanic [tasks](../core/tasks/). It has two modes: **Basic** for adjusting a task's settings, and **Advanced** for editing code, testing with preview events, and managing runtime behavior.
+Choose **Configure** to adjust a task’s options or **Edit code** to work on its Liquid, subscriptions, preview events and runtime settings. The page header shows the action that switches views. If space is tight, look under **More actions**.
 
-Switch between modes using the **Advanced/Basic mode** toggle in the page actions menu. You can set your default in [Settings](settings.md).
+Mechanic remembers your choice for saved tasks and tasks from the [task library](../resources/task-library/). You can also set your preference in [Settings](settings.md#user). A new blank task always opens in the code editor.
 
-{% hint style="info" %}
-If you're using tasks from the [task library](../resources/task-library/) and only need to adjust their settings, Basic mode is all you need. Advanced mode is for writing or editing task code.
-{% endhint %}
+## Build with AI
 
-## Basic mode
+When available, choose **Build with AI** above the library on **Add task** or beside **Code** in the task editor. Opening it doesn’t send anything.
 
-<figure><img src="../.gitbook/assets/basic_task_mechanic.jpg" alt="The task editor in Basic mode, showing options and documentation"><figcaption></figcaption></figure>
+* **Use your own AI (recommended for developers)** is selected by default. Use Claude Code, Codex, Gemini CLI or another coding tool that can run terminal commands. [Set up the CLI and skills](../resources/tutorials/build-a-task-with-claude-code-or-codex.md) and choose **Copy prompt**. Paste it into your coding tool in a private project. It includes the shop domain and, for a saved task, its ID. Unsaved edits stay in the browser. Pulling a task can put its code and settings on disk.
+* **Ask Mechanic** lets you get help inside the app. Edit the suggested prompt and choose **Send to Ask Mechanic** to start a new chat. The editor doesn’t attach your task code or settings automatically.
 
-Basic mode displays the task's settings and documentation, with no code visible. Use it to configure a task's [options](../core/tasks/options/) — the fields that control how the task behaves (e.g., which tag to apply, which email to send to).
+Review any personal connection in Shopify. It grants access to private event history and direct publishing for up to 24 hours. The starter prompt asks for local changes and tests only. To [debug a failed event](../resources/tutorials/debug-a-task-with-claude-code-or-codex.md), start from the event instead.
 
-## Advanced mode
+<a id="basic-mode"></a>
 
-<figure><img src="../.gitbook/assets/advanced_task_mechanic.jpg" alt="The task editor in Advanced mode, showing the code tab with subscriptions, Liquid editor, options sidebar, and preview"><figcaption></figcaption></figure>
+## Configure
 
-Advanced mode provides a tabbed editor with a sidebar showing **Options** and a live **Preview** of the actions your task will perform based on your code.
+<figure><img src="../.gitbook/assets/basic_task_mechanic.jpg" alt="The configuration view, showing options and documentation"><figcaption></figcaption></figure>
+
+This view shows the settings and documentation for a task. Use it to configure a task's [options](../core/tasks/options/) — the fields that control how the task behaves (e.g., which tag to apply, which email to send to).
+
+### Set up your first task without code
+
+Try **Auto-tag a customer's first order** from the task library.
+
+1. Search for **first order**, open the task and choose **Set up task**. If you need help, choose **Ask Mechanic about setup**. You can edit the question before sending it.
+2. Enter `First order` in **Order tag to add**. Review **Preview** to see the proposed action. A preview doesn’t change any orders.
+3. Leave **Enabled** on and save when you’re ready to tag future first orders. To save without turning the task on, switch **Enabled** off first. If Shopify permissions are missing, review them before expecting the task to run.
+4. After a new order comes in, choose **View task events** and open the event. Check the task run and its actions, or [ask what happened](ask-mechanic.md#did-my-task-do-what-i-expected). For a customer's first order, check the tag on the order in Shopify. For a returning customer, a successful run with no tagging action is expected.
+
+On a saved task, open **How to check a run** for guidance. Some tasks wait for a schedule or an event. Others have a **Run task** button that can make real changes.
+
+<a id="advanced-mode"></a>
+
+## Edit code
+
+<figure><img src="../.gitbook/assets/advanced_task_mechanic.jpg" alt="The code editor, showing the code tab with subscriptions, Liquid editor, options sidebar, and preview"><figcaption></figcaption></figure>
+
+Changing the code of a library task makes your copy a [custom task](../custom-help.md). The code editor has tabs and a sidebar showing **Options** and a live **Preview** of the actions your task will perform based on your code.
 
 ### Code tab
 
@@ -79,7 +99,7 @@ The actions menu in the page header includes:
 * **Export** — copy this task as JSON. Learn more in [Import and export](../core/tasks/import-and-export.md).
 * **Duplicate** — create a copy of the task
 * **Versions** — view and restore previous versions of the task
-* **Advanced mode / Basic mode** — switch between editor modes
+* **Edit code** or **Configure** switches views. Older instructions call these Advanced and Basic mode.
 
 ## Running a task
 

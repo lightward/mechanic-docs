@@ -30,7 +30,11 @@ Staff with access to a Task in Mechanic can confirm sharing it in a new chat eve
 
 Optional [automation access](../../app/ask-mechanic.md) starts off. The shop owner can enable automatic lookups of one saved Task, Form or Function by exact name in ordinary chat, CLI and MCP. Mechanic can then share a summary of its structure with Claude. These summaries exclude scripts, configured values, submissions, event data and run history. Turning access off blocks future automatic lookups by name. It cannot withdraw information already sent.
 
-Connected CLI and MCP tools can request the same summaries with this permission. Your chosen AI client may receive the results under its own data practices. The setting does not change the permissions of an existing Mechanic API token.
+A [temporary investigation](../../app/ask-mechanic.md#investigate-a-failed-event) has its own approval. In Ask Mechanic, event IDs, topics, Task names, run details and sample data can go to Anthropic. In Claude Code, Codex or another connected tool, results go to the client you use. Depending on your selections, results can include Task code, logs, action results and draft test output. Tests using recorded events or current Shopify data can reveal customer information. Ending the session stops further access through that session. It does not remove copies already shared.
+
+A [personal CLI connection](../mechanic-cli.md#choose-shop-access) gives the connected device access to retained events across the shop, including event data, logs and action results that can contain customer information. It also allows Task publishing. An AI tool using that connection can receive this information without another prompt for each event. Only connect tools you trust. Disconnecting stops future access through that connection. It cannot recall information a tool has already received. Shop API tokens cannot read event history and must be revoked separately.
+
+With automation access enabled, connected CLI and MCP tools can request the same summaries by exact name. Your chosen AI client may receive the results under its own data practices. The setting does not change the permissions of an existing Mechanic API token.
 
 The assistant on the public documentation site answers from public material. It cannot inspect your shop. If you use it, we send what you submit and relevant context to Anthropic. Mechanic can retain public documentation questions, answers and feedback for up to 120 days to help improve the documentation. Avoid including private shop or customer information.
 

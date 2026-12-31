@@ -4,6 +4,8 @@ description: "Use AI tools to write, preview, diff, and publish Shopify automati
 
 # 🤖 Using AI with Mechanic
 
+Using Claude Code, Codex, Gemini CLI or another coding tool? [Build and test a wholesale order alert](resources/tutorials/build-a-task-with-claude-code-or-codex.md) or [investigate a failed Task by event ID](resources/tutorials/debug-a-task-with-claude-code-or-codex.md).
+
 {% hint style="info" %}
 Open [Ask Mechanic](app/ask-mechanic.md) inside the app for help from Claude by Anthropic. Ask on Learn for answers with public documentation links. The public assistant has no connection to your shop.
 
@@ -27,7 +29,7 @@ Mechanic support covers the platform and tasks from the [task library](resources
 
 Choose **Chat** or **Terminal** to describe a Task, Form or Function. Ask for examples that should pass and examples that should fail, then check the results before saving. For example, “Draft a repair request Form and test what happens when the order number is missing.”
 
-Choose **Show my Tasks** to browse privately inside Mechanic. Confirm one Task to share its saved structure in a fresh chat, even with [Automation access](app/ask-mechanic.md) off. This setting lets the shop owner enable automatic lookups by exact name in ordinary chat, CLI and MCP. It starts off. Anything you type, paste or include with a question can still go to Claude. Keep personal data and credentials out of examples. Ask cannot inspect event payloads or run history.
+Choose **Show my Tasks** to browse privately inside Mechanic. Confirm one Task to share its saved structure in a fresh chat, even with [Automation access](app/ask-mechanic.md) off. This setting lets the shop owner enable automatic lookups by exact name in ordinary chat, CLI and MCP. It starts off. Anything you type, paste or include with a question can still go to Claude. Keep personal data and credentials out of examples. An ordinary question about an event shares only its topic if you choose to include it. [Investigating a failure](#investigate-a-failed-event) requires separate approval.
 
 For a cart or checkout rule in Mechanic, give an external assistant the schema from the builder, then import and test its draft in Mechanic. [Write a Function with your AI assistant](resources/tutorials/write-a-function-with-ai.md).
 
@@ -35,15 +37,42 @@ For a cart or checkout rule in Mechanic, give an external assistant the schema f
 
 The **[Mechanic CLI](platform/mechanic-cli.md)** gives AI and agent workflows a safe local loop: pull task files, edit them in a repo, preview local changes, review diffs, and publish intentionally. Use it when an assistant is making changes that should be checked before they reach Mechanic.
 
-The [MCP server](platform/mcp.md) searches public guides and library Tasks locally. Starting with MCP 0.3.0, these copies update automatically by default. The CLI and MCP include offline writing guides and local Form and Function checks. The CLI can list and pull your shop’s Tasks with an API token. The optional summary tools in both clients use the same owner setting as Ask Mechanic. Check the [CLI](platform/mechanic-cli.md#optional-automation-summaries) and [MCP](platform/mcp.md#optional-automation-summaries) version requirements first.
+The [MCP server](platform/mcp.md) searches public guides and library Tasks locally. Starting with MCP 0.3.0, these copies update automatically by default. The CLI and MCP include offline writing guides and local Form and Function checks. For a local project, choose [how to connect](platform/mechanic-cli.md#choose-shop-access) before pulling Tasks. The optional summary tools in both clients use the same owner setting as Ask Mechanic. Check the [CLI](platform/mechanic-cli.md#optional-automation-summaries) and [MCP](platform/mcp.md#optional-automation-summaries) version requirements first.
 
-For the best results, use all three where they fit: the MCP server for research and reference, Agent Skills for writing code, and the CLI for previewing, diffing, and publishing local task files.
+For day-to-day Task work, start with the CLI and personal Shopify sign-in. Skills can guide your assistant. MCP is optional.
 
 The **[Shopify Dev MCP Server](platform/shopify-dev-mcp.md)** is also worth adding — it gives your AI assistant direct access to Shopify's GraphQL schema and query validation.
 
 If you're working in Shopify Admin, the **[Sidekick skill](platform/sidekick.md)** brings Mechanic task-writing expertise directly into Shopify's built-in AI assistant.
 
 ***
+
+<a id="build-a-task-from-claude-code-or-codex"></a>
+
+## Build a Task with your own AI
+
+Use the [Mechanic CLI](platform/mechanic-cli.md#set-up-a-local-task-project). Have your assistant run `mechanic start --shop example.myshopify.com --json` with your shop domain. Check the Shopify link before granting private history and publishing access. Then give it a rule and an example that should do nothing.
+
+> When a new wholesale order totals at least $500 USD, email ops@example.invalid with the order number. Skip cancelled orders. Show me what happens at $500 and $499.99. Don’t save or send anything.
+
+Check the proposed recipient, subject and action counts. A successful preview does not deliver an email. When you’re satisfied, choose one way to save.
+
+* **Stay in your editor.** Ask for the [publish plan](platform/mechanic-cli.md#check-the-publish-plan). If it looks right, tell your assistant to publish just that Task with your existing write access.
+* **Review in Shopify.** With a personal CLI connection, ask for a [new Task review link](platform/mechanic-cli.md#review-a-new-task-in-shopify). Check the request name, tests, Liquid and settings. Choose **Save disabled** or **Decline**.
+
+Both paths create new Tasks disabled. Enable the Task separately when you’re ready. The review link is optional and does not remove direct publishing rights. For existing Tasks, check whether they’re enabled before applying a change.
+
+## Investigate a failed event
+
+Open the event in Mechanic. If investigations are available for your shop, choose **Ask why this failed** to stay in [Ask Mechanic](app/ask-mechanic.md#investigate-a-failed-event), or **Copy prompt for Claude Code or Codex** to [work in your editor](platform/mechanic-cli.md#investigate-an-event). Review what you’re sharing before you start.
+
+> Why didn’t the wholesale team get an email for this order? Follow the related events. Show me where it stopped and what you can prove. Test a fix for guest and registered buyers. A retail order should send nothing. Stop at the diff.
+
+Look for the failed step, the evidence and any unanswered questions. A pending email action doesn’t establish delivery. Compare the original and proposed scripts on the same examples. A test shows what the Task would request. It sends no email.
+
+If you want the fix, review the exact script change in Shopify. Applying it to an enabled Task affects future runs immediately. It won’t retry the failed order.
+
+For a pattern across many orders, ask [why a Task has been failing this week](platform/mechanic-cli.md#why-has-a-task-been-failing-this-week). A personal connection gives that device access to private event history and Task publishing. Choose a temporary investigation when you only need one workflow.
 
 ## Tips for working with AI
 

@@ -4,13 +4,39 @@ description: Use Mechanic API tokens with the v1 API for trusted scripts, agents
 
 # API tokens and sync endpoints
 
-Mechanic API tokens authenticate v1 API workflows for one shop. They are used by the [Mechanic CLI](mechanic-cli.md), and may also be used by trusted scripts, agents, and CI jobs that need direct HTTP access to tasks, Function drafts, shop status, incoming webhook topics, Shopify API deprecation visibility, and [globals and secrets](globals-and-secrets.md).
+The [Mechanic CLI](mechanic-cli.md) calls the same v1 HTTP API that you can use from your own client. The CLI also manages local files, signs you in through Shopify, checks previews and shows diffs.
 
-{% hint style="info" %}
-The CLI is the recommended client. It wraps this API with local task validation, content hashes, idempotency keys, preview commands, diff output, and safer publish flows. Direct HTTP use is for CLI-compatible automation, not a broad public API platform.
-{% endhint %}
+**Already using a shop API token?** Your scripts and CI can keep using it. It does not grant event access. For a tool you use personally, sign in through Shopify alongside the existing token. Keep the credentials separate. Use the personal connection for event requests and never retry a denied event read with the shop token.
+
+## Personal sign-in from a local client
+
+On shops with connected access enabled, a trusted local application can request its own personal connection without installing the CLI. This grants **private event history and direct Task publishing** for up to 24 hours. Ask the person to approve only if they trust the client with both. For a single failure, prefer a [limited investigation](mechanic-cli.md#investigate-an-event).
+
+Use HTTPS at `https://api.mechanic.dev`. Include `X-Mechanic-Shop-Domain: example.myshopify.com` on every request, replacing the example with the intended shop. Do not forward credentials on redirects.
+
+1. Send `POST /v1/cli/start` with `Content-Type: application/json` and the body `{"operation":"connect","review_link":true}`. The first request needs no token. Keep the returned `ticket` private.
+2. Show the person the returned `phrase` and a link to `https://admin.shopify.com/store/example/apps/mechanic/connect/<review_id>`. Use the shop handle and returned review ID. Ask them to verify the shop, account, request name and permissions in Shopify within five minutes. Opening the link grants nothing.
+3. After approval, send `POST /v1/cli/collect` with the ticket as the bearer credential. If `pending` is true, wait for the decision. On success, store `result.token` securely and respect `result.expires_at`. The ticket can only collect the result once.
+4. Use that personal credential as the bearer for `GET /v1/auth/verify` and event requests. The app’s Shopify session and credentials saved by the CLI stay private to those clients.
+5. To renew, repeat the approval with the previous personal credential on the start request. Never substitute a shop token on denial. To disconnect, use `DELETE /v1/cli/device` with the personal credential.
+
+### Read events
+
+| Request | Result |
+| --- | --- |
+| `GET /v1/events/history` | Retained events for the past seven days by default. |
+| `GET /v1/events/history?task_id=<id>` | The Task’s runs. Pass ISO timestamps with time zones in `since` and `until` to choose the range. |
+| `GET /v1/events/trace?event_id=<id>` | Related events, runs and failures. |
+| `GET /v1/events/<id>/logs` or `GET /v1/events/<id>/data` | Recorded logs or event input. |
+| `GET /v1/events/results/<id>?kind=action` | A completed action result. Use `kind=task` for a Task run. |
+
+History pages return `rows`. Keep the returned time range and Task ID fixed and pass `next_cursor` as `cursor` until it is empty. Only request private data needed to answer the question. Keep tickets, credentials, event data and results out of logs. Older connections may need a fresh approval for history.
+
+Personal credentials work on selected endpoints. For unattended sync, globals, secrets and Function workflows, keep using the shop credentials described below.
 
 ## API tokens
+
+For a failed run, use [an event investigation](mechanic-cli.md#investigate-an-event). A shop token can’t retrieve event history or grant access to live draft tests. Removing a staff account doesn’t revoke a shared token. Revoke any tokens that person could still use and update the affected integrations.
 
 Create API tokens in the Mechanic app at **Settings > API tokens**.
 
@@ -54,19 +80,17 @@ curl https://api.mechanic.dev/v1/auth/verify \
   -H "X-Mechanic-Shop-Domain: example.myshopify.com"
 ```
 
-For local CLI use, store the token outside the project with:
+For a trusted automation project that needs a shop token, use the masked prompt in a local fish terminal.
 
-```bash
-mechanic auth login
+```fish
+mechanic auth login --shop-token
 ```
 
 For CI jobs, store the token as a secret named `MECHANIC_API_TOKEN` and expose it to the job environment. Avoid typing raw tokens into shared shell commands, where history or process listings may expose them.
 
 ## Endpoints
 
-This API is intentionally narrow. It covers task sync, task preview, Function drafts and publication, shop queue
-status, incoming webhook topics, Shopify API deprecation visibility, and shop globals and secrets for the authenticated shop. Use
-direct HTTP only for trusted automation that can safely store a shop API token.
+The following endpoints are available to shop tokens, subject to shop features and permissions.
 
 | Method | Path | Purpose |
 | --- | --- | --- |

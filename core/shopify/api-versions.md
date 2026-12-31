@@ -31,7 +31,7 @@ deprecations will be shown above the main task list in Mechanic.
 
 <figure><img src="../../.gitbook/assets/Screenshot 2023-09-02 at 5.05.59 PM.png" alt=""><figcaption></figcaption></figure>
 
-Deprecation details are available in the advanced task editor, in the Runtime tab.
+Deprecation details are available on the **Runtime** tab of the code editor.
 
 <figure><img src="../../.gitbook/assets/Screenshot 2023-09-02 at 5.09.01 PM.png" alt=""><figcaption></figcaption></figure>
 

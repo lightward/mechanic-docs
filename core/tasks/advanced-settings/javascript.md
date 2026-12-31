@@ -40,7 +40,7 @@ To test a task, open your storefront outside the theme editor and check its beha
 
 ## Write task JavaScript
 
-Use the task editor's **JavaScript for Online Storefront** field. In the advanced task editor, open the **JavaScript** tab. The code stays in the task; you don't need to paste it into your theme.
+Use the task editor's **JavaScript for Online Storefront** field. In the code editor, open the **JavaScript** tab. The code stays in the task; you don't need to paste it into your theme.
 
 You can use Liquid to include data from the store or the task's options. Mechanic renders that Liquid before delivering the JavaScript to the storefront.
 

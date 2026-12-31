@@ -43,6 +43,8 @@
     * [Auto-tag customers by sales channel](resources/video-walkthroughs/auto-tag-customers-by-sales-channel.md)
     * [Creating products in bulk](resources/video-walkthroughs/creating-products-in-bulk.md)
   * [Your first custom task](resources/tutorials/your-first-custom-task.md)
+  * [Build a Task with your own AI](resources/tutorials/build-a-task-with-claude-code-or-codex.md)
+  * [Debug a Task with Claude Code or Codex](resources/tutorials/debug-a-task-with-claude-code-or-codex.md)
   * [Creating a Mechanic webhook](resources/tutorials/creating-a-mechanic-webhook.md)
   * [Practicing writing tasks](resources/tutorials/practicing-writing-tasks.md)
   * [Triggering tasks from a contact form](resources/tutorials/triggering-tasks-from-a-contact-form.md)
