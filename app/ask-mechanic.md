@@ -24,6 +24,14 @@ Mechanic support covers the platform and tasks from the [task library](../resour
 * "What integrations does Mechanic support?"
 * "Find a task that auto-tags orders by discount code"
 
+## Find and set up a library task
+
+Describe the result you want in your own words, like “Mark orders from first-time shoppers.” If a library search returns no matches, choose **Ask Mechanic to find a match**. Review the suggested question, which includes your search, then send it when you’re ready.
+
+Choose **Ask Mechanic about setup** in **Configure** for help with the options and preview. The question can include the public library task’s name. It doesn’t copy your settings or code. If you already have an unfinished question, you’ll keep it.
+
+After saving, open **How to check a run**. Choose **View task events** to see what happened, or **Ask Mechanic for help** to learn how to read the results. [Walk through a first order tagging example](task-editor.md#set-up-your-first-task-without-code).
+
 ## Build a task
 
 Choose **Build with AI** on **Add task** or beside **Code** in the [task editor](task-editor.md#build-with-ai) when available. Choose **Ask Mechanic**, edit your prompt and select **Send to Ask Mechanic**. This starts a new chat. To work in your own editor, leave **Use your own AI** selected and choose **Copy prompt**.
