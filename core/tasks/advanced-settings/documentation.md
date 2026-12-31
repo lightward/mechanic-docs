@@ -6,11 +6,11 @@ Task documentation is shown to the user below the task's [**options**](../option
 
 ## Adding documentation
 
-Task documentation may be managed in Advanced mode.
+Choose **Edit code** and open **Docs & Tags** to edit the documentation.
 
 ![](<../../../.gitbook/assets/Screen Shot 2022-04-01 at 7.20.38 PM.png>)
 
-In Basic mode, documentation is displayed below the task options.
+Choose **Configure** to see the documentation below the task options.
 
 ![](<../../../.gitbook/assets/Screen Shot 2022-04-01 at 7.21.15 PM.png>)
 

@@ -24,6 +24,8 @@ Choose `mechanic-cli` and `mechanic-task-writer`. Open that folder in a new Clau
 
 ## Connect through Shopify
 
+If **Build with AI** appears on **Add task**, choose **Claude Code or Codex** and copy the prompt into your project. It already includes your shop domain. When the assistant asks what to build, use the [wholesale alert example](#describe-the-rule-and-the-exceptions) below. You can also start manually.
+
 Connected tools must be available for your shop. In an existing project ask the assistant to run `mechanic start --json`. For a new project, replace the example domain in this prompt.
 
 ```text

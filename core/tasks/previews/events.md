@@ -10,7 +10,7 @@ For example, a workshop needs an email when a paid order from Shopify POS includ
 
 ## Configuration
 
-1. Open a task in the [task editor](../../../app/task-editor.md) and switch to **Advanced mode**.
+1. Open a task in the [task editor](../../../app/task-editor.md) and choose **Edit code** if the tabs are hidden.
 2. In **Code**, check the task’s [subscriptions](../subscriptions.md). Open **Preview events**.
 3. Under **Create a preview event**, choose a topic to start from a sample, or choose **(blank)** to supply your own.
 4. Give each case a description, topic and data. Choose an **Expected outcome** if you want Mechanic to check it.

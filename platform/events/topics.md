@@ -8,7 +8,7 @@ Mechanic supports a variety of [**event topics**](../../core/events/topics.md), 
 
 This page lists built-in topics by domain. You can also subscribe to topics that belong to your shop.
 
-In the task editor, open **Advanced mode** → **Code** → [**Add subscription**](../../core/tasks/subscriptions.md#add-a-subscription). Search by name or topic, or type a topic directly into **Subscriptions**.
+In the task editor, choose **Edit code** → **Code** → [**Add subscription**](../../core/tasks/subscriptions.md#add-a-subscription). Search by name or topic, or type a topic directly into **Subscriptions**.
 
 * [ShopifyQL events](shopifyql.md) trigger tasks with Shopify Analytics. For example, run a task when today’s sales reach $5,000. See [an example topic](#shopifyql-events).
 * [Mechanic webhooks](../webhooks.md) and [custom Shopify webhooks](../shopify/custom-webhooks.md) use topics you choose for your shop.

@@ -33,6 +33,6 @@ and automation.
 
 ## Changing versions
 
-The selector for a task's Shopify API version is available in Advanced mode, below the task code area.
+The selector for a task’s Shopify API version is on the **Runtime** tab. Choose **Edit code** if the tabs are hidden.
 
 ![](<../../.gitbook/assets/Screen Shot 2022-04-01 at 7.19.33 PM.png>)

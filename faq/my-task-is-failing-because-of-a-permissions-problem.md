@@ -1,6 +1,6 @@
 # My task is failing because of a permissions problem. Why?
 
-Find the scope named in Shopify’s error message, then open your task in **Advanced mode → Permissions**. Preview the task first if you've edited it.
+Find the scope named in Shopify’s error message, then open your task in **Edit code → Permissions**. Preview the task first if you've edited it.
 
 * If the scope is **Missing** or **Not requested**, [review the task's permissions](../core/tasks/permissions.md#review-task-permissions). A task can still have a **Run task** button while access is missing. Only runs that need that access are affected.
 * If the scope is absent, the preview might have skipped the code that needs it. [Use a preview event to demonstrate the missing scope](how-do-i-add-a-shopify-access-scope-to-my-task.md#debugging-steps).

@@ -16,7 +16,7 @@ The Settings page is organized into sections, accessed from the sidebar on the l
 
 ## User
 
-* **Use the task editor’s Advanced mode by default** — open the [task editor](task-editor.md) in Advanced mode (for editing code) instead of Basic mode (for adjusting settings)
+* **Open tasks in the code editor by default** controls which [task editor](task-editor.md) view opens. Choosing **Configure** or **Edit code** on a saved or library task updates this preference. Blank tasks always open in the code editor.
 * **Show shop identity banner** — display a banner identifying the current shop (helpful when managing multiple stores)
 * **Use dark theme for code editor** — apply a dark theme to all code editors in the app
 

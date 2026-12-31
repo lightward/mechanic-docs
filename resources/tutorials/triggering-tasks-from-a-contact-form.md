@@ -49,7 +49,7 @@ First things first: we're going to make sure of the element ID, for our contact 
 
 Next, we're going to write some JavaScript that listens for the`submit` event of this form – functionally, this means that we're going to wire up some code to run when the form is submitted. The goal: to jump in when the form is submitted, send the form data to our webhook (which will then trigger our Mechanic task), and then allow the form to submit as usual. This way, we add Mechanic functionality without disabling the form's existing behavior.
 
-Let's get started on our JavaScript. In the advanced task editor, open the **JavaScript** tab and find **JavaScript for Online Storefront**. This is where we'll add the code that runs on our shop frontend.
+Let's get started on our JavaScript. In the code editor, open the **JavaScript** tab and find **JavaScript for Online Storefront**. This is where we'll add the code that runs on our shop frontend.
 
 After saving the task with JavaScript and leaving it enabled, complete theme setup if Mechanic prompts you: click **Enable Mechanic in your theme**, make sure Mechanic's **Online store JavaScript** is turned on under **App embeds**, and click **Save** in the theme editor. Return to Mechanic to confirm setup. This setting serves all your enabled tasks that use storefront JavaScript, so you won't need to repeat it if it's already enabled in your published theme. [See the setup guide](../../core/tasks/advanced-settings/javascript.md#enable-mechanic-in-your-theme).
 

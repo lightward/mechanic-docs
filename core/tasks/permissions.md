@@ -11,7 +11,7 @@ A Shopify access scope is permission to do something in your store. For example,
 
 On the dashboard, Mechanic names the features that need access and counts affected **enabled** tasks. Look for **Permissions required** beside a task. **Run task** can still be available because the code that needs a permission might only run for some events.
 
-Open the task in [Advanced mode](../../app/task-editor.md#advanced-mode), preview your changes and choose **Permissions**. Check the status beside each scope.
+In the [code editor](../../app/task-editor.md#edit-code), preview your changes and choose **Permissions**. Check the status beside each scope.
 
 | Status | What to do |
 | --- | --- |
