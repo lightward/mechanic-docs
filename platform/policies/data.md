@@ -43,20 +43,19 @@ To learn more, see [Maximum wait](../../core/runs/concurrency.md#maximum-wait).
 
 When a task starts a [Shopify bulk operation](../../core/shopify/bulk-operations.md), Mechanic waits for Shopify to finish it, and then sends the result to the task.
 
-Mechanic may keep the event that started a bulk operation for up to 35 days after the Shopify action was performed, so that the result can be delivered. This applies even if the event is otherwise complete. After 35 days, the usual 15 day rule applies, and a result that arrives later is not delivered.
+Mechanic may keep the event that started a bulk operation, and that event's parent events, until 35 days after the Shopify action was performed, so that the result can be delivered. This applies even if the event is otherwise complete. After that, the usual 15 day rule applies, and a result that arrives later may not be delivered.
 
 ### Inactive accounts
 
-A Mechanic account is inactive when any of the following is true:
+A Mechanic account is inactive when either of the following is true:
 
 * Mechanic has been uninstalled from the store
 * The Mechanic account is suspended (for example, when a trial period has ended)
-* The store's Shopify plan is frozen or cancelled
 
 While an account is inactive, Mechanic does not perform its runs.
 
 * When Mechanic is uninstalled, waiting runs are cancelled.
-* When an account is suspended, or the store's Shopify plan is frozen or cancelled, waiting runs are held for up to 15 days. If the account becomes active again in that time, the held runs are performed.
+* When an account is suspended, waiting runs are held for up to 15 days. If the account becomes active again in that time, the held runs are performed.
 
 When an account has been inactive for more than 15 days:
 
@@ -113,7 +112,7 @@ If the account becomes active again, Mechanic processes new events as usual. Eve
 2. Shopify sends Mechanic an order creation event. Mechanic records the event, and holds its run.
 3. 10 days later, the store owner subscribes. The account is active again, and the held run is performed.
 
-If the store owner had not subscribed, then 15 days after the account was suspended, Mechanic would cancel the held run. 15 days after that, Mechanic would delete the event.
+If the store owner had not subscribed, Mechanic would not perform the held run. Once the account had been suspended for more than 15 days, and the event's latest activity was more than 15 days old, Mechanic would delete the event.
 
 #### A run that waits more than 30 days
 
