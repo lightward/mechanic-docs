@@ -20,11 +20,13 @@ Related FAQ: [Can my Mechanic concurrency limit be raised?](../../faq/can-my-mec
 
 ## Maximum wait
 
-A run that has waited in the queue for more than 30 days is cancelled without running. The wait is counted from the time the run was due, so a run [scheduled](scheduling.md) for a future date is not affected until 30 days after that date.
+A run that has waited in the queue for more than 30 days, or the limit set for your account, is cancelled without running. The wait is counted from the time the run was due, so a run [scheduled](scheduling.md) for a future date is not affected until 30 days after that date.
 
-A cancelled run is shown as failed, with a message that says it was cancelled after waiting more than 30 days. It can be [retried](retries.md) while its event is still listed.
+A cancelled run is shown as failed, with a message that says it was cancelled after waiting more than 30 days. It can be [retried](retries.md) while its event is still listed. A retried run joins the back of the queue, and its 30 days start again.
 
-A queue reaches this limit only when it has been more than 30 days behind. If your queue is falling behind, see the advice at the top of this page.
+Runs that were already more than 45 days late when this limit was introduced are removed without being run. This does not apply to a run that is within a longer limit set for your account.
+
+A queue reaches this limit when it is more than 30 days behind, or when an account becomes active again after its runs were held. If your queue is falling behind, see the advice at the top of this page.
 
 For how this affects data retention, see [Runs that wait more than 30 days](../../platform/policies/data.md#runs-that-wait-more-than-30-days).
 

@@ -33,9 +33,11 @@ The content of event data varies based on the tasks configured for your Mechanic
 
 ### Runs that wait more than 30 days
 
-A run that has waited in the queue for more than 30 days is cancelled without running. The wait is counted from the time the run was due, so a run scheduled for a future date is not affected until 30 days after that date.
+A run that has waited in the queue for more than 30 days, or the limit set for your account, is cancelled without running. The wait is counted from the time the run was due, so a run scheduled for a future date is not affected until 30 days after that date.
 
 A cancelled run counts as failed. Its event is deleted 15 days after the event is complete, like any other event.
+
+Runs that were already more than 45 days late when this limit was introduced are removed without being run. This does not apply to a run that is within a longer limit set for your account.
 
 To learn more, see [Maximum wait](../../core/runs/concurrency.md#maximum-wait).
 
@@ -55,7 +57,7 @@ A Mechanic account is inactive when either of the following is true:
 While an account is inactive, Mechanic does not perform its runs.
 
 * When Mechanic is uninstalled, waiting runs are cancelled.
-* When an account is suspended, waiting runs are held for up to 15 days. If the account becomes active again in that time, the held runs are performed.
+* When an account is suspended, waiting runs are held for up to 15 days. If the account becomes active again in that time, the held runs are performed, except for a run that was due more than 30 days ago.
 
 When an account has been inactive for more than 15 days:
 
@@ -65,6 +67,10 @@ When an account has been inactive for more than 15 days:
 * Events are deleted 15 days after their latest activity, whether or not they are "complete".
 
 If the account becomes active again, Mechanic processes new events as usual. Events that were deleted while the account was inactive are not restored.
+
+A held run that was due more than 30 days ago is cancelled when the account becomes active again. This is the same rule as in [Runs that wait more than 30 days](#runs-that-wait-more-than-30-days): the time an account spends inactive counts toward the wait. It applies when Mechanic is installed again after it was uninstalled, and when a suspension ends.
+
+It also applies to a store whose Shopify plan was frozen or cancelled. While a store's Shopify plan is frozen or cancelled, Mechanic holds the store's runs. When the plan is reopened, Mechanic performs the held runs, except for a run that was due more than 30 days ago, which is cancelled.
 
 ### Examples
 
