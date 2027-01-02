@@ -18,6 +18,18 @@ Each store's Mechanic account has a fixed run queue size. This limit controls ho
 Related FAQ: [Can my Mechanic concurrency limit be raised?](../../faq/can-my-mechanic-concurrency-limit-be-raised.md)
 {% endhint %}
 
+## Maximum wait
+
+A run that has waited in the queue for more than 30 days, or the limit set for your account, is cancelled without running. The wait is counted from the time the run was due, so a run [scheduled](scheduling.md) for a future date is not affected until 30 days after that date.
+
+A cancelled run is shown as failed, with a message that says it was cancelled after waiting more than 30 days. It can be [retried](retries.md) while its event is still listed. A retried run joins the back of the queue, and its 30 days start again.
+
+An [event run](./) that was due before November 17, 2026 (UTC) and is still waiting is not run, and it is not cancelled. This does not apply to an event run that is within a longer limit set for your account. A task run or an action run that has waited more than the limit is cancelled, however long it has waited.
+
+A queue reaches this limit when it is more than 30 days behind, or when an account becomes active again after its runs were held. If your queue is falling behind, see the advice at the top of this page.
+
+For how this affects data retention, see [Runs that wait more than 30 days](../../platform/policies/data.md#runs-that-wait-more-than-30-days).
+
 ## Tips
 
 * Use GraphQL to query Shopify, to keep your data usage efficient. (To learn more, see [Interacting with Shopify](../shopify/).)

@@ -5,7 +5,7 @@ Sort of! Let's review how Mechanic's data retention works, first:
 {% hint style="info" %}
 * An event and its related task and action runs are deleted/expunged 15 days after the event is considered "complete".
 * An event is "complete" when both of the following are true:
-  * The event's task and action runs are complete (i.e. they've been run cancelled)
+  * The event's task and action runs are complete (i.e. they've succeeded, failed, or been cancelled)
   * The next five generations of child events are considered "complete"
 
 This is an abbreviated summary! See the rest of the details here: [Retention of events](../platform/policies/data.md#retention-of-events)
@@ -14,6 +14,8 @@ This is an abbreviated summary! See the rest of the details here: [Retention of 
 The 15 day period is fixed. We don't support different retention periods for specific Mechanic accounts, whether longer or shorter.
 
 However, you can manually increase the retention period by generating child events with [Event actions](../core/actions/event.md). By scheduling a child event for the future, you can prevent the parent event from being deleted until 15 days after that child event is performed. This gives you a measure of control over data retention at the event level – something that isn't available at the shop level.
+
+A child event that is scheduled for the future is not affected by the [30 day maximum wait](../core/runs/concurrency.md#maximum-wait) until 30 days after its scheduled time.
 
 This approach doesn't work for decreasing the retention period, naturally. This means that the 15 day retention period is a practical minimum, but not a practical maximum.
 
