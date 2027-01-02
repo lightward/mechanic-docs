@@ -109,6 +109,23 @@ For a description of when each topic fires, see [Shopify's webhook documentation
 
 Need metaobject events, metafield filters, customized payloads, or custom routing? See [Advanced Shopify topic notes](#advanced-shopify-topic-notes).
 
+* shopify/batch/action\_completed
+* shopify/batch/action\_created
+* shopify/batch/closed
+* shopify/batch/created
+* shopify/batch/deleted
+* shopify/batch/item\_added
+* shopify/batch/item\_moved
+* shopify/batch/item\_removed
+* shopify/batch/item\_transferred
+* shopify/batch/item\_unverified
+* shopify/batch/item\_verified
+* shopify/batch/renamed
+* shopify/batch/reopened
+* shopify/batch/step\_assigned
+* shopify/batch/step\_unassigned
+* shopify/batch\_workflow/created
+* shopify/batch\_workflow/version\_published
 * shopify/carts/create
 * shopify/carts/update
 * shopify/channels/delete
@@ -193,6 +210,12 @@ Need metaobject events, metafield filters, customized payloads, or custom routin
 * shopify/fulfillment\_orders/split
 * shopify/fulfillments/create
 * shopify/fulfillments/update
+* shopify/inventory\_counts/canceled
+* shopify/inventory\_counts/completed
+* shopify/inventory\_counts/created
+* shopify/inventory\_counts/line\_added
+* shopify/inventory\_counts/line\_removed
+* shopify/inventory\_counts/updated
 * shopify/inventory\_items/create
 * shopify/inventory\_items/delete
 * shopify/inventory\_items/update
