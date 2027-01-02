@@ -56,7 +56,7 @@ A Mechanic account is inactive when either of the following is true:
 
 While an account is inactive, Mechanic does not perform its runs.
 
-* When Mechanic is uninstalled, waiting runs are cancelled.
+* When Mechanic is uninstalled, waiting runs are cancelled. This is not immediate, so a run that is due shortly after the uninstall may still be performed.
 * When an account is suspended, waiting runs are held for up to 15 days. If the account becomes active again in that time, the held runs are performed, except for a run that was due more than 30 days ago.
 
 When an account has been inactive for more than 15 days:
