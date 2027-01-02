@@ -24,7 +24,7 @@ A run that has waited in the queue for more than 30 days, or the limit set for y
 
 A cancelled run is shown as failed, with a message that says it was cancelled after waiting more than 30 days. It can be [retried](retries.md) while its event is still listed. A retried run joins the back of the queue, and its 30 days start again.
 
-Runs that were already more than 45 days late when this limit was introduced are removed without being run. This does not apply to a run that is within a longer limit set for your account.
+An [event run](./) that was due before November 17, 2026 (UTC) and is still waiting is not run, and it is not cancelled. This does not apply to an event run that is within a longer limit set for your account. A task run or an action run that has waited more than the limit is cancelled, however long it has waited.
 
 A queue reaches this limit when it is more than 30 days behind, or when an account becomes active again after its runs were held. If your queue is falling behind, see the advice at the top of this page.
 

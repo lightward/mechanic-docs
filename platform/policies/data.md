@@ -37,7 +37,7 @@ A run that has waited in the queue for more than 30 days, or the limit set for y
 
 A cancelled run counts as failed. Its event is deleted 15 days after the event is complete, like any other event.
 
-Runs that were already more than 45 days late when this limit was introduced are removed without being run. This does not apply to a run that is within a longer limit set for your account.
+An [event run](../../core/runs/) that was due before November 17, 2026 (UTC) and is still waiting is not run, and it is not cancelled. This does not apply to an event run that is within a longer limit set for your account. A task run or an action run that has waited more than the limit is cancelled, however long it has waited.
 
 To learn more, see [Maximum wait](../../core/runs/concurrency.md#maximum-wait).
 
