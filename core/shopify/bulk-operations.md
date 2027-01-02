@@ -57,7 +57,7 @@ Add a [subscription](../tasks/subscriptions.md) to `mechanic/shopify/bulk_operat
 Once Mechanic detects that the bulk operation has completed, the platform will automatically re-invoke the same task with an event having the topic `mechanic/shopify/bulk_operation`, containing the bulk operation's data. As with [mechanic/actions/perform](../../techniques/responding-to-action-results.md), Mechanic will only invoke the current task when the bulk operation completes; no other task will be notified.
 
 {% hint style="info" %}
-Mechanic waits for a bulk operation's result for 35 days after the Shopify action that started it. A result that arrives later may not be delivered. See [Shopify bulk operations](../../platform/policies/data.md#shopify-bulk-operations) in our data policy.
+Mechanic keeps the event that started a bulk operation for at least 35 days after the Shopify action that started the operation, so that the result can be delivered. A result that arrives later may not be delivered. See [Shopify bulk operations](../../platform/policies/data.md#shopify-bulk-operations) in our data policy.
 {% endhint %}
 
 ## Accessing the results

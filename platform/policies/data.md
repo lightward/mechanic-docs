@@ -45,7 +45,7 @@ To learn more, see [Maximum wait](../../core/runs/concurrency.md#maximum-wait).
 
 When a task starts a [Shopify bulk operation](../../core/shopify/bulk-operations.md), Mechanic waits for Shopify to finish it, and then sends the result to the task.
 
-Mechanic may keep the event that started a bulk operation, and that event's parent events, until 35 days after the Shopify action was performed, so that the result can be delivered. This applies even if the event is otherwise complete. After that, the usual 15 day rule applies, and a result that arrives later may not be delivered.
+Mechanic keeps the event that started a bulk operation, and that event's parent events, for at least 35 days after the Shopify action was performed, so that the result can be delivered. This applies even if the event is otherwise complete. After that, the usual 15 day rule applies, and a result that arrives later may not be delivered.
 
 ### Inactive accounts
 
